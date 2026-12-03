@@ -54,8 +54,8 @@
                 <div class="absolute -right-12 -top-12 w-32 h-32 bg-rose-600/20 rounded-full blur-3xl"></div>
                 <div class="absolute -left-12 -bottom-12 w-32 h-32 bg-amber-500/20 rounded-full blur-3xl"></div>
                 
-                <div class="relative z-10">
-                    <div class="w-24 h-24 bg-white p-3.5 mx-auto flex items-center justify-center mb-3 shadow-xl transform hover:scale-105 transition overflow-hidden" style="clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);">
+                <div class="relative z-10 flex flex-col items-center">
+                    <div class="w-24 h-24 bg-white p-3.5 flex items-center justify-center shadow-2xl mb-3 overflow-hidden" style="clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);">
                         <img src="https://lh3.googleusercontent.com/d/1r7iW3E2FEPR6CQgUFl-pxvVOZLJhwnQx" alt="Logo PERISAI DIRI" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/100x100/171717/ffffff?text=PD'">
                     </div>
                     <h2 class="text-xl font-black tracking-wider uppercase text-blue-500">Si-Kelatnas PD</h2>
@@ -731,83 +731,89 @@
     </div>
 
     <!-- MODAL: GANTI PASSWORD (SAAT SUDAH LOGIN) -->
-    <div id="change-password-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 hidden">
-        <div class="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-md overflow-hidden border border-slate-200 p-8 space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                <h3 class="font-black text-slate-900 text-base flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xs"><i class="fa-solid fa-lock"></i></div>
+    <div id="change-password-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-3 hidden">
+        <div id="change-password-card" class="bg-white rounded-[2rem] shadow-2xl w-full max-w-sm max-h-[90vh] overflow-y-auto border border-slate-200 p-5 space-y-3.5 transition-all">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <h3 class="font-black text-slate-900 text-sm flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xs"><i class="fa-solid fa-lock"></i></div>
                     Ganti Password Akun
                 </h3>
-                <button onclick="closeChangePasswordModal()" class="text-slate-400 hover:text-slate-700 font-bold text-base w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center transition">✕</button>
-            </div>
-            <div class="space-y-4 text-xs">
-                <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200/80">
-                    <span class="text-[10px] text-slate-400 uppercase font-bold block">Akun Aktif Saat Ini</span>
-                    <p id="change-pass-role-label" class="font-black text-slate-800 text-xs mt-0.5">-</p>
-                </div>
-                <div>
-                    <label class="block font-bold text-slate-700 uppercase mb-1.5 tracking-wider">Password Lama</label>
-                    <div class="relative">
-                        <input type="password" id="change-old-password" placeholder="Masukkan password lama..." class="w-full px-4 py-3 pr-11 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 focus:ring-2 focus:ring-rose-600 focus:outline-none">
-                        <button type="button" onclick="togglePasswordVisibility('change-old-password', 'change-old-eye')" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-slate-700 transition focus:outline-none">
-                            <i id="change-old-eye" class="fa-solid fa-eye text-xs"></i>
-                        </button>
-                    </div>
-                </div>
-                <div>
-                    <label class="block font-bold text-slate-700 uppercase mb-1.5 tracking-wider">Password Baru</label>
-                    <div class="relative">
-                        <input type="password" id="change-new-password" placeholder="Masukkan password baru..." class="w-full px-4 py-3 pr-11 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 focus:ring-2 focus:ring-rose-600 focus:outline-none">
-                        <button type="button" onclick="togglePasswordVisibility('change-new-password', 'change-new-eye')" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-slate-700 transition focus:outline-none">
-                            <i id="change-new-eye" class="fa-solid fa-eye text-xs"></i>
-                        </button>
-                    </div>
-                </div>
-                <div>
-                    <label class="block font-bold text-slate-700 uppercase mb-1.5 tracking-wider">Konfirmasi Password Baru</label>
-                    <div class="relative">
-                        <input type="password" id="change-confirm-password" placeholder="Ulangi password baru..." class="w-full px-4 py-3 pr-11 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 focus:ring-2 focus:ring-rose-600 focus:outline-none">
-                        <button type="button" onclick="togglePasswordVisibility('change-confirm-password', 'change-confirm-eye')" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-slate-700 transition focus:outline-none">
-                            <i id="change-confirm-eye" class="fa-solid fa-eye text-xs"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="flex justify-end gap-3 pt-3 border-t border-slate-100">
-                <button onclick="closeChangePasswordModal()" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-2xl text-xs transition">Batal</button>
-                <button onclick="executeChangePassword()" class="px-5 py-2.5 bg-gradient-to-r from-slate-950 via-rose-900 to-amber-600 text-white font-bold rounded-2xl text-xs shadow-md shadow-rose-900/20 transition">Simpan Perubahan</button>
+                <button onclick="closeChangePasswordModal()" class="text-slate-400 hover:text-slate-700 font-bold text-xs w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center transition">✕</button>
             </div>
 
-            <!-- ADMIN MANAGEMENT: GANTI PASSWORD AKUN LAIN (KHUSUS SUPER ADMIN & ADMIN UTAMA) -->
-            <div id="admin-manage-passwords-section" class="hidden pt-4 border-t border-slate-200 space-y-3 text-xs">
-                <div class="flex items-center gap-2 text-rose-800 font-black uppercase tracking-wider text-[11px]">
-                    <i class="fa-solid fa-users-gear"></i> Kelola Password Akun Lain (Admin)
-                </div>
-                <div>
-                    <label class="block font-bold text-slate-700 uppercase mb-1 tracking-wider">Pilih Akun Target</label>
-                    <select id="target-role-select" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-slate-800 focus:ring-2 focus:ring-rose-600 focus:outline-none">
-                        <option value="adminutama">Admin Utama</option>
-                        <option value="user">User Umum (Read-Only)</option>
-                        <option value="kota">Admin Cabang Kota Yogyakarta</option>
-                        <option value="sleman">Admin Cabang Sleman</option>
-                        <option value="bantul">Admin Cabang Bantul</option>
-                        <option value="kulonprogo">Admin Cabang Kulonprogo</option>
-                        <option value="gunungkidul">Admin Cabang Gunungkidul</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block font-bold text-slate-700 uppercase mb-1 tracking-wider">Password Baru Akun Target</label>
-                    <div class="relative">
-                        <input type="password" id="target-new-password" placeholder="Masukkan password baru..." class="w-full px-3.5 py-2.5 pr-10 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 focus:ring-2 focus:ring-rose-600 focus:outline-none">
-                        <button type="button" onclick="togglePasswordVisibility('target-new-password', 'target-new-eye')" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-700">
-                            <i id="target-new-eye" class="fa-solid fa-eye text-xs"></i>
-                        </button>
+            <div id="change-password-grid" class="grid grid-cols-1 gap-4">
+                <!-- KOLOM KIRI: PASSWORD AKUN SENDIRI -->
+                <div class="space-y-2.5 text-xs">
+                    <div class="p-2 bg-slate-50 rounded-xl border border-slate-200/80">
+                        <span class="text-[9px] text-slate-400 uppercase font-bold block">Akun Aktif Saat Ini</span>
+                        <p id="change-pass-role-label" class="font-black text-slate-800 text-xs mt-0.5">-</p>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider">Password Lama</label>
+                        <div class="relative">
+                            <input type="password" id="change-old-password" placeholder="Masukkan password lama..." class="w-full px-3 py-2 pr-9 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:ring-2 focus:ring-rose-600 focus:outline-none">
+                            <button type="button" onclick="togglePasswordVisibility('change-old-password', 'change-old-eye')" class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-400 hover:text-slate-700 transition focus:outline-none">
+                                <i id="change-old-eye" class="fa-solid fa-eye text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider">Password Baru</label>
+                        <div class="relative">
+                            <input type="password" id="change-new-password" placeholder="Masukkan password baru..." class="w-full px-3 py-2 pr-9 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:ring-2 focus:ring-rose-600 focus:outline-none">
+                            <button type="button" onclick="togglePasswordVisibility('change-new-password', 'change-new-eye')" class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-400 hover:text-slate-700 transition focus:outline-none">
+                                <i id="change-new-eye" class="fa-solid fa-eye text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider">Konfirmasi Password Baru</label>
+                        <div class="relative">
+                            <input type="password" id="change-confirm-password" placeholder="Ulangi password baru..." class="w-full px-3 py-2 pr-9 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:ring-2 focus:ring-rose-600 focus:outline-none">
+                            <button type="button" onclick="togglePasswordVisibility('change-confirm-password', 'change-confirm-eye')" class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-400 hover:text-slate-700 transition focus:outline-none">
+                                <i id="change-confirm-eye" class="fa-solid fa-eye text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                        <button onclick="closeChangePasswordModal()" class="px-3.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-xs transition">Batal</button>
+                        <button onclick="executeChangePassword()" class="px-3.5 py-2 bg-gradient-to-r from-slate-950 via-rose-900 to-amber-600 text-white font-bold rounded-xl text-xs shadow-md shadow-rose-900/20 transition">Simpan Perubahan</button>
                     </div>
                 </div>
-                <div class="flex justify-end">
-                    <button type="button" onclick="executeAdminChangeTargetPassword()" class="px-4 py-2 bg-rose-900 hover:bg-rose-800 text-white font-bold rounded-xl text-xs shadow transition">
-                        <i class="fa-solid fa-key mr-1"></i> Ubah Password Akun Ini
-                    </button>
+
+                <!-- KOLOM KANAN: KELOLA PASSWORD AKUN LAIN (KHUSUS SUPER ADMIN) -->
+                <div id="admin-manage-passwords-section" class="hidden md:border-l md:border-slate-200 md:pl-4 pt-3 md:pt-0 border-t md:border-t-0 border-slate-200 flex flex-col justify-between space-y-2.5 text-xs">
+                    <div class="space-y-2.5">
+                        <div class="p-2 bg-rose-50/80 rounded-xl border border-rose-200/80 flex items-center gap-1.5 text-rose-800 font-black uppercase tracking-wider text-[10px]">
+                            <i class="fa-solid fa-users-gear"></i> Kelola Password Akun Lain
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider">Pilih Akun Target</label>
+                            <select id="target-role-select" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-xs text-slate-800 focus:ring-2 focus:ring-rose-600 focus:outline-none">
+                                <option value="adminutama">Admin Utama</option>
+                                <option value="user">User Umum (Read-Only)</option>
+                                <option value="kota">Admin Cabang Kota Yogyakarta</option>
+                                <option value="sleman">Admin Cabang Sleman</option>
+                                <option value="bantul">Admin Cabang Bantul</option>
+                                <option value="kulonprogo">Admin Cabang Kulonprogo</option>
+                                <option value="gunungkidul">Admin Cabang Gunungkidul</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-700 uppercase mb-1 tracking-wider">Password Baru Akun Target</label>
+                            <div class="relative">
+                                <input type="password" id="target-new-password" placeholder="Masukkan password baru..." class="w-full px-3 py-2 pr-9 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:ring-2 focus:ring-rose-600 focus:outline-none">
+                                <button type="button" onclick="togglePasswordVisibility('target-new-password', 'target-new-eye')" class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-400 hover:text-slate-700">
+                                    <i id="target-new-eye" class="fa-solid fa-eye text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-end pt-2 border-t border-slate-100">
+                        <button type="button" onclick="executeAdminChangeTargetPassword()" class="w-full py-2 bg-rose-900 hover:bg-rose-800 text-white font-bold rounded-xl text-xs shadow transition">
+                            <i class="fa-solid fa-key mr-1"></i> Ubah Password Akun Ini
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -834,7 +840,7 @@
 
         const ROLE_PERMISSIONS = {
             superadmin: { name: "Super Admin (Full Access)", canAddEdit: true, canDelete: true, canDownload: true, canManageUsers: true, cabang: null },
-            adminutama: { name: "Admin Utama (DIY)", canAddEdit: true, canDelete: false, canDownload: true, canManageUsers: true, cabang: null },
+            adminutama: { name: "Admin Utama (DIY)", canAddEdit: true, canDelete: false, canDownload: true, canManageUsers: false, cabang: null },
             user: { name: "User Umum (Read-Only)", canAddEdit: false, canDelete: false, canDownload: false, canManageUsers: false, cabang: null },
             kota: { name: "Admin Cabang Kota Yogyakarta", canAddEdit: true, canDelete: false, canDownload: true, canManageUsers: false, cabang: "Kota Yogyakarta" },
             sleman: { name: "Admin Cabang Sleman", canAddEdit: true, canDelete: false, canDownload: true, canManageUsers: false, cabang: "Sleman" },
@@ -844,14 +850,14 @@
         };
 
         let rolePasswords = {
-            superadmin: "@Rahasia29317!",
-            adminutama: "PD1234567",
-            user: "PDJogja",
-            kota: "kota2026",
-            sleman: "sleman2026",
-            bantul: "bantul2026",
-            kulonprogo: "kulonprogo2026",
-            gunungkidul: "gunungkidul2026"
+            superadmin: "admin123",
+            adminutama: "utama123",
+            user: "user123",
+            kota: "kota123",
+            sleman: "sleman123",
+            bantul: "bantul123",
+            kulonprogo: "kulonprogo123",
+            gunungkidul: "gunungkidul123"
         };
 
         try {
@@ -1815,35 +1821,36 @@
             document.getElementById('change-confirm-password').value = '';
 
             const adminSection = document.getElementById('admin-manage-passwords-section');
-            const targetSelect = document.getElementById('target-role-select');
-            if (adminSection && targetSelect) {
-                const perm = ROLE_PERMISSIONS[currentUserRole];
-                adminSection.classList.toggle('hidden', !perm.canManageUsers);
-                document.getElementById('target-new-password').value = '';
-
-                // Hanya Super Admin yang bisa mengubah password Admin Utama
-                const adminUtamaOpt = targetSelect.querySelector('option[value="adminutama"]');
-                if (adminUtamaOpt) {
-                    adminUtamaOpt.hidden = currentUserRole !== 'superadmin';
-                    if (currentUserRole !== 'superadmin' && targetSelect.value === 'adminutama') {
-                        targetSelect.value = 'user';
-                    }
+            const card = document.getElementById('change-password-card');
+            const grid = document.getElementById('change-password-grid');
+            if (adminSection && card && grid) {
+                const isSuperAdmin = currentUserRole === 'superadmin';
+                adminSection.classList.toggle('hidden', !isSuperAdmin);
+                if (isSuperAdmin) {
+                    card.classList.remove('max-w-sm');
+                    card.classList.add('max-w-2xl');
+                    grid.classList.add('md:grid-cols-2');
+                } else {
+                    card.classList.remove('max-w-2xl');
+                    card.classList.add('max-w-sm');
+                    grid.classList.remove('md:grid-cols-2');
                 }
+                document.getElementById('target-new-password').value = '';
             }
 
             document.getElementById('change-password-modal').classList.remove('hidden');
         }
 
         function executeAdminChangeTargetPassword() {
-            if (!currentUserRole || !ROLE_PERMISSIONS[currentUserRole]?.canManageUsers) {
-                showToast('Anda tidak memiliki izin mengubah password akun lain!', 'error');
+            if (currentUserRole !== 'superadmin') {
+                showToast('Hanya Super Admin yang memiliki izin mengubah password akun lain!', 'error');
                 return;
             }
             const targetRole = document.getElementById('target-role-select').value;
             const newPass = document.getElementById('target-new-password').value;
 
-            if (targetRole === 'superadmin' || (targetRole === 'adminutama' && currentUserRole !== 'superadmin')) {
-                showToast('Tidak diizinkan mengubah password akun level lebih tinggi!', 'error');
+            if (targetRole === 'superadmin') {
+                showToast('Gunakan form ganti password akun aktif untuk mengubah password Super Admin!', 'error');
                 return;
             }
             if (!newPass || newPass.length < 4) {

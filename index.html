@@ -436,8 +436,25 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Jurus Wajib Sesuai Tingkatan</label>
-                        <input type="text" id="edit-skills" placeholder="Contoh: Burung Mliwis / Serang Hindar" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold text-rose-600 dark:text-rose-400">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Jurus Wajib (Otomatis Sesuai Tingkatan)</label>
+                        <input type="text" id="edit-jurus-wajib" readonly class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl font-bold text-amber-700 dark:text-amber-400 cursor-not-allowed">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Prestasi / Indikator Skills (Versi PD &amp; Versi IPSI)</label>
+                        <select id="edit-skills" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold text-rose-600 dark:text-rose-400">
+                            <option value="-">- Belum Ada / Standar -</option>
+                            <optgroup label="Versi PD (Perisai Diri)">
+                                <option value="Solospel (Versi PD)">Solospel (Versi PD)</option>
+                                <option value="Serang Hindar (Versi PD)">Serang Hindar (Versi PD)</option>
+                                <option value="Kerapihan (Versi PD)">Kerapihan (Versi PD)</option>
+                            </optgroup>
+                            <optgroup label="Versi IPSI">
+                                <option value="Tanding (Versi IPSI)">Tanding (Versi IPSI)</option>
+                                <option value="Tunggal (Versi IPSI)">Tunggal (Versi IPSI)</option>
+                                <option value="Ganda (Versi IPSI)">Ganda (Versi IPSI)</option>
+                                <option value="Beregu (Versi IPSI)">Beregu (Versi IPSI)</option>
+                            </optgroup>
+                        </select>
                     </div>
                 </div>
                 <div class="flex justify-end gap-3 pt-4 border-t border-slate-300 dark:border-slate-800">
@@ -915,8 +932,25 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Jurus Wajib Sesuai Tingkatan</label>
-                                <input type="text" id="input-skills" placeholder="Contoh: Burung Mliwis" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white font-bold text-rose-600 dark:text-rose-400">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Jurus Wajib (Otomatis Sesuai Tingkatan)</label>
+                                <input type="text" id="input-jurus-wajib" readonly value="Materi Versi PD" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-2xl text-amber-700 dark:text-amber-400 font-bold cursor-not-allowed">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Prestasi / Indikator Skills (Versi PD &amp; Versi IPSI)</label>
+                                <select id="input-skills" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl font-bold text-rose-600 dark:text-rose-400">
+                                    <option value="-">- Belum Ada / Standar -</option>
+                                    <optgroup label="Versi PD (Perisai Diri)">
+                                        <option value="Solospel (Versi PD)">Solospel (Versi PD)</option>
+                                        <option value="Serang Hindar (Versi PD)">Serang Hindar (Versi PD)</option>
+                                        <option value="Kerapihan (Versi PD)">Kerapihan (Versi PD)</option>
+                                    </optgroup>
+                                    <optgroup label="Versi IPSI">
+                                        <option value="Tanding (Versi IPSI)">Tanding (Versi IPSI)</option>
+                                        <option value="Tunggal (Versi IPSI)">Tunggal (Versi IPSI)</option>
+                                        <option value="Ganda (Versi IPSI)">Ganda (Versi IPSI)</option>
+                                        <option value="Beregu (Versi IPSI)">Beregu (Versi IPSI)</option>
+                                    </optgroup>
+                                </select>
                             </div>
                         </div>
                         <div class="flex justify-end pt-4">
@@ -1163,20 +1197,54 @@
             return 'Materi Versi PD';
         }
 
+        // Daftar pilihan Jurus Wajib per tingkatan
+        function getJurusOptionsForTingkat(tingkat) {
+            const wajib = getJurusWajibForTingkat(tingkat);
+            const allJurus = [
+                'Materi Versi PD',
+                'Materi Versi PD Lengkap',
+                'Jurus Minangkabau',
+                'Jurus Burung Mliwis',
+                'Jurus Burung Kuntul',
+                'Jurus Burung Garuda',
+                'Jurus Harimau',
+                'Jurus Naga',
+                'Jurus Setria',
+                'Jurus Pendeta',
+                'Jurus Putri'
+            ];
+            return { wajib, allJurus };
+        }
+
+        // Indikator Skills default otomatis berdasarkan tingkatan pesilat
+        function getDefaultSkillsForTingkat(tingkat) {
+            if (!tingkat) return 'Kerapihan (Versi PD)';
+            const t = tingkat.trim().toLowerCase();
+            if (t.includes('dasar i') && !t.includes('ii')) return 'Kerapihan (Versi PD)';
+            if (t.includes('dasar ii')) return 'Solospel (Versi PD)';
+            if (t.includes('calon keluarga')) return 'Serang Hindar (Versi PD)';
+            if (t === 'putih' || t.includes('putih hijau')) return 'Solospel (Versi PD)';
+            if (t === 'hijau' || t.includes('hijau biru')) return 'Tanding (Versi IPSI)';
+            if (t === 'biru' || t.includes('biru merah')) return 'Tunggal (Versi IPSI)';
+            if (t === 'merah' || t.includes('merah kuning')) return 'Ganda (Versi IPSI)';
+            if (t.includes('kuning') || t.includes('pendekar')) return 'Beregu (Versi IPSI)';
+            return 'Kerapihan (Versi PD)';
+        }
+
         // Auto-fill jurus wajib when tingkat changes in Add / Edit forms
         function onInputTingkatChange() {
             const tingkatEl = document.getElementById('input-tingkat');
-            const skillsEl = document.getElementById('input-skills');
-            if (tingkatEl && skillsEl) {
-                skillsEl.value = getJurusWajibForTingkat(tingkatEl.value);
+            const jurusEl = document.getElementById('input-jurus-wajib');
+            if (tingkatEl && jurusEl) {
+                jurusEl.value = getJurusWajibForTingkat(tingkatEl.value);
             }
         }
 
         function onEditTingkatChange() {
             const tingkatEl = document.getElementById('edit-tingkat');
-            const skillsEl = document.getElementById('edit-skills');
-            if (tingkatEl && skillsEl) {
-                skillsEl.value = getJurusWajibForTingkat(tingkatEl.value);
+            const jurusEl = document.getElementById('edit-jurus-wajib');
+            if (tingkatEl && jurusEl) {
+                jurusEl.value = getJurusWajibForTingkat(tingkatEl.value);
             }
         }
 
@@ -2309,6 +2377,15 @@
         function openDetailModal(id) {
             const p = pesilatData.find(x => x.id === id);
             if (!p) return;
+            const jurusOpts = getJurusOptionsForTingkat(p.tingkat);
+            const currentJurus = p.jurusWajib || getJurusWajibForTingkat(p.tingkat);
+            if (!jurusOpts.includes(currentJurus)) jurusOpts.unshift(currentJurus);
+
+            const skillsList = ['-', 'Solospel', 'Serang Hindar', 'Kerapihan', 'Tanding', 'Tunggal', 'Ganda', 'Beregu'];
+            const currentSkill = p.skills || '-';
+            if (!skillsList.includes(currentSkill)) skillsList.unshift(currentSkill);
+
+            const canEditThis = canModifyPesilat(p.cabang);
             const content = document.getElementById('detail-content');
             content.innerHTML = `
                 <div class="grid grid-cols-2 gap-2 font-mono">
@@ -2318,14 +2395,44 @@
                     <div class="p-2.5 bg-slate-100 dark:bg-slate-950 rounded-xl"><strong class="text-slate-500 block text-[10px]">Cabang</strong> ${escapeHTML(p.cabang)}</div>
                     <div class="p-2.5 bg-slate-100 dark:bg-slate-950 rounded-xl"><strong class="text-slate-500 block text-[10px]">Unit Latihan</strong> ${escapeHTML(p.unit)}</div>
                     <div class="p-2.5 bg-slate-100 dark:bg-slate-950 rounded-xl"><strong class="text-slate-500 block text-[10px]">Tingkatan</strong> <span class="px-2 py-0.5 rounded border inline-block mt-0.5 ${getTingkatBadgeStyle(p.tingkat)}">${escapeHTML(p.tingkat)}</span></div>
-                    <div class="p-2.5 bg-slate-100 dark:bg-slate-950 rounded-xl"><strong class="text-slate-500 block text-[10px]">Jurus Wajib</strong> ${escapeHTML(p.jurusWajib || getJurusWajibForTingkat(p.tingkat))}</div>
-                    <div class="p-2.5 bg-slate-100 dark:bg-slate-950 rounded-xl"><strong class="text-slate-500 block text-[10px]">Skills / Prestasi (Kolom H)</strong> ${escapeHTML(p.skills || '-')}</div>
+                    <div class="p-2.5 bg-slate-100 dark:bg-slate-950 rounded-xl">
+                        <strong class="text-slate-500 block text-[10px] mb-1">Jurus Wajib (Sesuai Tingkat)</strong>
+                        ${canEditThis ? `
+                        <select id="detail-jurus-select" onchange="updatePesilatDetailFields('${p.id}')" class="w-full px-2 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                            ${jurusOpts.map(j => `<option value="${escapeHTML(j)}" ${j === currentJurus ? 'selected' : ''}>${escapeHTML(j)}</option>`).join('')}
+                        </select>
+                        ` : `<span class="font-bold text-rose-600 dark:text-rose-400">${escapeHTML(currentJurus)}</span>`}
+                    </div>
+                    <div class="p-2.5 bg-slate-100 dark:bg-slate-950 rounded-xl">
+                        <strong class="text-slate-500 block text-[10px] mb-1">Indikator Skills / Prestasi</strong>
+                        ${canEditThis ? `
+                        <select id="detail-skills-select" onchange="updatePesilatDetailFields('${p.id}')" class="w-full px-2 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-[11px] font-bold text-amber-700 dark:text-amber-300">
+                            ${skillsList.map(s => `<option value="${escapeHTML(s)}" ${s === currentSkill ? 'selected' : ''}>${escapeHTML(s === '-' ? '- (Belum Ada)' : s)}</option>`).join('')}
+                        </select>
+                        ` : `<span class="font-bold text-amber-700 dark:text-amber-300">${escapeHTML(currentSkill)}</span>`}
+                    </div>
                     <div class="p-2.5 bg-slate-100 dark:bg-slate-950 rounded-xl"><strong class="text-slate-500 block text-[10px]">No Ijazah</strong> ${escapeHTML(p.noijazah)}</div>
                     <div class="p-2.5 bg-slate-100 dark:bg-slate-950 rounded-xl"><strong class="text-slate-500 block text-[10px]">Tempat, Tanggal Lahir</strong> ${escapeHTML(p.tempatlahir)}, ${escapeHTML(p.tanggallahir)}</div>
                     <div class="col-span-2 p-2.5 bg-slate-100 dark:bg-slate-950 rounded-xl"><strong class="text-slate-500 block text-[10px]">Alamat Lengkap</strong> ${escapeHTML(p.alamat)}</div>
                 </div>
             `;
             document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        function updatePesilatDetailFields(id) {
+            const idx = pesilatData.findIndex(x => x.id === id);
+            if (idx === -1) return;
+            if (!canModifyPesilat(pesilatData[idx].cabang)) return;
+
+            const jurusSel = document.getElementById('detail-jurus-select');
+            const skillsSel = document.getElementById('detail-skills-select');
+            if (jurusSel) pesilatData[idx].jurusWajib = jurusSel.value;
+            if (skillsSel) pesilatData[idx].skills = skillsSel.value;
+
+            renderAnggotaTable();
+            renderSkillsTable();
+            updateKTAPreview();
+            showNotification('Jurus Wajib & Indikator Skills berhasil diperbarui!', 'success');
         }
         function closeDetailModal() {
             document.getElementById('modal-detail').classList.add('hidden');
@@ -2350,10 +2457,27 @@
             document.getElementById('edit-tempatlahir').value = p.tempatlahir || '';
             document.getElementById('edit-tanggallahir').value = p.tanggallahir || '';
             document.getElementById('edit-alamat').value = p.alamat || '';
-            document.getElementById('edit-tingkat').value = p.tingkat || 'Dasar I';
+            const currentTingkat = p.tingkat || 'Dasar I';
+            document.getElementById('edit-tingkat').value = currentTingkat;
+            document.getElementById('edit-jurus-wajib').value = getJurusWajibForTingkat(currentTingkat);
             
-            // Kolom H / Prestasi vs Jurus Wajib
-            document.getElementById('edit-skills').value = p.skills || '';
+            // Cocokkan nilai Prestasi / Skills dengan opsi Versi PD & Versi IPSI
+            const editSkillsEl = document.getElementById('edit-skills');
+            const existingSkill = (p.skills || '-').trim();
+            const matchedOption = Array.from(editSkillsEl.options).find(
+                opt => opt.value.toLowerCase() === existingSkill.toLowerCase() || opt.value.toLowerCase().startsWith(existingSkill.toLowerCase())
+            );
+            if (matchedOption) {
+                editSkillsEl.value = matchedOption.value;
+            } else if (existingSkill !== '' && existingSkill !== '-') {
+                const customOpt = document.createElement('option');
+                customOpt.value = existingSkill;
+                customOpt.textContent = existingSkill;
+                editSkillsEl.appendChild(customOpt);
+                editSkillsEl.value = existingSkill;
+            } else {
+                editSkillsEl.value = '-';
+            }
 
             document.getElementById('modal-edit').classList.remove('hidden');
         }
@@ -2373,6 +2497,7 @@
             }
 
             const selectedTingkat = document.getElementById('edit-tingkat').value;
+            const selectedJurus = document.getElementById('edit-jurus-wajib')?.value || getJurusWajibForTingkat(selectedTingkat);
             const customSkills = document.getElementById('edit-skills').value.trim();
             const targetCabang = isBranchAdmin() ? currentUserRole : document.getElementById('edit-cabang').value;
 
@@ -2390,8 +2515,8 @@
                 tanggallahir: document.getElementById('edit-tanggallahir').value,
                 alamat: document.getElementById('edit-alamat').value,
                 tingkat: selectedTingkat,
-                skills: customSkills !== '' ? customSkills : '-',
-                jurusWajib: getJurusWajibForTingkat(selectedTingkat)
+                skills: customSkills !== '' ? customSkills : getDefaultSkillsForTingkat(selectedTingkat),
+                jurusWajib: selectedJurus
             };
 
             closeEditModal();
@@ -2420,6 +2545,9 @@
 
             const targetCabang = isBranchAdmin() ? currentUserRole : document.getElementById('input-cabang').value;
             const tingkatVal = document.getElementById('input-tingkat').value;
+            const selectedJurus = document.getElementById('input-jurus-wajib')?.value || getJurusWajibForTingkat(tingkatVal);
+            const selectedSkills = document.getElementById('input-skills')?.value || getDefaultSkillsForTingkat(tingkatVal);
+
             const newPesilat = {
                 id: Date.now().toString(),
                 isNewMember: true,
@@ -2430,8 +2558,8 @@
                 unit: document.getElementById('input-unit').value,
                 tingkat: tingkatVal,
                 noijazah: document.getElementById('input-noijazah').value,
-                skills: document.getElementById('input-skills').value || '-',
-                jurusWajib: getJurusWajibForTingkat(tingkatVal),
+                skills: selectedSkills,
+                jurusWajib: selectedJurus,
                 ukt: document.getElementById('input-ukt').value,
                 tempatlahir: document.getElementById('input-tempatlahir').value,
                 tanggallahir: document.getElementById('input-tanggallahir').value,
@@ -2441,6 +2569,7 @@
 
             pesilatData.unshift(newPesilat);
             document.getElementById('form-tambah-anggota').reset();
+            onInputTingkatChange();
             switchTab('tab-anggota');
             initApp();
             showNotification('Anggota baru berhasil ditambahkan!', 'success');
@@ -2605,12 +2734,8 @@
 
         window.onload = function() {
             fetchFromPublishedCSV(false);
-            // Inisialisasi default jurus wajib pada form tambah
-            const addTingkat = document.getElementById('input-tingkat');
-            const addSkills = document.getElementById('input-skills');
-            if (addTingkat && addSkills && !addSkills.value) {
-                addSkills.value = getJurusWajibForTingkat(addTingkat.value);
-            }
+            // Inisialisasi default jurus wajib otomatis pada form tambah
+            onInputTingkatChange();
             
             runSimulation();
 

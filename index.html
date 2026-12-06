@@ -1213,7 +1213,7 @@
                 'Jurus Pendeta',
                 'Jurus Putri'
             ];
-            return { wajib, allJurus };
+            return allJurus.includes(wajib) ? allJurus : [wajib, ...allJurus];
         }
 
         // Indikator Skills default otomatis berdasarkan tingkatan pesilat
@@ -2377,15 +2377,9 @@
         function openDetailModal(id) {
             const p = pesilatData.find(x => x.id === id);
             if (!p) return;
-            const jurusOpts = getJurusOptionsForTingkat(p.tingkat);
             const currentJurus = p.jurusWajib || getJurusWajibForTingkat(p.tingkat);
-            if (!jurusOpts.includes(currentJurus)) jurusOpts.unshift(currentJurus);
-
-            const skillsList = ['-', 'Solospel', 'Serang Hindar', 'Kerapihan', 'Tanding', 'Tunggal', 'Ganda', 'Beregu'];
             const currentSkill = p.skills || '-';
-            if (!skillsList.includes(currentSkill)) skillsList.unshift(currentSkill);
 
-            const canEditThis = canModifyPesilat(p.cabang);
             const content = document.getElementById('detail-content');
             content.innerHTML = `
                 <div class="grid grid-cols-2 gap-2 font-mono">
@@ -2397,19 +2391,11 @@
                     <div class="p-2.5 bg-slate-100 dark:bg-slate-950 rounded-xl"><strong class="text-slate-500 block text-[10px]">Tingkatan</strong> <span class="px-2 py-0.5 rounded border inline-block mt-0.5 ${getTingkatBadgeStyle(p.tingkat)}">${escapeHTML(p.tingkat)}</span></div>
                     <div class="p-2.5 bg-slate-100 dark:bg-slate-950 rounded-xl">
                         <strong class="text-slate-500 block text-[10px] mb-1">Jurus Wajib (Sesuai Tingkat)</strong>
-                        ${canEditThis ? `
-                        <select id="detail-jurus-select" onchange="updatePesilatDetailFields('${p.id}')" class="w-full px-2 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-[11px] font-bold text-rose-600 dark:text-rose-400">
-                            ${jurusOpts.map(j => `<option value="${escapeHTML(j)}" ${j === currentJurus ? 'selected' : ''}>${escapeHTML(j)}</option>`).join('')}
-                        </select>
-                        ` : `<span class="font-bold text-rose-600 dark:text-rose-400">${escapeHTML(currentJurus)}</span>`}
+                        <span class="font-bold text-rose-600 dark:text-rose-400">${escapeHTML(currentJurus)}</span>
                     </div>
                     <div class="p-2.5 bg-slate-100 dark:bg-slate-950 rounded-xl">
                         <strong class="text-slate-500 block text-[10px] mb-1">Indikator Skills / Prestasi</strong>
-                        ${canEditThis ? `
-                        <select id="detail-skills-select" onchange="updatePesilatDetailFields('${p.id}')" class="w-full px-2 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-[11px] font-bold text-amber-700 dark:text-amber-300">
-                            ${skillsList.map(s => `<option value="${escapeHTML(s)}" ${s === currentSkill ? 'selected' : ''}>${escapeHTML(s === '-' ? '- (Belum Ada)' : s)}</option>`).join('')}
-                        </select>
-                        ` : `<span class="font-bold text-amber-700 dark:text-amber-300">${escapeHTML(currentSkill)}</span>`}
+                        <span class="font-bold text-amber-700 dark:text-amber-300">${escapeHTML(currentSkill)}</span>
                     </div>
                     <div class="p-2.5 bg-slate-100 dark:bg-slate-950 rounded-xl"><strong class="text-slate-500 block text-[10px]">No Ijazah</strong> ${escapeHTML(p.noijazah)}</div>
                     <div class="p-2.5 bg-slate-100 dark:bg-slate-950 rounded-xl"><strong class="text-slate-500 block text-[10px]">Tempat, Tanggal Lahir</strong> ${escapeHTML(p.tempatlahir)}, ${escapeHTML(p.tanggallahir)}</div>

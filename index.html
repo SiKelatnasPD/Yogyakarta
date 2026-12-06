@@ -55,7 +55,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+<body class="bg-[#f1f5f9] dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
 
     <!-- LOGIN MODAL / OVERLAY -->
     <div id="login-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
@@ -241,13 +241,13 @@
 
     <!-- MODAL: EDIT PESILAT -->
     <div id="modal-edit" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-rose-500/40 rounded-[2.5rem] p-8 max-w-2xl w-full shadow-2xl relative space-y-6 max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-slate-200 dark:border-rose-900/40 pb-4">
+        <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-rose-500/40 rounded-[2.5rem] p-8 max-w-2xl w-full shadow-2xl relative space-y-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-300 dark:border-rose-900/40 pb-4">
                 <h3 class="font-black text-slate-900 dark:text-white text-base flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xs shadow-inner"><i class="fa-solid fa-pen-to-square"></i></div>
                     Edit Data Pesilat &amp; Jurus Wajib
                 </h3>
-                <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition">
+                <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -255,23 +255,23 @@
                 <input type="hidden" id="edit-id">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">NIA (Nomor Induk Anggota)</label>
-                        <input type="text" id="edit-nia" required class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">NIA (Nomor Induk Anggota)</label>
+                        <input type="text" id="edit-nia" required class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-slate-900 dark:text-slate-100">
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Nama Lengkap</label>
-                        <input type="text" id="edit-nama" required class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Nama Lengkap</label>
+                        <input type="text" id="edit-nama" required class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-slate-900 dark:text-slate-100">
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Jenis Kelamin</label>
-                        <select id="edit-gender" class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Jenis Kelamin</label>
+                        <select id="edit-gender" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold text-slate-900 dark:text-slate-100">
                             <option value="Laki-laki">Laki-laki</option>
                             <option value="Perempuan">Perempuan</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Cabang</label>
-                        <select id="edit-cabang" class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Cabang</label>
+                        <select id="edit-cabang" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold text-slate-900 dark:text-slate-100">
                             <option value="Kota Yogyakarta">Kota Yogyakarta</option>
                             <option value="Sleman">Sleman</option>
                             <option value="Bantul">Bantul</option>
@@ -280,36 +280,36 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Unit Latihan</label>
-                        <input type="text" id="edit-unit" required class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Unit Latihan</label>
+                        <input type="text" id="edit-unit" required class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-slate-900 dark:text-slate-100">
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Tanggal Ujian Terakhir (UKT)</label>
-                        <input type="date" id="edit-ukt" required class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Tanggal Ujian Terakhir (UKT)</label>
+                        <input type="date" id="edit-ukt" required class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-slate-900 dark:text-slate-100">
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">No Ijazah</label>
-                        <input type="text" id="edit-noijazah" required class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">No Ijazah</label>
+                        <input type="text" id="edit-noijazah" required class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-slate-900 dark:text-slate-100">
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">NIK</label>
-                        <input type="text" id="edit-nik" required class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">NIK</label>
+                        <input type="text" id="edit-nik" required class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-slate-900 dark:text-slate-100">
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Tempat Lahir</label>
-                        <input type="text" id="edit-tempatlahir" required class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Tempat Lahir</label>
+                        <input type="text" id="edit-tempatlahir" required class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-slate-900 dark:text-slate-100">
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Tanggal Lahir</label>
-                        <input type="date" id="edit-tanggallahir" required class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Tanggal Lahir</label>
+                        <input type="date" id="edit-tanggallahir" required class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-slate-900 dark:text-slate-100">
                     </div>
                     <div class="sm:col-span-2">
-                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Alamat Lengkap</label>
-                        <textarea id="edit-alamat" rows="2" class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl"></textarea>
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Alamat Lengkap</label>
+                        <textarea id="edit-alamat" rows="2" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-slate-900 dark:text-slate-100"></textarea>
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Tingkatan</label>
-                        <select id="edit-tingkat" required onchange="onEditTingkatChange()" class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Tingkatan</label>
+                        <select id="edit-tingkat" required onchange="onEditTingkatChange()" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold text-slate-900 dark:text-slate-100">
                             <option value="Dasar I">Dasar I</option>
                             <option value="Dasar II">Dasar II</option>
                             <option value="Calon Keluarga">Calon Keluarga</option>
@@ -326,12 +326,12 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Jurus Wajib Sesuai Tingkatan</label>
-                        <input type="text" id="edit-skills" placeholder="Contoh: Burung Mliwis / Serang Hindar" class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold text-rose-600 dark:text-rose-400">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Jurus Wajib Sesuai Tingkatan</label>
+                        <input type="text" id="edit-skills" placeholder="Contoh: Burung Mliwis / Serang Hindar" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold text-rose-600 dark:text-rose-400">
                     </div>
                 </div>
-                <div class="flex justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
-                    <button type="button" onclick="closeEditModal()" class="px-5 py-2.5 bg-slate-200 dark:bg-slate-800 font-bold rounded-xl">Batal</button>
+                <div class="flex justify-end gap-3 pt-4 border-t border-slate-300 dark:border-slate-800">
+                    <button type="button" onclick="closeEditModal()" class="px-5 py-2.5 bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold rounded-xl">Batal</button>
                     <button type="submit" class="px-6 py-2.5 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl shadow">Simpan Perubahan</button>
                 </div>
             </form>
@@ -342,69 +342,69 @@
     <div id="main-app" class="hidden flex-1 flex flex-col">
         
         <!-- HEADER -->
-        <header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-rose-900/40 sticky top-0 z-40 shadow-sm">
+        <header class="bg-[#f8fafc]/95 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-300 dark:border-rose-900/45 sticky top-0 z-40 shadow-sm">
             <div class="max-w-7xl mx-auto px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center space-x-3.5">
                     <div class="w-14 h-14 flex items-center justify-center shrink-0">
                         <img src="https://lh3.googleusercontent.com/d/1r7iW3E2FEPR6CQgUFl-pxvVOZLJhwnQx" alt="Logo PD" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/100x100/171717/ffffff?text=PD'">
                     </div>
                     <div>
-                        <h1 class="text-sm sm:text-base font-black tracking-widest text-amber-500 dark:text-yellow-300 uppercase">Si-Kelatnas PD</h1>
-                        <h2 class="text-xs font-serif italic text-slate-700 dark:text-slate-300 tracking-tight">Sistem Informasi Keluarga Silat Nasional Perisai Diri</h2>
+                        <h1 class="text-sm sm:text-base font-black tracking-widest text-amber-600 dark:text-yellow-300 uppercase">Si-Kelatnas PD</h1>
+                        <h2 class="text-xs font-serif italic text-slate-800 dark:text-slate-300 tracking-tight">Sistem Informasi Keluarga Silat Nasional Perisai Diri</h2>
                     </div>
                 </div>
 
                 <div class="flex items-center space-x-3">
                     <!-- Spreadsheet Connection Status Indicator -->
-                    <div id="sync-status-badge" class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 rounded-xl text-[10px] font-bold">
+                    <div id="sync-status-badge" class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-400 rounded-xl text-[10px] font-bold">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span id="sync-status-text">Terhubung Spreadsheet</span>
                     </div>
 
                     <!-- Tombol Sinkronisasi Manual Kirim Pembaruan -->
-                    <button onclick="syncToServer()" class="px-3 py-1.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-600 dark:text-amber-300 border border-amber-500/30 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5" title="Kirim Pembaruan ke URL">
+                    <button onclick="syncToServer()" class="px-3 py-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/40 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 shadow-sm" title="Kirim Pembaruan ke URL">
                         <i class="fa-solid fa-cloud-arrow-up"></i> <span class="hidden lg:inline">Kirim Pembaruan</span>
                     </button>
 
                     <div class="text-right hidden md:block">
                         <div id="current-user-name" class="text-xs font-bold text-slate-900 dark:text-slate-100">Putri (Admin)</div>
-                        <div id="current-user-role" class="text-[10px] font-mono text-amber-600 dark:text-amber-300">Akses Penuh</div>
+                        <div id="current-user-role" class="text-[10px] font-mono text-amber-700 dark:text-amber-300 font-bold">Akses Penuh</div>
                     </div>
                     <!-- Theme Toggle Button -->
-                    <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-300 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Ganti Tema">
+                    <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-amber-300 flex items-center justify-center hover:bg-slate-300 dark:hover:bg-slate-700 transition" title="Ganti Tema">
                         <i id="theme-icon" class="fa-solid fa-moon text-xs"></i>
                     </button>
                     <!-- Account Settings Button -->
-                    <button onclick="openAccountModal()" class="px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-slate-200 dark:border-slate-700">
-                        <i class="fa-solid fa-user-gear text-rose-500"></i> Akun
+                    <button onclick="openAccountModal()" class="px-3 py-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-slate-300 dark:border-slate-700">
+                        <i class="fa-solid fa-user-gear text-rose-600 dark:text-rose-500"></i> Akun
                     </button>
                     <!-- Logout Button -->
-                    <button onclick="handleLogout()" class="px-3.5 py-2 bg-rose-100 dark:bg-rose-950/80 hover:bg-rose-200 dark:hover:bg-rose-900 text-rose-700 dark:text-rose-200 border border-rose-300 dark:border-rose-800 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
-                        <i class="fa-solid fa-power-off text-rose-500"></i> Keluar
+                    <button onclick="handleLogout()" class="px-3.5 py-2 bg-rose-100 dark:bg-rose-950/80 hover:bg-rose-200 dark:hover:bg-rose-900 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-800 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-power-off text-rose-600 dark:text-rose-500"></i> Keluar
                     </button>
                 </div>
             </div>
 
             <!-- NAVIGATION TABS -->
-            <div class="bg-slate-100/80 dark:bg-slate-950/60 backdrop-blur-md border-t border-slate-200 dark:border-rose-900/40 px-4 md:px-6">
+            <div class="bg-slate-200/85 dark:bg-slate-950/60 backdrop-blur-md border-t border-slate-300 dark:border-rose-900/40 px-4 md:px-6">
                 <div class="max-w-7xl mx-auto flex space-x-2 overflow-x-auto py-2.5 no-scrollbar">
                     <button onclick="switchTab('tab-dashboard')" id="btn-tab-dashboard" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 bg-gradient-to-r from-rose-600 via-rose-700 to-amber-600 text-white shadow-lg shrink-0">
                         <i class="fa-solid fa-chart-pie text-amber-200"></i> Dashboard
                     </button>
-                    <button onclick="switchTab('tab-anggota')" id="btn-tab-anggota" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-700 dark:text-amber-100 hover:bg-slate-200 dark:hover:bg-white/10 shrink-0">
-                        <i class="fa-solid fa-users text-amber-500"></i> Daftar Anggota
+                    <button onclick="switchTab('tab-anggota')" id="btn-tab-anggota" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-800 dark:text-amber-100 hover:bg-slate-300 dark:hover:bg-white/10 shrink-0">
+                        <i class="fa-solid fa-users text-amber-600 dark:text-amber-500"></i> Daftar Anggota
                     </button>
-                    <button onclick="switchTab('tab-penjagaan')" id="btn-tab-penjagaan" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-700 dark:text-amber-100 hover:bg-slate-200 dark:hover:bg-white/10 shrink-0">
-                        <i class="fa-solid fa-stopwatch text-amber-500"></i> Penjagaan UKT
+                    <button onclick="switchTab('tab-penjagaan')" id="btn-tab-penjagaan" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-800 dark:text-amber-100 hover:bg-slate-300 dark:hover:bg-white/10 shrink-0">
+                        <i class="fa-solid fa-stopwatch text-amber-600 dark:text-amber-500"></i> Penjagaan UKT
                     </button>
-                    <button onclick="switchTab('tab-form')" id="btn-tab-form" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-700 dark:text-amber-100 hover:bg-slate-200 dark:hover:bg-white/10 shrink-0 action-restricted">
-                        <i class="fa-solid fa-user-plus text-amber-500"></i> Form Anggota Baru
+                    <button onclick="switchTab('tab-form')" id="btn-tab-form" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-800 dark:text-amber-100 hover:bg-slate-300 dark:hover:bg-white/10 shrink-0 action-restricted">
+                        <i class="fa-solid fa-user-plus text-amber-600 dark:text-amber-500"></i> Form Anggota Baru
                     </button>
-                    <button onclick="switchTab('tab-kta')" id="btn-tab-kta" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-700 dark:text-amber-100 hover:bg-slate-200 dark:hover:bg-white/10 shrink-0">
-                        <i class="fa-solid fa-id-card text-amber-500"></i> KTA Digital
+                    <button onclick="switchTab('tab-kta')" id="btn-tab-kta" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-800 dark:text-amber-100 hover:bg-slate-300 dark:hover:bg-white/10 shrink-0">
+                        <i class="fa-solid fa-id-card text-amber-600 dark:text-amber-500"></i> KTA Digital
                     </button>
-                    <button onclick="switchTab('tab-skills')" id="btn-tab-skills" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-700 dark:text-amber-100 hover:bg-slate-200 dark:hover:bg-white/10 shrink-0">
-                        <i class="fa-solid fa-medal text-amber-500"></i> Skills/Prestasi
+                    <button onclick="switchTab('tab-skills')" id="btn-tab-skills" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-800 dark:text-amber-100 hover:bg-slate-300 dark:hover:bg-white/10 shrink-0">
+                        <i class="fa-solid fa-medal text-amber-600 dark:text-amber-500"></i> Skills/Prestasi
                     </button>
                 </div>
             </div>
@@ -442,10 +442,10 @@
 
                 <!-- Metrics Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-[2rem] shadow-sm">
+                    <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-6 rounded-[2rem] shadow-sm">
                         <div class="flex items-center justify-between">
                             <div>
-                                <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider block">Total Anggota</span>
+                                <span class="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">Total Anggota</span>
                                 <h3 id="stat-total" class="text-3xl font-black text-slate-900 dark:text-white mt-1">0</h3>
                             </div>
                             <div class="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center text-lg border border-rose-500/20">
@@ -454,10 +454,10 @@
                         </div>
                     </div>
 
-                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-[2rem] shadow-sm">
+                    <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-6 rounded-[2rem] shadow-sm">
                         <div class="flex items-center justify-between">
                             <div>
-                                <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider block">Kota Yogyakarta</span>
+                                <span class="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">Kota Yogyakarta</span>
                                 <h3 id="stat-yogya" class="text-3xl font-black text-amber-600 dark:text-amber-300 mt-1">0</h3>
                             </div>
                             <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg border border-amber-500/20">
@@ -466,10 +466,10 @@
                         </div>
                     </div>
 
-                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-[2rem] shadow-sm">
+                    <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-6 rounded-[2rem] shadow-sm">
                         <div class="flex items-center justify-between">
                             <div>
-                                <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider block">Kabupaten Sleman</span>
+                                <span class="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">Kabupaten Sleman</span>
                                 <h3 id="stat-sleman" class="text-3xl font-black text-blue-600 dark:text-blue-300 mt-1">0</h3>
                             </div>
                             <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg border border-blue-500/20">
@@ -478,10 +478,10 @@
                         </div>
                     </div>
 
-                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-[2rem] shadow-sm">
+                    <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-6 rounded-[2rem] shadow-sm">
                         <div class="flex items-center justify-between">
                             <div>
-                                <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider block">Bantul, Kulonprogo, Gunungkidul</span>
+                                <span class="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">Bantul, Kulonprogo, Gunungkidul</span>
                                 <h3 id="stat-lain" class="text-3xl font-black text-purple-600 dark:text-purple-300 mt-1">0</h3>
                             </div>
                             <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg border border-purple-500/20">
@@ -544,14 +544,14 @@
                 </div>
 
                 <!-- Sebaran Berdasarkan Tingkatan Section -->
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-[2.5rem] shadow-sm space-y-6">
-                    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex items-center justify-between">
+                <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-6 md:p-8 rounded-[2.5rem] shadow-sm space-y-6">
+                    <div class="border-b border-slate-300 dark:border-slate-800 pb-4 flex items-center justify-between">
                         <div>
                             <h3 class="font-black text-slate-900 dark:text-white text-base flex items-center gap-2.5">
                                 <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs shadow-inner"><i class="fa-solid fa-chart-bar"></i></div>
                                 Sebaran Anggota Berdasarkan Tingkatan
                             </h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Grafik visualisasi jumlah pesilat per tingkat di wilayah DIY.</p>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Grafik visualisasi jumlah pesilat per tingkat di wilayah DIY.</p>
                         </div>
                     </div>
 
@@ -563,14 +563,14 @@
 
             <!-- TAB 2: DAFTAR ANGGOTA -->
             <div id="tab-anggota" class="tab-content hidden space-y-6">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-[2.5rem] shadow-sm space-y-6">
-                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+                <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-6 md:p-8 rounded-[2.5rem] shadow-sm space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-300 dark:border-slate-800 pb-5">
                         <div>
                             <h3 class="font-black text-slate-900 dark:text-white text-lg flex items-center gap-2.5">
                                 Daftar Anggota Perisai Diri DIY
                                 <div class="w-9 h-9 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center text-sm shadow-inner"><i class="fa-solid fa-users"></i></div>
                             </h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Kelola data seluruh pesilat dan sinkronisasi otomatis dari Google Spreadsheet.</p>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Kelola data seluruh pesilat dan sinkronisasi otomatis dari Google Spreadsheet.</p>
                         </div>
                         <div class="flex items-center gap-2">
                             <button onclick="openPanduanPDFModal()" id="btn-download-pdf" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-[11px] uppercase rounded-xl shadow transition flex items-center gap-1.5">
@@ -585,10 +585,10 @@
                     <!-- Filter & Search Bar -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                            <input type="text" id="search-anggota" oninput="renderAnggotaTable()" placeholder="Ketik nama atau nomor induk..." class="w-full px-3.5 py-2 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
+                            <input type="text" id="search-anggota" oninput="renderAnggotaTable()" placeholder="Ketik nama atau nomor induk..." class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 focus:ring-2 focus:ring-rose-500 focus:outline-none transition font-medium">
                         </div>
                         <div>
-                            <select id="filter-cabang" onchange="renderAnggotaTable()" class="w-full px-3.5 py-2 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
+                            <select id="filter-cabang" onchange="renderAnggotaTable()" class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
                                 <option value="">Semua Cabang DIY</option>
                                 <option value="Kota Yogyakarta">Kota Yogyakarta</option>
                                 <option value="Sleman">Sleman</option>
@@ -598,17 +598,17 @@
                             </select>
                         </div>
                         <div>
-                            <select id="filter-tingkat-anggota" onchange="renderAnggotaTable()" class="w-full px-3.5 py-2 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
+                            <select id="filter-tingkat-anggota" onchange="renderAnggotaTable()" class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
                                 <option value="">Semua Tingkat</option>
                             </select>
                         </div>
                     </div>
 
                     <!-- Table Anggota -->
-                    <div class="overflow-x-auto rounded-[2rem] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 shadow-sm">
+                    <div class="overflow-x-auto rounded-[2rem] border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-950/60 shadow-sm">
                         <table class="w-full text-left border-collapse text-xs">
                             <thead>
-                                <tr class="bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 uppercase text-[10px] tracking-wider font-extrabold border-b border-slate-200 dark:border-slate-800">
+                                <tr class="bg-slate-200/90 dark:bg-slate-900 text-slate-800 dark:text-slate-300 uppercase text-[10px] tracking-wider font-extrabold border-b border-slate-300 dark:border-slate-800">
                                     <th class="p-4">Nama &amp; NIA</th>
                                     <th class="p-4">Jenis Kelamin</th>
                                     <th class="p-4 w-44">Tingkatan (Kiri)</th>
@@ -627,14 +627,14 @@
 
             <!-- TAB 3: PENJAGAAN UKT -->
             <div id="tab-penjagaan" class="tab-content hidden space-y-6">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-[2.5rem] shadow-sm space-y-6">
-                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+                <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-6 md:p-8 rounded-[2.5rem] shadow-sm space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-300 dark:border-slate-800 pb-5">
                         <div>
                             <h3 class="font-black text-slate-900 dark:text-white text-lg flex items-center gap-2.5">
                                 <div class="w-9 h-9 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm shadow-inner"><i class="fa-solid fa-stopwatch"></i></div>
                                 Penjagaan Waktu Ujian Kenaikan Tingkat (UKT)
                             </h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pemantauan otomatis masa latihan pesilat untuk kelayakan mengikuti UKT.</p>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Pemantauan otomatis masa latihan pesilat untuk kelayakan mengikuti UKT.</p>
                         </div>
                         <div>
                             <button onclick="openPanduanPDFModal()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-[11px] uppercase rounded-xl shadow transition flex items-center gap-1.5">
@@ -646,10 +646,10 @@
                     <!-- Filter & Search Bar -->
                     <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                         <div>
-                            <input type="text" id="search-penjagaan" oninput="renderPenjagaanTable()" placeholder="Ketik nama atau NIA pesilat..." class="w-full px-3.5 py-2 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
+                            <input type="text" id="search-penjagaan" oninput="renderPenjagaanTable()" placeholder="Ketik nama atau NIA pesilat..." class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
                         </div>
                         <div>
-                            <select id="filter-cabang-penjagaan" onchange="renderPenjagaanTable()" class="w-full px-3.5 py-2 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
+                            <select id="filter-cabang-penjagaan" onchange="renderPenjagaanTable()" class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
                                 <option value="">Semua Cabang DIY</option>
                                 <option value="Kota Yogyakarta">Kota Yogyakarta</option>
                                 <option value="Sleman">Sleman</option>
@@ -659,12 +659,12 @@
                             </select>
                         </div>
                         <div>
-                            <select id="filter-tingkat-penjagaan" onchange="renderPenjagaanTable()" class="w-full px-3.5 py-2 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
+                            <select id="filter-tingkat-penjagaan" onchange="renderPenjagaanTable()" class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
                                 <option value="">Semua Tingkat</option>
                             </select>
                         </div>
                         <div>
-                            <select id="filter-ukt-status" onchange="renderPenjagaanTable()" class="w-full px-3.5 py-2 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
+                            <select id="filter-ukt-status" onchange="renderPenjagaanTable()" class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
                                 <option value="">Semua Status UKT</option>
                                 <option value="Siap Ujian">Siap Ujian (Memenuhi Syarat)</option>
                                 <option value="Belum Cukup">Belum Cukup Waktu</option>
@@ -672,11 +672,12 @@
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto rounded-[2rem] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 shadow-sm">
+                    <div class="overflow-x-auto rounded-[2rem] border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-950/60 shadow-sm">
                         <table class="w-full text-left border-collapse text-xs">
                             <thead>
-                                <tr class="bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 uppercase text-[10px] tracking-wider font-extrabold border-b border-slate-200 dark:border-slate-800">
-                                    <th class="p-4 w-1/3">Nama &amp; NIA &amp; Tingkatan</th>
+                                <tr class="bg-slate-200/90 dark:bg-slate-900 text-slate-800 dark:text-slate-300 uppercase text-[10px] tracking-wider font-extrabold border-b border-slate-300 dark:border-slate-800">
+                                    <th class="p-4">Nama &amp; NIA</th>
+                                    <th class="p-4 w-40">Tingkat (Kiri)</th>
                                     <th class="p-4">Cabang &amp; Unit Latihan</th>
                                     <th class="p-4">Tgl Ujian Terakhir</th>
                                     <th class="p-4">Masa Latihan</th>
@@ -693,35 +694,35 @@
 
             <!-- TAB 4: FORM ANGGOTA BARU -->
             <div id="tab-form" class="tab-content hidden space-y-6">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-[2.5rem] shadow-sm space-y-6">
-                    <div class="border-b border-slate-200 dark:border-slate-800 pb-5">
+                <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-6 md:p-8 rounded-[2.5rem] shadow-sm space-y-6">
+                    <div class="border-b border-slate-300 dark:border-slate-800 pb-5">
                         <h3 class="font-black text-slate-900 dark:text-white text-lg flex items-center gap-2.5">
                             <div class="w-9 h-9 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center text-sm shadow-inner"><i class="fa-solid fa-user-plus"></i></div>
                             Tambah Anggota Baru
                         </h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Masukkan data pesilat baru ke dalam sistem database.</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Masukkan data pesilat baru ke dalam sistem database.</p>
                     </div>
 
                     <form id="form-tambah-anggota" onsubmit="handleTambahAnggota(event)" class="space-y-4 font-mono text-xs">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">NIA (Nomor Induk Anggota)</label>
-                                <input type="text" id="input-nia" required placeholder="Contoh: PD.DIY/2026/7/0009" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">NIA (Nomor Induk Anggota)</label>
+                                <input type="text" id="input-nia" required placeholder="Contoh: PD.DIY/2026/7/0009" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Nama Lengkap</label>
-                                <input type="text" id="input-nama" required placeholder="Contoh: Dimas Pratama" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Nama Lengkap</label>
+                                <input type="text" id="input-nama" required placeholder="Contoh: Dimas Pratama" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Jenis Kelamin</label>
-                                <select id="input-gender" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl font-bold text-slate-900 dark:text-white">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Jenis Kelamin</label>
+                                <select id="input-gender" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl font-bold text-slate-900 dark:text-white">
                                     <option value="Laki-laki">Laki-laki</option>
                                     <option value="Perempuan">Perempuan</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Cabang</label>
-                                <select id="input-cabang" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl font-bold text-slate-900 dark:text-white">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Cabang</label>
+                                <select id="input-cabang" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl font-bold text-slate-900 dark:text-white">
                                     <option value="Kota Yogyakarta">Kota Yogyakarta</option>
                                     <option value="Sleman">Sleman</option>
                                     <option value="Bantul">Bantul</option>
@@ -730,36 +731,36 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Unit Latihan</label>
-                                <input type="text" id="input-unit" required placeholder="Contoh: Unit UGM" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Unit Latihan</label>
+                                <input type="text" id="input-unit" required placeholder="Contoh: Unit UGM" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Tanggal Ujian Terakhir (UKT)</label>
-                                <input type="date" id="input-ukt" required class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Tanggal Ujian Terakhir (UKT)</label>
+                                <input type="date" id="input-ukt" required class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">No Ijazah Terakhir</label>
-                                <input type="text" id="input-noijazah" required placeholder="Contoh: IJZ/PD/DIY/2026/009" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">No Ijazah Terakhir</label>
+                                <input type="text" id="input-noijazah" required placeholder="Contoh: IJZ/PD/DIY/2026/009" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">NIK</label>
-                                <input type="text" id="input-nik" required placeholder="16 digit NIK" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">NIK</label>
+                                <input type="text" id="input-nik" required placeholder="16 digit NIK" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Tempat Lahir</label>
-                                <input type="text" id="input-tempatlahir" required placeholder="Contoh: Yogyakarta" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Tempat Lahir</label>
+                                <input type="text" id="input-tempatlahir" required placeholder="Contoh: Yogyakarta" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Tanggal Lahir</label>
-                                <input type="date" id="input-tanggallahir" required class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Tanggal Lahir</label>
+                                <input type="date" id="input-tanggallahir" required class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
                             </div>
                             <div class="sm:col-span-2">
-                                <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Alamat Lengkap</label>
-                                <textarea id="input-alamat" rows="2" required placeholder="Alamat domisili pesilat" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white"></textarea>
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Alamat Lengkap</label>
+                                <textarea id="input-alamat" rows="2" required placeholder="Alamat domisili pesilat" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white"></textarea>
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Tingkatan</label>
-                                <select id="input-tingkat" required onchange="onInputTingkatChange()" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl font-bold text-slate-900 dark:text-white">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Tingkatan</label>
+                                <select id="input-tingkat" required onchange="onInputTingkatChange()" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl font-bold text-slate-900 dark:text-white">
                                     <option value="Dasar I">Dasar I</option>
                                     <option value="Dasar II">Dasar II</option>
                                     <option value="Calon Keluarga">Calon Keluarga</option>
@@ -776,8 +777,8 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Jurus Wajib Sesuai Tingkatan</label>
-                                <input type="text" id="input-skills" placeholder="Contoh: Burung Mliwis" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white font-bold text-rose-600 dark:text-rose-400">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Jurus Wajib Sesuai Tingkatan</label>
+                                <input type="text" id="input-skills" placeholder="Contoh: Burung Mliwis" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white font-bold text-rose-600 dark:text-rose-400">
                             </div>
                         </div>
                         <div class="flex justify-end pt-4">
@@ -791,17 +792,17 @@
 
             <!-- TAB 5: KTA DIGITAL -->
             <div id="tab-kta" class="tab-content hidden space-y-6">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-[2.5rem] shadow-sm space-y-6">
-                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+                <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-6 md:p-8 rounded-[2.5rem] shadow-sm space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-300 dark:border-slate-800 pb-5">
                         <div>
                             <h3 class="font-black text-slate-900 dark:text-white text-lg flex items-center gap-2.5">
                                 <div class="w-9 h-9 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm shadow-inner"><i class="fa-solid fa-id-card"></i></div>
                                 Kartu Tanda Anggota (KTA) Digital
                             </h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pratinjau kartu anggota resmi Keluarga Silat Nasional Perisai Diri.</p>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Pratinjau kartu anggota resmi Keluarga Silat Nasional Perisai Diri.</p>
                         </div>
                         <div class="w-full sm:w-72">
-                            <select id="select-kta-member" onchange="updateKTAPreview()" class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-900 dark:text-white">
+                            <select id="select-kta-member" onchange="updateKTAPreview()" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-900 dark:text-white">
                                 <!-- Populated dynamically -->
                             </select>
                         </div>
@@ -873,14 +874,14 @@
 
             <!-- TAB 6: SKILLS / PRESTASI -->
             <div id="tab-skills" class="tab-content hidden space-y-6">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-[2.5rem] shadow-sm space-y-6">
-                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+                <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-6 md:p-8 rounded-[2.5rem] shadow-sm space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-300 dark:border-slate-800 pb-5">
                         <div>
                             <h3 class="font-black text-slate-900 dark:text-white text-lg flex items-center gap-2.5">
                                 <div class="w-9 h-9 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm shadow-inner"><i class="fa-solid fa-medal"></i></div>
                                 Skills &amp; Prestasi Anggota
                             </h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Daftar keahlian teknik Versi PD &amp; Versi IPSI pesilat.</p>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Daftar keahlian teknik Versi PD &amp; Versi IPSI pesilat.</p>
                         </div>
                         <div>
                             <button onclick="openPanduanPDFModal()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-[11px] uppercase rounded-xl shadow transition flex items-center gap-1.5">
@@ -892,10 +893,10 @@
                     <!-- Filter & Search Bar for Skills -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                            <input type="text" id="search-skills" oninput="renderSkillsTable()" placeholder="Ketik nama atau NIA pesilat..." class="w-full px-3.5 py-2 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
+                            <input type="text" id="search-skills" oninput="renderSkillsTable()" placeholder="Ketik nama atau NIA pesilat..." class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
                         </div>
                         <div>
-                            <select id="filter-cabang-skills" onchange="renderSkillsTable()" class="w-full px-3.5 py-2 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
+                            <select id="filter-cabang-skills" onchange="renderSkillsTable()" class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
                                 <option value="">Semua Cabang DIY</option>
                                 <option value="Kota Yogyakarta">Kota Yogyakarta</option>
                                 <option value="Sleman">Sleman</option>
@@ -905,7 +906,7 @@
                             </select>
                         </div>
                         <div>
-                            <select id="filter-kategori-skills" onchange="renderSkillsTable()" class="w-full px-3.5 py-2 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
+                            <select id="filter-kategori-skills" onchange="renderSkillsTable()" class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
                                 <option value="">Semua Kategori</option>
                                 <option value="Versi PD">Versi PD (Solospel / Serang Hindar / Kerapihan)</option>
                                 <option value="Versi IPSI">Versi IPSI (Tanding / Tunggal / Ganda / Beregu)</option>
@@ -913,10 +914,10 @@
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto rounded-[2rem] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 shadow-sm">
+                    <div class="overflow-x-auto rounded-[2rem] border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-950/60 shadow-sm">
                         <table class="w-full text-left border-collapse text-xs">
                             <thead>
-                                <tr class="bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 uppercase text-[10px] tracking-wider font-extrabold border-b border-slate-200 dark:border-slate-800">
+                                <tr class="bg-slate-200/90 dark:bg-slate-900 text-slate-800 dark:text-slate-300 uppercase text-[10px] tracking-wider font-extrabold border-b border-slate-300 dark:border-slate-800">
                                     <th class="p-4">Nama / Tempat &amp; Tanggal Lahir</th>
                                     <th class="p-4">Tingkatan</th>
                                     <th class="p-4">Cabang &amp; Unit Latihan</th>
@@ -1428,7 +1429,7 @@
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500">Tidak ada data pesilat ditemukan.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500 dark:text-slate-400">Tidak ada data pesilat ditemukan.</td></tr>`;
                 return;
             }
 
@@ -1438,8 +1439,8 @@
                 const genderShort = formatGenderShort(p.gender);
                 const isMale = genderShort === 'L';
                 const genderBadge = isMale
-                    ? `<span class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-[11px]" title="Laki-laki"><i class="fa-solid fa-mars"></i> L</span>`
-                    : `<span class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 font-bold text-[11px]" title="Perempuan"><i class="fa-solid fa-venus"></i> P</span>`;
+                    ? `<span class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-700 dark:text-blue-400 font-bold text-[11px]" title="Laki-laki"><i class="fa-solid fa-mars"></i> L</span>`
+                    : `<span class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-700 dark:text-rose-400 font-bold text-[11px]" title="Perempuan"><i class="fa-solid fa-venus"></i> P</span>`;
 
                 const jurusWajib = p.jurusWajib || getJurusWajibForTingkat(p.tingkat);
                 const skillsVal = p.skills || '-';
@@ -1450,7 +1451,7 @@
                     <tr class="hover:bg-slate-100 dark:hover:bg-slate-900/50 transition">
                         <td class="p-4">
                             <div class="font-bold text-slate-900 dark:text-white">${escapeHTML(p.nama)}</div>
-                            <div class="font-mono text-[10px] text-amber-600 dark:text-amber-400">${escapeHTML(p.nia)}</div>
+                            <div class="font-mono text-[10px] text-amber-700 dark:text-amber-400 font-bold">${escapeHTML(p.nia)}</div>
                         </td>
                         <td class="p-4">${genderBadge}</td>
                         <td class="p-4 w-44">
@@ -1458,22 +1459,22 @@
                         </td>
                         <td class="p-4">
                             <div class="space-y-0.5">
-                                <div class="font-bold text-rose-600 dark:text-rose-400 text-[11px]">${escapeHTML(jurusWajib)}</div>
-                                <div class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">Prestasi: ${escapeHTML(skillsVal)}</div>
+                                <div class="font-bold text-rose-700 dark:text-rose-400 text-[11px]">${escapeHTML(jurusWajib)}</div>
+                                <div class="text-[10px] text-slate-600 dark:text-slate-400 font-semibold">Prestasi: ${escapeHTML(skillsVal)}</div>
                             </div>
                         </td>
                         <td class="p-4">
                             <div class="space-y-1">
-                                <span class="inline-block px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-300 font-bold text-[10px] border border-amber-500/20">${escapeHTML(p.cabang)}</span>
-                                <div class="text-xs text-slate-700 dark:text-slate-300 font-semibold">${escapeHTML(p.unit)}</div>
+                                <span class="inline-block px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-800 dark:text-amber-300 font-extrabold text-[10px] border border-amber-500/30">${escapeHTML(p.cabang)}</span>
+                                <div class="text-xs text-slate-800 dark:text-slate-300 font-semibold">${escapeHTML(p.unit)}</div>
                             </div>
                         </td>
                         <td class="p-4 text-center">
                             <div class="flex items-center justify-center gap-1.5">
-                                <button onclick="openDetailModal('${p.id}')" class="p-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl transition" title="Detail"><i class="fa-solid fa-eye"></i></button>
+                                <button onclick="openDetailModal('${p.id}')" class="p-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl transition" title="Detail"><i class="fa-solid fa-eye"></i></button>
                                 ${!isRestricted ? `
-                                <button onclick="openEditModal('${p.id}')" class="p-2 bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 rounded-xl transition" title="Edit"><i class="fa-solid fa-pen"></i></button>
-                                <button onclick="deletePesilat('${p.id}')" class="p-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 rounded-xl transition" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+                                <button onclick="openEditModal('${p.id}')" class="p-2 bg-blue-500/10 hover:bg-blue-500/20 text-blue-700 dark:text-blue-400 rounded-xl transition" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deletePesilat('${p.id}')" class="p-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-400 rounded-xl transition" title="Hapus"><i class="fa-solid fa-trash"></i></button>
                                 ` : ''}
                             </div>
                         </td>
@@ -1566,7 +1567,7 @@
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-500">Tidak ada data penjagaan UKT.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500">Tidak ada data penjagaan UKT.</td></tr>`;
                 return;
             }
 
@@ -1601,7 +1602,9 @@
                         <td class="p-4">
                             <div class="font-bold text-slate-900 dark:text-white">${escapeHTML(p.nama)}</div>
                             <div class="font-mono text-[10px] text-amber-600 dark:text-amber-400">${escapeHTML(p.nia)}</div>
-                            <div class="mt-1"><span class="px-2 py-0.5 rounded-md text-[10px] border inline-block ${tingkatBadgeStyle}">${escapeHTML(p.tingkat)}</span></div>
+                        </td>
+                        <td class="p-4 w-40">
+                            <span class="px-3.5 py-1.5 rounded-xl border text-xs font-bold inline-block text-center whitespace-nowrap ${tingkatBadgeStyle}">${escapeHTML(p.tingkat)}</span>
                         </td>
                         <td class="p-4">
                             <div class="font-bold text-slate-900 dark:text-white">${escapeHTML(p.cabang)}</div>

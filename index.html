@@ -20,6 +20,8 @@
     </script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- HTML2PDF Library untuk mengunduh langsung sebagai file .pdf -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -45,98 +47,205 @@
             scrollbar-width: none;
         }
         @media print {
-            header, .tab-btn, button, input, select {
-                display: none !important;
+            body * {
+                visibility: hidden;
             }
-            body, #main-app {
+            #pdf-printable-area, #pdf-printable-area * {
+                visibility: visible;
+            }
+            #pdf-printable-area {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 12mm !important;
+                border: none !important;
+                box-shadow: none !important;
                 background: white !important;
                 color: black !important;
+                z-index: 99999 !important;
+            }
+            @page {
+                size: 330mm 210mm; /* F4 Landscape Size */
+                margin: 10mm;
             }
         }
     </style>
 </head>
-<body class="bg-[#f1f5f9] dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+<body class="bg-[#eef2f6] dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
 
-    <!-- LOGIN MODAL / OVERLAY -->
-    <div id="login-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
-        <div class="bg-gradient-to-br from-black via-rose-950 to-black border border-rose-500/40 rounded-[2rem] p-7 sm:p-8 max-w-[360px] sm:max-w-[400px] w-full shadow-2xl relative overflow-hidden">
-            <!-- Watermark Logo Background Accent moved to the left and slightly larger -->
-            <div class="absolute -left-8 -bottom-8 w-44 h-44 opacity-20 pointer-events-none flex items-center justify-center">
-                <img src="https://lh3.googleusercontent.com/d/1r7iW3E2FEPR6CQgUFl-pxvVOZLJhwnQx" alt="Watermark" class="w-full h-full object-contain filter grayscale contrast-200">
-            </div>
-            <div class="absolute -right-20 -top-20 w-40 h-40 bg-rose-600/20 rounded-full blur-2xl pointer-events-none"></div>
-            <div class="absolute -left-20 -bottom-20 w-40 h-40 bg-amber-500/20 rounded-full blur-2xl pointer-events-none"></div>
-
-            <div class="relative z-10 text-center space-y-4">
-                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto flex items-center justify-center">
-                    <img src="https://lh3.googleusercontent.com/d/1r7iW3E2FEPR6CQgUFl-pxvVOZLJhwnQx" alt="Logo PD" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/100x100/171717/ffffff?text=PD'">
-                </div>
-                <div>
-                    <h2 class="text-2xl sm:text-[28px] font-sans font-black text-yellow-300 uppercase tracking-wider" style="-webkit-text-stroke: 0.8px rgba(0, 0, 0, 0.95); text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">Si-Kelatnas PD</h2>
-                    <h3 class="text-[11px] sm:text-[12px] font-serif tracking-wide text-white font-medium mt-0.5 whitespace-nowrap">Sistem Informasi Keluarga Silat Nasional</h3>
-                    <p class="text-[11px] sm:text-[12px] font-serif tracking-wide text-sky-300 font-medium mt-0.5">Daerah Istimewa Yogyakarta</p>
-                </div>
-
-                <div id="login-error" class="hidden bg-rose-100 dark:bg-rose-950/80 border border-rose-300 dark:border-rose-700/60 text-rose-700 dark:text-rose-200 text-xs py-2 px-3 rounded-xl font-medium"></div>
-
-                <div class="space-y-3.5 pt-1 text-left font-mono text-xs">
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">User Name</label>
-                        <input type="text" id="login-role-select" placeholder="User Name..." class="w-full px-4 py-3 bg-slate-950/60 border border-slate-700 rounded-xl text-xs text-slate-100 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Password</label>
-                        <div class="relative">
-                            <input type="password" id="login-password" value="" placeholder="••••••••" class="w-full pl-4 pr-10 py-3 bg-slate-950/60 border border-slate-700 rounded-xl text-xs text-slate-100 focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
-                            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition focus:outline-none">
-                                <i id="toggle-pwd-icon" class="fa-solid fa-eye text-xs"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-end text-[11px] pt-0.5">
-                        <button type="button" onclick="openForgotModal()" class="text-rose-400 hover:underline font-bold transition">
-                            Lupa Password?
-                        </button>
-                    </div>
-                    <button onclick="handleLogin()" class="w-full py-2.5 px-6 bg-gradient-to-r from-rose-600 via-rose-700 to-amber-600 text-white font-black text-xs uppercase tracking-wider rounded-full shadow-lg hover:brightness-110 transition active:scale-[0.98]">
-                        Masuk Sistem
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL: LUPA PASSWORD -->
-    <div id="modal-forgot" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-amber-500/40 rounded-[2.5rem] p-8 max-w-md w-full shadow-2xl relative space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-200 dark:border-rose-900/40 pb-4">
-                <h3 class="font-black text-slate-900 dark:text-white text-base flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs shadow-inner"><i class="fa-solid fa-key"></i></div>
-                    Pemulihan Lupa Password
+    <!-- MODAL: PANDUAN & REVIEW UNDUH PDF -->
+    <div id="modal-panduan-pdf" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-amber-500/40 rounded-3xl p-5 sm:p-6 max-w-4xl w-full shadow-2xl relative space-y-4 max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-slate-300 dark:border-rose-900/40 pb-3 shrink-0">
+                <h3 class="font-black text-slate-900 dark:text-white text-sm sm:text-base flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs shadow-inner"><i class="fa-solid fa-file-pdf"></i></div>
+                    <span id="pdf-modal-header-title">Pilih Jenis &amp; Filter Laporan PDF</span>
                 </h3>
-                <button onclick="closeForgotModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition">
+                <button onclick="closePanduanPDFModal()" class="w-7 h-7 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition text-xs">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            
-            <div class="space-y-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                <p>Jika Anda lupa password akun login Si-Kelatnas PD, silakan gunakan prosedur pemulihan berikut:</p>
-                <div class="bg-slate-100 dark:bg-slate-950 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
-                    <div class="flex items-start gap-2.5">
-                        <span class="w-5 h-5 rounded-full bg-rose-500/20 text-rose-600 dark:text-rose-300 font-bold flex items-center justify-center text-[10px] shrink-0 mt-0.5">1</span>
-                        <p><strong class="text-slate-900 dark:text-white">Hubungi Admin Utama (Putri):</strong> Akun Putri memiliki hak akses penuh untuk mereset seluruh kredensial username dan password.</p>
+
+            <!-- Scrollable Content -->
+            <div class="overflow-y-auto flex-1 space-y-4 pr-1">
+                <!-- LANGKAH 1: LEMBAR PERINTAH & FILTER UNDUH PDF (Muncul pertama saat tombol Unduh ditekan) -->
+                <div id="pdf-step-filter" class="bg-slate-100 dark:bg-slate-950 p-4 sm:p-5 rounded-2xl border border-slate-300 dark:border-slate-800 space-y-4">
+                    <div class="font-sans font-extrabold text-slate-900 dark:text-white text-xs sm:text-sm flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-black uppercase">Langkah 1</span>
+                        Tentukan Jenis Laporan &amp; Filter Data yang Akan Diunduh:
                     </div>
-                    <div class="flex items-start gap-2.5">
-                        <span class="w-5 h-5 rounded-full bg-rose-500/20 text-rose-600 dark:text-rose-300 font-bold flex items-center justify-center text-[10px] shrink-0 mt-0.5">2</span>
-                        <p><strong class="text-slate-900 dark:text-white">Menu Akun:</strong> Jika Anda login sebagai Pendeta atau Admin Cabang, Anda dapat langsung mengganti password Anda sendiri melalui menu <strong class="text-amber-600 dark:text-amber-300">Pengaturan Akun</strong> di pojok kanan atas.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">1. Jenis Laporan</label>
+                            <select id="pdf-report-type" onchange="onPDFTypeChange()" class="w-full px-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl font-bold text-slate-900 dark:text-white">
+                                <option value="ringkasan">1. Ringkasan Data Anggota</option>
+                                <option value="anggota">2. Data Anggota (Detail)</option>
+                                <option value="ukt">3. Data Penjagaan UKT</option>
+                                <option value="prestasi">4. Data Prestasi Anggota</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">Filter Cabang</label>
+                            <select id="pdf-filter-cabang" onchange="populatePDFPreview()" class="w-full px-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl font-bold text-slate-900 dark:text-white">
+                                <option value="">Semua Cabang DIY</option>
+                                <option value="Kota Yogyakarta">Kota Yogyakarta</option>
+                                <option value="Sleman">Sleman</option>
+                                <option value="Bantul">Bantul</option>
+                                <option value="Kulonprogo">Kulonprogo</option>
+                                <option value="Gunungkidul">Gunungkidul</option>
+                            </select>
+                        </div>
+                        <div id="pdf-filter-tingkat-wrap">
+                            <label class="block text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">Filter Tingkat</label>
+                            <select id="pdf-filter-tingkat" onchange="populatePDFPreview()" class="w-full px-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl font-bold text-slate-900 dark:text-white">
+                                <option value="">Semua Tingkat</option>
+                            </select>
+                        </div>
+                        <div id="pdf-filter-extra-wrap">
+                            <label id="pdf-filter-extra-label" class="block text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">Filter Status / Kategori</label>
+                            <select id="pdf-filter-extra" onchange="populatePDFPreview()" class="w-full px-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl font-bold text-slate-900 dark:text-white">
+                                <option value="">Semua Data</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-300 dark:border-slate-800">
+                        <p class="text-[11px] text-slate-600 dark:text-slate-400">
+                            <i class="fa-solid fa-circle-info text-amber-500 mr-1"></i> Klik tombol di samping untuk menampilkan pratinjau dokumen cetak PDF sesuai filter di atas.
+                        </p>
+                        <button type="button" onclick="proceedToPDFPreview()" class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-rose-600 to-amber-600 hover:brightness-110 text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-md transition flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-solid fa-eye"></i> Lanjut ke Review Print PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- LANGKAH 2: LEMBAR REVIEW PRINT PDF & KONFIRMASI UNDUH (Tersembunyi sampai tombol lanjut diklik) -->
+                <div id="pdf-step-review" class="hidden space-y-4">
+                    <div class="flex items-center justify-between bg-amber-500/10 border border-amber-500/30 px-4 py-2.5 rounded-2xl">
+                        <div class="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-black uppercase">Langkah 2</span>
+                            Pratinjau Dokumen Siap Cetak / Unduh PDF
+                        </div>
+                        <button type="button" onclick="backToPDFFilterStep()" class="px-3 py-1 bg-white dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-lg text-[11px] font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-left text-[10px]"></i> Ubah Filter
+                        </button>
+                    </div>
+
+                    <!-- Interactive Paper Preview (Target for @media print) -->
+                    <div id="pdf-printable-area" class="bg-white text-slate-900 p-6 sm:p-10 rounded-2xl border-2 border-slate-300 shadow-inner space-y-5 max-w-none w-full mx-auto">
+                        <!-- Kop Laporan Resmi -->
+                        <div class="flex items-center justify-between border-b-2 border-slate-900 pb-3">
+                            <div class="flex items-center gap-3">
+                                <img src="https://lh3.googleusercontent.com/d/1r7iW3E2FEPR6CQgUFl-pxvVOZLJhwnQx" alt="Logo PD" class="w-12 h-12 object-contain" onerror="this.src='https://placehold.co/100x100/171717/ffffff?text=PD'">
+                                <div>
+                                    <div class="text-[10px] font-bold uppercase tracking-widest text-slate-600">Keluarga Silat Nasional Indonesia</div>
+                                    <div class="text-base sm:text-lg font-black uppercase tracking-wider text-rose-700 leading-tight">PERISAI DIRI — PENGDA DIY</div>
+                                    <div class="text-[10px] font-semibold text-slate-700">Laporan Resmi Rekapitulasi Anggota &amp; Penjagaan UKT (Format F4)</div>
+                                </div>
+                            </div>
+                            <div class="text-right font-mono text-[10px] text-slate-600">
+                                <div class="font-bold text-slate-900" id="pdf-preview-title">REKAP DATA ANGGOTA</div>
+                                <div id="pdf-preview-date">Tanggal Cetak: -</div>
+                                <div>Dicetak oleh: <span id="pdf-preview-user" class="font-bold text-slate-900">-</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Ringkasan Cepat di Dokumen -->
+                        <div id="pdf-preview-summary" class="grid grid-cols-3 sm:grid-cols-6 gap-2 bg-slate-100 p-3 rounded-xl border border-slate-200 text-center font-mono text-[10px]">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <!-- Tabel Preview Isi PDF -->
+                        <div class="overflow-x-auto border border-slate-300 rounded-lg">
+                            <table class="w-full text-left border-collapse text-[10px]">
+                                <thead id="pdf-preview-table-head">
+                                    <!-- Populated dynamically -->
+                                </thead>
+                                <tbody id="pdf-preview-table-body" class="divide-y divide-slate-200 text-slate-800">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Tanda Tangan Footer Dokumen -->
+                        <div class="flex justify-end pt-4 text-[10px] text-slate-700">
+                            <div class="text-center w-48 space-y-10">
+                                <div>
+                                    <div>Yogyakarta, <span id="pdf-preview-sign-date">-</span></div>
+                                    <div class="font-bold text-slate-900">Pengurus Daerah Perisai Diri DIY</div>
+                                </div>
+                                <div class="border-t border-slate-800 pt-1 font-bold text-slate-900">Sekretariat / Bidang Pembinaan</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Langkah Simpan PDF & Persetujuan -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+                        <div class="bg-slate-100 dark:bg-slate-950 p-3 rounded-2xl border border-slate-300 dark:border-slate-800 font-mono text-[10px] text-slate-700 dark:text-slate-300 space-y-1">
+                            <div class="font-sans font-extrabold text-slate-900 dark:text-white text-[11px] mb-1"><i class="fa-solid fa-circle-info text-amber-500 mr-1"></i> Pilih Tempat Penyimpanan:</div>
+                            <div>1. <strong class="text-rose-600 dark:text-rose-400">Cetak / Save as PDF</strong>: Gunakan tombol <em>Cetak Dokumen</em> lalu pilih <em>Save as PDF</em>.</div>
+                            <div>2. <strong class="text-rose-600 dark:text-rose-400">Folder Downloads PC</strong>: File otomatis tersimpan di folder <em>Downloads</em> browser Anda.</div>
+                            <div>3. <strong class="text-rose-600 dark:text-rose-400">Ekspor CSV / Google Drive</strong>: Simpan data tabel.</div>
+                        </div>
+
+                        <div class="bg-amber-500/10 border border-amber-500/30 p-3.5 rounded-2xl space-y-2">
+                            <div class="flex items-start gap-2.5">
+                                <input type="checkbox" id="agree-pdf-checkbox" onchange="togglePDFDownloadButton()" class="mt-0.5 w-4 h-4 text-rose-600 rounded border-slate-400 focus:ring-rose-500 cursor-pointer">
+                                <label for="agree-pdf-checkbox" class="text-[11px] font-bold text-slate-800 dark:text-slate-200 cursor-pointer select-none leading-snug">
+                                    Saya menyetujui unduhan laporan resmi Perisai Diri DIY.
+                                </label>
+                            </div>
+                            <div class="pt-1">
+                                <label class="block text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">Pilih Target Lokasi Simpan:</label>
+                                <select id="storage-location-target" class="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl font-bold text-slate-900 dark:text-white text-[11px]">
+                                    <option value="downloads">1. Folder Downloads Perangkat (Default)</option>
+                                    <option value="gdrive">2. Cloud Google Drive / Spreadsheet</option>
+                                    <option value="csv">3. File Spreadsheet Ekspor (.csv)</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="flex justify-end pt-2">
-                <button onclick="closeForgotModal()" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-2xl transition shadow">
-                    Mengerti / Kembali
+            <div class="flex justify-between items-center gap-2 pt-2 border-t border-slate-300 dark:border-slate-800 shrink-0">
+                <button onclick="closePanduanPDFModal()" class="px-4 py-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-white text-xs font-bold rounded-xl transition">
+                    Batal / Tutup
                 </button>
+                <div id="pdf-review-action-buttons" class="hidden items-center gap-2 flex-wrap">
+                    <div id="pdf-success-indicator" class="hidden items-center gap-1.5 px-3 py-1.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-400 rounded-xl text-[11px] font-bold">
+                        <i class="fa-solid fa-circle-check"></i> <span id="pdf-success-text">Berhasil Disimpan!</span>
+                    </div>
+                    <button id="btn-execute-pdf" onclick="executePDFDownload()" disabled class="px-4 py-2 bg-gradient-to-r from-rose-600 to-amber-600 text-white font-black text-xs uppercase tracking-wider rounded-xl transition shadow-lg opacity-50 cursor-not-allowed flex items-center gap-2">
+                        <i class="fa-solid fa-print"></i> Cetak / Save PDF
+                    </button>
+                    <button id="btn-download-file-pdf" onclick="downloadActualPDFFile()" disabled class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase tracking-wider rounded-xl transition shadow-lg opacity-50 cursor-not-allowed flex items-center gap-2">
+                        <i class="fa-solid fa-file-pdf"></i> Simpan File (.pdf)
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -166,57 +275,58 @@
         </div>
     </div>
 
-    <!-- MODAL: PANDUAN UNDUH PDF -->
-    <div id="modal-panduan-pdf" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-amber-500/40 rounded-3xl p-4 sm:p-5 max-w-sm w-full shadow-2xl relative space-y-3.5">
-            <div class="flex items-center justify-between border-b border-slate-200 dark:border-rose-900/40 pb-2.5">
-                <h3 class="font-black text-slate-900 dark:text-white text-xs sm:text-sm flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-[10px] shadow-inner"><i class="fa-solid fa-file-pdf"></i></div>
-                    Cara Mudah Unduh PDF Laporan
-                </h3>
-                <button onclick="closePanduanPDFModal()" class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition text-xs">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+    <!-- LOGIN SCREEN (TAMPILAN AWAL & SAAT LOGOUT) -->
+    <div id="login-screen" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-rose-950 to-slate-950 overflow-y-auto">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.35)_0%,transparent_75%)] pointer-events-none"></div>
+        <!-- KTA Card-inspired Background & Border Aesthetic (Ukuran diperkecil: max-w-sm dan padding lebih ringkas) -->
+        <div class="bg-gradient-to-br from-slate-950 via-rose-950/95 to-slate-950 backdrop-blur-2xl border-2 border-amber-500/50 rounded-3xl p-6 sm:p-7 max-w-sm w-full shadow-[0_0_80px_rgba(225,29,72,0.45)] space-y-4 relative overflow-hidden">
+            <!-- Watermark Logo Background Accent (Di kiri bawah agak miring) -->
+            <div class="absolute -left-6 -bottom-6 w-44 h-44 opacity-20 pointer-events-none flex items-center justify-center transform -rotate-12">
+                <img src="https://lh3.googleusercontent.com/d/1r7iW3E2FEPR6CQgUFl-pxvVOZLJhwnQx" alt="Watermark" class="w-full h-full object-contain filter grayscale contrast-200">
             </div>
 
-            <div class="space-y-2.5 text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
-                <p>Ikuti langkah praktis berikut untuk menyimpan laporan ke format PDF:</p>
-                <div class="bg-slate-100 dark:bg-slate-950 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-1.5 font-mono text-[10px]">
-                    <div class="flex items-start gap-2">
-                        <span class="w-4 h-4 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 font-bold flex items-center justify-center text-[9px] shrink-0 mt-0.5">1</span>
-                        <p><strong class="text-slate-900 dark:text-white font-sans font-bold">Klik Unduh:</strong> Klik tombol <span class="text-amber-600 dark:text-amber-400 font-bold">Unduh PDF</span> di halaman.</p>
-                    </div>
-                    <div class="flex items-start gap-2">
-                        <span class="w-4 h-4 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 font-bold flex items-center justify-center text-[9px] shrink-0 mt-0.5">2</span>
-                        <p><strong class="text-slate-900 dark:text-white font-sans font-bold">Jendela Cetak:</strong> Dialog cetak browser akan terbuka.</p>
-                    </div>
-                    <div class="flex items-start gap-2">
-                        <span class="w-4 h-4 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 font-bold flex items-center justify-center text-[9px] shrink-0 mt-0.5">3</span>
-                        <p><strong class="text-slate-900 dark:text-white font-sans font-bold">Save as PDF:</strong> Ubah <em>Destination/Printer</em> ke <strong class="text-rose-600 dark:text-rose-400">Save as PDF</strong>.</p>
-                    </div>
-                    <div class="flex items-start gap-2">
-                        <span class="w-4 h-4 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 font-bold flex items-center justify-center text-[9px] shrink-0 mt-0.5">4</span>
-                        <p><strong class="text-slate-900 dark:text-white font-sans font-bold">Simpan File:</strong> Klik <strong class="text-emerald-600 dark:text-emerald-400">Save</strong> dan pilih lokasi penyimpanan.</p>
-                    </div>
+            <div class="absolute right-1/2 translate-x-1/2 -top-20 w-44 h-44 bg-rose-600/35 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-16 -bottom-16 w-44 h-44 bg-red-600/30 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="text-center space-y-2 relative z-10">
+                <div class="w-18 h-18 sm:w-20 sm:h-20 mx-auto flex items-center justify-center">
+                    <img src="https://lh3.googleusercontent.com/d/1r7iW3E2FEPR6CQgUFl-pxvVOZLJhwnQx" alt="Logo PD" class="w-full h-full object-contain drop-shadow-[0_4px_20px_rgba(225,29,72,0.85)]" onerror="this.src='https://placehold.co/100x100/881337/ffffff?text=PD'">
                 </div>
-
-                <!-- Tombol Persetujuan / Checkbox -->
-                <div class="bg-amber-500/10 border border-amber-500/30 p-2.5 rounded-xl flex items-start gap-2">
-                    <input type="checkbox" id="agree-pdf-checkbox" onchange="togglePDFDownloadButton()" class="mt-0.5 w-3.5 h-3.5 text-rose-600 rounded border-slate-300 focus:ring-rose-500 cursor-pointer">
-                    <label for="agree-pdf-checkbox" class="text-[10px] font-bold text-slate-800 dark:text-slate-200 cursor-pointer select-none leading-tight">
-                        Saya menyetujui ketentuan unduh laporan resmi Perisai Diri DIY dan siap melanjutkan.
-                    </label>
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-rose-500/20 text-amber-300 text-[9px] font-extrabold uppercase tracking-widest border border-rose-500/40 shadow-inner">Pengda DIY</span>
+                    <h2 class="text-lg font-black text-white tracking-wider uppercase mt-1">Si-Kelatnas PD</h2>
+                    <p class="text-[11px] font-serif italic text-rose-200/80">Sistem Informasi Keluarga Silat Nasional Perisai Diri</p>
                 </div>
             </div>
 
-            <div class="flex justify-between items-center gap-2 pt-1">
-                <button onclick="closePanduanPDFModal()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-white text-[10px] font-bold rounded-xl transition shadow">
-                    Tutup
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-3.5 text-xs font-mono relative z-10">
+                <div>
+                    <label class="block font-bold text-rose-200 uppercase mb-1 text-[11px]">Username / Akun</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-rose-400 text-xs"><i class="fa-solid fa-user"></i></span>
+                        <input type="text" id="login-username-input" required placeholder="Masukkan username" class="w-full pl-9 pr-3.5 py-2.5 bg-slate-950/80 border border-rose-700/60 rounded-xl font-bold text-white placeholder-rose-300/40 focus:ring-2 focus:ring-amber-400 focus:outline-none shadow-inner text-xs">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-rose-200 uppercase mb-1 text-[11px]">Password / Kata Sandi</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-rose-400 text-xs"><i class="fa-solid fa-lock"></i></span>
+                        <input type="password" id="login-password-input" required placeholder="Masukkan password..." class="w-full pl-9 pr-11 py-2.5 bg-slate-950/80 border border-rose-700/60 rounded-xl text-white placeholder-rose-300/40 focus:ring-2 focus:ring-amber-400 focus:outline-none shadow-inner text-xs">
+                        <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-rose-400 hover:text-white transition focus:outline-none" title="Lihat/Sembunyikan Sandi">
+                            <i id="password-eye-icon" class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-end mt-1">
+                        <a href="#" onclick="handleForgotPassword(event)" class="text-[10px] font-sans font-bold text-amber-300 hover:underline">Lupa Sandi?</a>
+                    </div>
+                </div>
+                <div id="login-error-msg" class="hidden p-2.5 rounded-xl bg-rose-500/20 border border-rose-400/50 text-amber-200 font-bold text-center text-[11px]">
+                    Username atau password salah! Silakan periksa kembali.
+                </div>
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 text-white font-black uppercase tracking-wider rounded-xl shadow-lg shadow-rose-950 hover:brightness-110 transition flex items-center justify-center gap-2 border border-rose-400/30 text-xs">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Masuk
                 </button>
-                <button id="btn-execute-pdf" onclick="executePDFDownload()" disabled class="px-4 py-2 bg-gradient-to-r from-rose-600 to-amber-600 text-white font-black text-[10px] uppercase tracking-wider rounded-xl transition shadow-lg opacity-50 cursor-not-allowed">
-                    Lanjut Unduh PDF
-                </button>
-            </div>
+            </form>
         </div>
     </div>
 
@@ -339,7 +449,7 @@
     </div>
 
     <!-- MAIN APP CONTAINER -->
-    <div id="main-app" class="hidden flex-1 flex flex-col">
+    <div id="main-app" class="flex-1 flex flex-col">
         
         <!-- HEADER -->
         <header class="bg-[#f8fafc]/95 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-300 dark:border-rose-900/45 sticky top-0 z-40 shadow-sm">
@@ -362,7 +472,7 @@
                     </div>
 
                     <!-- Tombol Sinkronisasi Manual Kirim Pembaruan -->
-                    <button onclick="syncToServer()" class="px-3 py-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/40 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 shadow-sm" title="Kirim Pembaruan ke URL">
+                    <button onclick="syncToServer()" class="action-restricted px-3 py-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/40 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 shadow-sm" title="Kirim Pembaruan ke URL">
                         <i class="fa-solid fa-cloud-arrow-up"></i> <span class="hidden lg:inline">Kirim Pembaruan</span>
                     </button>
 
@@ -374,13 +484,17 @@
                     <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-amber-300 flex items-center justify-center hover:bg-slate-300 dark:hover:bg-slate-700 transition" title="Ganti Tema">
                         <i id="theme-icon" class="fa-solid fa-moon text-xs"></i>
                     </button>
-                    <!-- Account Settings Button -->
-                    <button onclick="openAccountModal()" class="px-3 py-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-slate-300 dark:border-slate-700">
+                    <!-- Account Settings Button (Super Admin Only) -->
+                    <button id="btn-account-settings" onclick="openAccountModal()" class="superadmin-only px-3 py-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-slate-300 dark:border-slate-700">
                         <i class="fa-solid fa-user-gear text-rose-600 dark:text-rose-500"></i> Akun
                     </button>
-                    <!-- Logout Button -->
-                    <button onclick="handleLogout()" class="px-3.5 py-2 bg-rose-100 dark:bg-rose-950/80 hover:bg-rose-200 dark:hover:bg-rose-900 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-800 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
-                        <i class="fa-solid fa-power-off text-rose-600 dark:text-rose-500"></i> Keluar
+                    <!-- Tombol Unduh Terpusat (Di sebelah tombol keluar) -->
+                    <button onclick="openPanduanPDFModal('anggota')" title="Unduh / Cetak Laporan" class="px-3.5 py-2 bg-gradient-to-r from-rose-600 to-amber-600 hover:brightness-110 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-file-arrow-down text-xs"></i> <span class="hidden sm:inline">Unduh Laporan</span>
+                    </button>
+                    <!-- Logout Button (Power Off Icon) -->
+                    <button onclick="handleLogout()" title="Keluar / Logout" class="w-9 h-9 bg-rose-100 dark:bg-rose-950/80 hover:bg-rose-200 dark:hover:bg-rose-900 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-800 rounded-xl text-xs font-bold transition flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-power-off text-rose-600 dark:text-rose-500"></i>
                     </button>
                 </div>
             </div>
@@ -427,14 +541,11 @@
                         </div>
                         <p class="text-[10px] text-slate-300">Sistem Informasi Keluarga Silat Nasional Perisai Diri</p>
                     </div>
-                    <div class="relative z-10 shrink-0 flex gap-2">
-                        <button onclick="openPanduanPDFModal()" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[10px] uppercase rounded-lg shadow transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-file-pdf text-[9px]"></i> Unduh Laporan
-                        </button>
+                    <div class="relative z-10 shrink-0 flex flex-wrap gap-2 justify-center">
                         <button onclick="fetchFromPublishedCSV(true)" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-black text-[10px] uppercase rounded-lg shadow transition flex items-center gap-1.5">
                             <i class="fa-solid fa-rotate text-[9px]"></i> Tarik Data
                         </button>
-                        <button onclick="syncToServer()" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[10px] uppercase rounded-lg shadow transition flex items-center gap-1.5">
+                        <button onclick="syncToServer()" class="action-restricted px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[10px] uppercase rounded-lg shadow transition flex items-center gap-1.5">
                             <i class="fa-solid fa-cloud-arrow-up text-[9px]"></i> Kirim Pembaruan
                         </button>
                     </div>
@@ -608,9 +719,6 @@
                             <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Kelola data seluruh pesilat dan sinkronisasi otomatis dari Google Spreadsheet.</p>
                         </div>
                         <div class="flex items-center gap-2">
-                            <button onclick="openPanduanPDFModal()" id="btn-download-pdf" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-[11px] uppercase rounded-xl shadow transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-file-pdf text-[10px]"></i> Unduh PDF
-                            </button>
                             <button onclick="switchTab('tab-form')" id="btn-tambah-anggota" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px] uppercase rounded-xl shadow transition flex items-center gap-1.5 action-restricted">
                                 <i class="fa-solid fa-user-plus text-[10px]"></i> Tambah
                             </button>
@@ -670,11 +778,6 @@
                                 Penjagaan Waktu Ujian Kenaikan Tingkat (UKT)
                             </h3>
                             <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Pemantauan otomatis masa latihan pesilat untuk kelayakan mengikuti UKT.</p>
-                        </div>
-                        <div>
-                            <button onclick="openPanduanPDFModal()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-[11px] uppercase rounded-xl shadow transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-file-pdf text-[10px]"></i> Unduh PDF UKT
-                            </button>
                         </div>
                     </div>
 
@@ -918,11 +1021,6 @@
                             </h3>
                             <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Daftar keahlian teknik Versi PD &amp; Versi IPSI pesilat.</p>
                         </div>
-                        <div>
-                            <button onclick="openPanduanPDFModal()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-[11px] uppercase rounded-xl shadow transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-file-pdf text-[10px]"></i> Unduh PDF Skills
-                            </button>
-                        </div>
                     </div>
 
                     <!-- Filter & Search Bar for Skills -->
@@ -1083,21 +1181,148 @@
         }
 
         function populateTingkatDropdowns() {
-            const dropdownIds = ['filter-tingkat-anggota', 'filter-tingkat-penjagaan', 'input-tingkat', 'edit-tingkat'];
+            const dropdownIds = ['filter-tingkat-anggota', 'filter-tingkat-penjagaan', 'input-tingkat', 'edit-tingkat', 'pdf-filter-tingkat'];
             dropdownIds.forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
-                const currentVal = el.value;
-                let html = '';
-                if (id.startsWith('filter-')) {
-                    html += `<option value="">Semua Tingkat</option>`;
-                }
+                const isFilter = id.startsWith('filter-') || id.startsWith('pdf-filter-');
+                let html = isFilter ? '<option value="">Semua Tingkat</option>' : '';
                 listTingkatan.forEach(t => {
                     html += `<option value="${t}">${t}</option>`;
                 });
                 el.innerHTML = html;
-                if (currentVal) el.value = currentVal;
             });
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            const target = document.getElementById(tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-800 dark:text-amber-100 hover:bg-slate-300 dark:hover:bg-white/10 shrink-0';
+                if (btn.id === 'btn-tab-form' && currentUserRole === 'Setria') {
+                    btn.classList.add('hidden');
+                }
+            });
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.className = 'tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 bg-gradient-to-r from-rose-600 via-rose-700 to-amber-600 text-white shadow-lg shrink-0';
+            }
+        }
+
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                if (icon) icon.className = 'fa-solid fa-sun text-xs';
+            } else {
+                htmlEl.classList.add('dark');
+                if (icon) icon.className = 'fa-solid fa-moon text-xs';
+            }
+        }
+
+        function handleLogout() {
+            const userInput = document.getElementById('login-username-input');
+            const passInput = document.getElementById('login-password-input');
+            const errEl = document.getElementById('login-error-msg');
+            if (userInput) userInput.value = '';
+            if (passInput) passInput.value = '';
+            if (errEl) errEl.classList.add('hidden');
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        function togglePasswordVisibility() {
+            const passInput = document.getElementById('login-password-input');
+            const eyeIcon = document.getElementById('password-eye-icon');
+            if (!passInput || !eyeIcon) return;
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                eyeIcon.className = 'fa-solid fa-eye-slash';
+            } else {
+                passInput.type = 'password';
+                eyeIcon.className = 'fa-solid fa-eye';
+            }
+        }
+
+        function handleForgotPassword(e) {
+            e.preventDefault();
+            showNotification('Silakan hubungi Super Admin (Putri) atau Admin Pengda DIY untuk reset kata sandi akun Anda.', 'info');
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const userInput = document.getElementById('login-username-input');
+            const passInput = document.getElementById('login-password-input');
+            const errEl = document.getElementById('login-error-msg');
+            if (!userInput || !passInput) return;
+
+            const rawUser = userInput.value.trim();
+            const enteredPass = passInput.value;
+
+            const matchedRole = Object.keys(userCredentials).find(
+                role => role.toLowerCase() === rawUser.toLowerCase()
+            );
+
+            if (matchedRole && userCredentials[matchedRole] === enteredPass) {
+                currentUserRole = matchedRole;
+                if (errEl) errEl.classList.add('hidden');
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('main-app').classList.remove('hidden');
+                switchTab('tab-dashboard');
+                initApp();
+                showNotification(`Berhasil masuk sebagai ${matchedRole}!`, 'success');
+            } else {
+                if (errEl) errEl.classList.remove('hidden');
+            }
+        }
+
+        const branchRoles = ['Kota Yogyakarta', 'Sleman', 'Bantul', 'Kulonprogo', 'Gunungkidul'];
+        function isBranchAdmin() {
+            return branchRoles.includes(currentUserRole);
+        }
+        function canModifyPesilat(pesilatCabang) {
+            if (currentUserRole === 'Setria') return false;
+            if (isBranchAdmin()) {
+                return (pesilatCabang || '').trim().toLowerCase() === currentUserRole.trim().toLowerCase();
+            }
+            return true; // Putri & Pendeta dapat mengelola semua cabang
+        }
+
+        function canDeletePesilat() {
+            // Hanya Putri (Super Admin) dan Pendeta (Admin Pengda) yang dapat menghapus data anggota
+            return currentUserRole === 'Putri' || currentUserRole === 'Pendeta';
+        }
+
+        function openAccountModal() {
+            if (currentUserRole !== 'Putri') {
+                showNotification('Akses ditolak: Hanya Super Admin yang dapat melihat pengaturan akun.', 'error');
+                return;
+            }
+            const body = document.getElementById('account-settings-body');
+            if (body) {
+                let html = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 font-bold mb-3">Akun Aktif Saat Ini: <span class="uppercase">${escapeHTML(currentUserRole)}</span> (Super Admin)</div>`;
+                Object.keys(userCredentials).forEach(role => {
+                    html += `
+                        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                            <span class="font-bold text-slate-800 dark:text-slate-200">${escapeHTML(role)}</span>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="pass-edit-${escapeHTML(role)}" value="${escapeHTML(userCredentials[role])}" class="px-2.5 py-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-[11px] font-mono w-32 text-slate-900 dark:text-white">
+                                <button onclick="saveCredential('${escapeHTML(role)}')" class="px-2.5 py-1 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-[10px] font-bold">Simpan</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                body.innerHTML = html;
+            }
+            document.getElementById('modal-account').classList.remove('hidden');
+        }
+
+        function closeAccountModal() {
+            document.getElementById('modal-account').classList.add('hidden');
         }
 
         function renderDashboard() {
@@ -1105,160 +1330,349 @@
             const yogya = pesilatData.filter(p => p.cabang.trim().toLowerCase() === 'kota yogyakarta').length;
             const sleman = pesilatData.filter(p => p.cabang.trim().toLowerCase() === 'sleman').length;
             const bantul = pesilatData.filter(p => p.cabang.trim().toLowerCase() === 'bantul').length;
-            const kulonprogo = pesilatData.filter(p => p.cabang.trim().toLowerCase().replace(/\s+/g, '') === 'kulonprogo').length;
-            const gunungkidul = pesilatData.filter(p => p.cabang.trim().toLowerCase().replace(/\s+/g, '') === 'gunungkidul').length;
+            const kp = pesilatData.filter(p => p.cabang.trim().toLowerCase().replace(/\s+/g, '') === 'kulonprogo').length;
+            const gk = pesilatData.filter(p => p.cabang.trim().toLowerCase().replace(/\s+/g, '') === 'gunungkidul').length;
 
             const elTotal = document.getElementById('stat-total');
-            const elYogya = document.getElementById('stat-yogya');
-            const elSleman = document.getElementById('stat-sleman');
-            const elBantul = document.getElementById('stat-bantul');
-            const elKulonprogo = document.getElementById('stat-kulonprogo');
-            const elGunungkidul = document.getElementById('stat-gunungkidul');
-
             if (elTotal) elTotal.innerHTML = `${total} <span class="text-sm font-bold text-slate-500 dark:text-slate-400">Total Pesilat</span>`;
-            if (elYogya) elYogya.textContent = yogya;
-            if (elSleman) elSleman.textContent = sleman;
-            if (elBantul) elBantul.textContent = bantul;
-            if (elKulonprogo) elKulonprogo.textContent = kulonprogo;
-            if (elGunungkidul) elGunungkidul.textContent = gunungkidul;
+            if (document.getElementById('stat-yogya')) document.getElementById('stat-yogya').textContent = yogya;
+            if (document.getElementById('stat-sleman')) document.getElementById('stat-sleman').textContent = sleman;
+            if (document.getElementById('stat-bantul')) document.getElementById('stat-bantul').textContent = bantul;
+            if (document.getElementById('stat-kulonprogo')) document.getElementById('stat-kulonprogo').textContent = kp;
+            if (document.getElementById('stat-gunungkidul')) document.getElementById('stat-gunungkidul').textContent = gk;
 
             const tingkatGrid = document.getElementById('tingkat-stats-grid');
-            if (tingkatGrid) {
-                const counts = listTingkatan.map(t => {
-                    const normTarget = normalizeTingkat(t);
-                    return pesilatData.filter(p => normalizeTingkat(p.tingkat) === normTarget).length;
-                });
-                let maxCount = Math.max(...counts, 1);
+            if (!tingkatGrid) return;
 
-                let tingkatHtml = '';
-                listTingkatan.forEach((t, index) => {
-                    const count = counts[index];
-                    const percent = count > 0 ? Math.max(Math.round((count / maxCount) * 100), 4) : 0;
-                    
-                    tingkatHtml += `
-                        <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-amber-500/40 transition">
-                            <div class="w-36 shrink-0">
-                                <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">${t}</span>
-                            </div>
-                            <div class="flex-1 bg-slate-200 dark:bg-slate-900 h-3.5 rounded-full overflow-hidden relative">
-                                <div class="bg-gradient-to-r from-rose-600 to-amber-500 h-full rounded-full transition-all duration-500" style="width: ${percent}%"></div>
-                            </div>
-                            <div class="w-20 text-right shrink-0">
-                                <span class="text-xs font-black text-amber-600 dark:text-amber-300">${count}</span> <span class="text-[10px] text-slate-400 font-mono">pesilat</span>
-                            </div>
+            let html = '';
+            listTingkatan.forEach(t => {
+                const count = pesilatData.filter(p => normalizeTingkat(p.tingkat) === normalizeTingkat(t)).length;
+                const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+                const badgeStyle = getTingkatBadgeStyle(t);
+
+                html += `
+                    <div class="flex items-center gap-3 text-xs">
+                        <div class="w-36 shrink-0">
+                            <span class="px-3 py-1 rounded-lg border text-[11px] font-bold inline-block w-full text-center whitespace-nowrap ${badgeStyle}">${escapeHTML(t)}</span>
                         </div>
-                    `;
-                });
-                tingkatGrid.innerHTML = tingkatHtml;
-            }
-        }
-
-        function togglePasswordVisibility() {
-            const pwdInput = document.getElementById('login-password');
-            const icon = document.getElementById('toggle-pwd-icon');
-            if (pwdInput.type === 'password') {
-                pwdInput.type = 'text';
-                icon.className = 'fa-solid fa-eye-slash text-xs';
-            } else {
-                pwdInput.type = 'password';
-                icon.className = 'fa-solid fa-eye text-xs';
-            }
-        }
-
-        function handleLogin() {
-            const rawRole = document.getElementById('login-role-select').value.trim();
-            const pwd = document.getElementById('login-password').value;
-            const errDiv = document.getElementById('login-error');
-
-            const matchedKey = Object.keys(userCredentials).find(k => k.toLowerCase() === rawRole.toLowerCase());
-
-            if (matchedKey && pwd === userCredentials[matchedKey]) {
-                currentUserRole = matchedKey;
-                document.getElementById('login-error').classList.add('hidden');
-                document.getElementById('login-modal').classList.add('hidden');
-                document.getElementById('main-app').classList.remove('hidden');
-                initApp();
-            } else {
-                errDiv.textContent = 'User Name atau Password salah! Silakan periksa kembali.';
-                errDiv.classList.remove('hidden');
-            }
-        }
-
-        function handleLogout() {
-            currentUserRole = "Putri";
-            document.getElementById('login-password').value = '';
-            document.getElementById('login-modal').classList.remove('hidden');
-            document.getElementById('main-app').classList.add('hidden');
-        }
-
-        function toggleTheme() {
-            const html = document.documentElement;
-            const icon = document.getElementById('theme-icon');
-            if (html.classList.contains('dark')) {
-                html.classList.remove('dark');
-                icon.className = 'fa-solid fa-sun text-xs';
-            } else {
-                html.classList.add('dark');
-                icon.className = 'fa-solid fa-moon text-xs';
-            }
-        }
-
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.className = 'tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-700 dark:text-amber-100 hover:bg-slate-200 dark:hover:bg-white/10 shrink-0';
-            });
-            document.getElementById(tabId).classList.remove('hidden');
-            const activeBtn = document.getElementById('btn-' + tabId);
-            if (activeBtn) {
-                activeBtn.className = 'tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 bg-gradient-to-r from-rose-600 via-rose-700 to-amber-600 text-white shadow-lg shrink-0';
-            }
-        }
-
-        function openForgotModal() {
-            document.getElementById('modal-forgot').classList.remove('hidden');
-        }
-        function closeForgotModal() {
-            document.getElementById('modal-forgot').classList.add('hidden');
-        }
-
-        function openAccountModal() {
-            const body = document.getElementById('account-settings-body');
-            let html = `<p class="font-bold text-slate-900 dark:text-white mb-2">Status Login Saat Ini: <span class="text-rose-600">${currentUserRole}</span></p>`;
-            
-            if (currentUserRole === 'Putri') {
-                html += `<p class="text-slate-600 dark:text-slate-400 mb-3">Sebagai Putri (Akses Penuh), Anda dapat memperbarui password seluruh akun peran di bawah ini:</p>`;
-                html += `<div class="space-y-3 font-mono">`;
-                for (let r in userCredentials) {
-                    html += `<div class="flex items-center justify-between gap-3 bg-slate-100 dark:bg-slate-950 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
-                        <span class="font-bold text-xs w-36">${r}</span>
-                        <input type="text" id="pass-edit-${r}" value="${userCredentials[r]}" class="px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs w-full">
-                        <button onclick="saveCredential('${r}')" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-lg text-[10px] shrink-0">Simpan</button>
-                    </div>`;
-                }
-                html += `</div>`;
-            } else {
-                html += `<p class="text-slate-600 dark:text-slate-400 mb-3">Perbarui password akun Anda sendiri (${currentUserRole}):</p>`;
-                html += `<div class="space-y-3 font-mono">
-                    <div class="flex items-center justify-between gap-3 bg-slate-100 dark:bg-slate-950 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
-                        <span class="font-bold text-xs w-36">${currentUserRole}</span>
-                        <input type="text" id="pass-edit-${currentUserRole}" value="${userCredentials[currentUserRole]}" class="px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs w-full">
-                        <button onclick="saveCredential('${currentUserRole}')" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-lg text-[10px] shrink-0">Simpan</button>
+                        <div class="flex-1 bg-slate-200 dark:bg-slate-800 rounded-full h-3 overflow-hidden shadow-inner">
+                            <div class="bg-gradient-to-r from-rose-600 to-amber-500 h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                        <div class="w-20 text-right font-mono font-bold text-slate-800 dark:text-slate-200 shrink-0">
+                            ${count} <span class="text-[10px] text-slate-500">(${pct}%)</span>
+                        </div>
                     </div>
-                </div>`;
-            }
-            body.innerHTML = html;
-            document.getElementById('modal-account').classList.remove('hidden');
-        }
-        function closeAccountModal() {
-            document.getElementById('modal-account').classList.add('hidden');
+                `;
+            });
+            tingkatGrid.innerHTML = html;
         }
 
-        function openPanduanPDFModal() {
+        function openPanduanPDFModal(defaultType = 'ringkasan') {
             const chk = document.getElementById('agree-pdf-checkbox');
             if (chk) chk.checked = false;
             togglePDFDownloadButton();
+
+            // Reset tampilan ke Langkah 1 (Lembar Perintah & Filter Unduh PDF) terlebih dahulu
+            backToPDFFilterStep();
+
+            const typeSel = document.getElementById('pdf-report-type');
+            if (typeSel) {
+                typeSel.value = defaultType;
+            }
+
+            // Sinkronkan filter aktif dari tab masing-masing jika ada
+            const pdfCabang = document.getElementById('pdf-filter-cabang');
+            const pdfTingkat = document.getElementById('pdf-filter-tingkat');
+            if (isBranchAdmin()) {
+                if (pdfCabang) {
+                    pdfCabang.value = currentUserRole;
+                    pdfCabang.disabled = true;
+                }
+            } else {
+                if (pdfCabang) pdfCabang.disabled = false;
+                if (defaultType === 'anggota' || defaultType === 'ringkasan') {
+                    if (pdfCabang && document.getElementById('filter-cabang')) pdfCabang.value = document.getElementById('filter-cabang').value;
+                    if (pdfTingkat && document.getElementById('filter-tingkat-anggota')) pdfTingkat.value = document.getElementById('filter-tingkat-anggota').value;
+                } else if (defaultType === 'ukt') {
+                    if (pdfCabang && document.getElementById('filter-cabang-penjagaan')) pdfCabang.value = document.getElementById('filter-cabang-penjagaan').value;
+                    if (pdfTingkat && document.getElementById('filter-tingkat-penjagaan')) pdfTingkat.value = document.getElementById('filter-tingkat-penjagaan').value;
+                } else if (defaultType === 'prestasi') {
+                    if (pdfCabang && document.getElementById('filter-cabang-skills')) pdfCabang.value = document.getElementById('filter-cabang-skills').value;
+                }
+            }
+
+            onPDFTypeChange();
             document.getElementById('modal-panduan-pdf').classList.remove('hidden');
+        }
+
+        function proceedToPDFPreview() {
+            populatePDFPreview();
+            const stepFilter = document.getElementById('pdf-step-filter');
+            const stepReview = document.getElementById('pdf-step-review');
+            const actionBtns = document.getElementById('pdf-review-action-buttons');
+            const headerTitle = document.getElementById('pdf-modal-header-title');
+
+            if (stepFilter) stepFilter.classList.add('hidden');
+            if (stepReview) stepReview.classList.remove('hidden');
+            if (actionBtns) {
+                actionBtns.classList.remove('hidden');
+                actionBtns.classList.add('flex');
+            }
+            if (headerTitle) headerTitle.textContent = 'Review Pratinjau & Cetak / Unduh PDF';
+        }
+
+        function backToPDFFilterStep() {
+            const stepFilter = document.getElementById('pdf-step-filter');
+            const stepReview = document.getElementById('pdf-step-review');
+            const actionBtns = document.getElementById('pdf-review-action-buttons');
+            const headerTitle = document.getElementById('pdf-modal-header-title');
+
+            if (stepFilter) stepFilter.classList.remove('hidden');
+            if (stepReview) stepReview.classList.add('hidden');
+            if (actionBtns) {
+                actionBtns.classList.add('hidden');
+                actionBtns.classList.remove('flex');
+            }
+            if (headerTitle) headerTitle.textContent = 'Lembar Perintah & Filter Unduh PDF';
+        }
+
+        function onPDFTypeChange() {
+            const reportType = document.getElementById('pdf-report-type')?.value || 'ringkasan';
+            const extraWrap = document.getElementById('pdf-filter-extra-wrap');
+            const extraLabel = document.getElementById('pdf-filter-extra-label');
+            const extraSel = document.getElementById('pdf-filter-extra');
+            const tingkatWrap = document.getElementById('pdf-filter-tingkat-wrap');
+
+            if (tingkatWrap) {
+                if (reportType === 'ringkasan') tingkatWrap.classList.add('hidden');
+                else tingkatWrap.classList.remove('hidden');
+            }
+
+            if (reportType === 'ukt') {
+                if (extraWrap) extraWrap.classList.remove('hidden');
+                if (extraLabel) extraLabel.textContent = 'Filter Status UKT';
+                if (extraSel) {
+                    const prevVal = document.getElementById('filter-ukt-status')?.value || '';
+                    extraSel.innerHTML = `
+                        <option value="">Semua Status UKT</option>
+                        <option value="Siap Ujian">Siap Ujian (Memenuhi Syarat)</option>
+                        <option value="Belum Cukup">Belum Cukup Waktu</option>
+                    `;
+                    extraSel.value = prevVal;
+                }
+            } else if (reportType === 'prestasi') {
+                if (extraWrap) extraWrap.classList.remove('hidden');
+                if (extraLabel) extraLabel.textContent = 'Filter Kategori Skills';
+                if (extraSel) {
+                    const prevVal = document.getElementById('filter-kategori-skills')?.value || '';
+                    extraSel.innerHTML = `
+                        <option value="">Semua Kategori</option>
+                        <option value="Versi PD">Versi PD</option>
+                        <option value="Versi IPSI">Versi IPSI</option>
+                    `;
+                    extraSel.value = prevVal;
+                }
+            } else {
+                if (extraWrap) extraWrap.classList.add('hidden');
+            }
+
+            populatePDFPreview();
+        }
+
+        function populatePDFPreview() {
+            const now = new Date();
+            const dateFormatted = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            const reportType = document.getElementById('pdf-report-type')?.value || 'ringkasan';
+            const fCabang = isBranchAdmin() ? currentUserRole : (document.getElementById('pdf-filter-cabang')?.value || '');
+            const fTingkat = reportType === 'ringkasan' ? '' : (document.getElementById('pdf-filter-tingkat')?.value || '');
+            const fExtra = document.getElementById('pdf-filter-extra')?.value || '';
+
+            const titles = {
+                ringkasan: 'RINGKASAN DATA STATISTIK ANGGOTA',
+                anggota: 'LAPORAN DATA ANGGOTA PERISAI DIRI',
+                ukt: 'LAPORAN PENJAGAAN UJIAN KENAIKAN TINGKAT (UKT)',
+                prestasi: 'LAPORAN DATA PRESTASI & SKILLS ANGGOTA'
+            };
+
+            const elTitle = document.getElementById('pdf-preview-title');
+            const elDate = document.getElementById('pdf-preview-date');
+            const elSignDate = document.getElementById('pdf-preview-sign-date');
+            const elUser = document.getElementById('pdf-preview-user');
+            if (elTitle) elTitle.textContent = titles[reportType] || titles.ringkasan;
+            if (elDate) elDate.textContent = `Tanggal Cetak: ${dateFormatted}`;
+            if (elSignDate) elSignDate.textContent = dateFormatted;
+            if (elUser) elUser.textContent = currentUserRole;
+
+            // Filter data sesuai pilihan
+            const filteredList = pesilatData.filter(p => {
+                const matchCabang = fCabang === '' || p.cabang.trim().toLowerCase() === fCabang.trim().toLowerCase();
+                const matchTingkat = fTingkat === '' || normalizeTingkat(p.tingkat) === normalizeTingkat(fTingkat);
+                if (!matchCabang || !matchTingkat) return false;
+
+                if (reportType === 'ukt' && fExtra !== '') {
+                    const calc = calculateUKTStatus(p);
+                    if (calc.status !== fExtra) return false;
+                }
+                if (reportType === 'prestasi' && fExtra !== '') {
+                    const kat = getSkillsCategory(p.skills || '-');
+                    if (kat !== fExtra) return false;
+                }
+                return true;
+            });
+
+            // Summary counts berdasarkan data yang terfilter
+            const total = filteredList.length;
+            const yogya = filteredList.filter(p => p.cabang.trim().toLowerCase() === 'kota yogyakarta').length;
+            const sleman = filteredList.filter(p => p.cabang.trim().toLowerCase() === 'sleman').length;
+            const bantul = filteredList.filter(p => p.cabang.trim().toLowerCase() === 'bantul').length;
+            const kp = filteredList.filter(p => p.cabang.trim().toLowerCase().replace(/\s+/g, '') === 'kulonprogo').length;
+            const gk = filteredList.filter(p => p.cabang.trim().toLowerCase().replace(/\s+/g, '') === 'gunungkidul').length;
+
+            const summaryEl = document.getElementById('pdf-preview-summary');
+            if (summaryEl) {
+                summaryEl.innerHTML = `
+                    <div class="bg-white p-1.5 rounded border border-slate-200"><span class="text-slate-500 block text-[8px]">TOTAL DATA</span><strong class="text-xs text-rose-700">${total}</strong></div>
+                    <div class="bg-white p-1.5 rounded border border-slate-200"><span class="text-slate-500 block text-[8px]">KOTA YOGYA</span><strong class="text-xs text-slate-900">${yogya}</strong></div>
+                    <div class="bg-white p-1.5 rounded border border-slate-200"><span class="text-slate-500 block text-[8px]">SLEMAN</span><strong class="text-xs text-slate-900">${sleman}</strong></div>
+                    <div class="bg-white p-1.5 rounded border border-slate-200"><span class="text-slate-500 block text-[8px]">BANTUL</span><strong class="text-xs text-slate-900">${bantul}</strong></div>
+                    <div class="bg-white p-1.5 rounded border border-slate-200"><span class="text-slate-500 block text-[8px]">KULONPROGO</span><strong class="text-xs text-slate-900">${kp}</strong></div>
+                    <div class="bg-white p-1.5 rounded border border-slate-200"><span class="text-slate-500 block text-[8px]">GUNUNGKIDUL</span><strong class="text-xs text-slate-900">${gk}</strong></div>
+                `;
+            }
+
+            // Dynamic Table Header & Rows sesuai jenis laporan
+            const thead = document.getElementById('pdf-preview-table-head');
+            const tbody = document.getElementById('pdf-preview-table-body');
+            if (!thead || !tbody) return;
+
+            if (reportType === 'ringkasan') {
+                thead.innerHTML = `
+                    <tr class="bg-slate-800 text-white uppercase font-bold">
+                        <th class="p-2 border-r border-slate-600 text-center w-12">No</th>
+                        <th class="p-2 border-r border-slate-600">Tingkatan Pesilat</th>
+                        <th class="p-2 border-r border-slate-600 text-center">Jumlah Anggota</th>
+                        <th class="p-2 text-center">Persentase</th>
+                    </tr>
+                `;
+                tbody.innerHTML = listTingkatan.map((t, idx) => {
+                    const count = filteredList.filter(p => normalizeTingkat(p.tingkat) === normalizeTingkat(t)).length;
+                    const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+                    return `
+                        <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}">
+                            <td class="p-2 border-r border-slate-200 font-mono text-center">${idx + 1}</td>
+                            <td class="p-2 border-r border-slate-200 font-bold">${escapeHTML(t)}</td>
+                            <td class="p-2 border-r border-slate-200 font-mono font-bold text-center text-rose-700">${count} Pesilat</td>
+                            <td class="p-2 font-mono text-center">${pct}%</td>
+                        </tr>
+                    `;
+                }).join('') + `
+                    <tr class="bg-slate-200 font-black text-slate-900">
+                        <td colspan="2" class="p-2 border-r border-slate-300 text-right uppercase">Total Keseluruhan</td>
+                        <td class="p-2 border-r border-slate-300 font-mono text-center text-rose-700">${total} Pesilat</td>
+                        <td class="p-2 font-mono text-center">100%</td>
+                    </tr>
+                `;
+            } else if (reportType === 'ukt') {
+                thead.innerHTML = `
+                    <tr class="bg-slate-800 text-white uppercase font-bold">
+                        <th class="p-2 border-r border-slate-600">No</th>
+                        <th class="p-2 border-r border-slate-600">NIA</th>
+                        <th class="p-2 border-r border-slate-600">Nama Lengkap</th>
+                        <th class="p-2 border-r border-slate-600">Tingkat</th>
+                        <th class="p-2 border-r border-slate-600">Cabang &amp; Unit</th>
+                        <th class="p-2 border-r border-slate-600">UKT Terakhir</th>
+                        <th class="p-2">Status &amp; Target UKT</th>
+                    </tr>
+                `;
+                if (filteredList.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-500">Tidak ada data Penjagaan UKT yang sesuai filter.</td></tr>`;
+                } else {
+                    tbody.innerHTML = filteredList.map((p, idx) => {
+                        const calc = calculateUKTStatus(p);
+                        return `
+                            <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}">
+                                <td class="p-2 border-r border-slate-200 font-mono text-center">${idx + 1}</td>
+                                <td class="p-2 border-r border-slate-200 font-mono font-semibold whitespace-nowrap">${escapeHTML(p.nia)}</td>
+                                <td class="p-2 border-r border-slate-200 font-bold">${escapeHTML(p.nama)}</td>
+                                <td class="p-2 border-r border-slate-200 font-bold whitespace-nowrap">${escapeHTML(p.tingkat)}</td>
+                                <td class="p-2 border-r border-slate-200"><span class="font-bold">${escapeHTML(p.cabang)}</span> - ${escapeHTML(p.unit)}</td>
+                                <td class="p-2 border-r border-slate-200 font-mono">${escapeHTML(calc.uktBulanTahun)} (${calc.diffMonths} Bln)</td>
+                                <td class="p-2 font-bold ${calc.isReady ? 'text-emerald-700' : 'text-rose-700'}">${escapeHTML(calc.status)} &bull; Target: ${escapeHTML(calc.targetLabel)}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            } else if (reportType === 'prestasi') {
+                thead.innerHTML = `
+                    <tr class="bg-slate-800 text-white uppercase font-bold">
+                        <th class="p-2 border-r border-slate-600">No</th>
+                        <th class="p-2 border-r border-slate-600">NIA</th>
+                        <th class="p-2 border-r border-slate-600">Nama &amp; TTL</th>
+                        <th class="p-2 border-r border-slate-600">Tingkat</th>
+                        <th class="p-2 border-r border-slate-600">Cabang &amp; Unit</th>
+                        <th class="p-2 border-r border-slate-600">Jurus Wajib</th>
+                        <th class="p-2">Prestasi &amp; Kategori</th>
+                    </tr>
+                `;
+                if (filteredList.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-500">Tidak ada data Prestasi Anggota yang sesuai filter.</td></tr>`;
+                } else {
+                    tbody.innerHTML = filteredList.map((p, idx) => {
+                        const ttl = (p.tempatlahir && p.tanggallahir) ? `${p.tempatlahir}, ${p.tanggallahir}` : (p.tempatlahir || '-');
+                        const jurus = p.jurusWajib || getJurusWajibForTingkat(p.tingkat);
+                        const skillsVal = p.skills || '-';
+                        const kat = getSkillsCategory(skillsVal);
+                        return `
+                            <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}">
+                                <td class="p-2 border-r border-slate-200 font-mono text-center">${idx + 1}</td>
+                                <td class="p-2 border-r border-slate-200 font-mono font-semibold whitespace-nowrap">${escapeHTML(p.nia)}</td>
+                                <td class="p-2 border-r border-slate-200"><div class="font-bold">${escapeHTML(p.nama)}</div><div class="text-[8.5px] text-slate-600">${escapeHTML(ttl)}</div></td>
+                                <td class="p-2 border-r border-slate-200 font-bold whitespace-nowrap">${escapeHTML(p.tingkat)}</td>
+                                <td class="p-2 border-r border-slate-200"><span class="font-bold">${escapeHTML(p.cabang)}</span> - ${escapeHTML(p.unit)}</td>
+                                <td class="p-2 border-r border-slate-200 font-semibold">${escapeHTML(jurus)}</td>
+                                <td class="p-2 font-bold text-rose-700">${escapeHTML(skillsVal)} (${kat})</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            } else {
+                // Default: Data Anggota
+                thead.innerHTML = `
+                    <tr class="bg-slate-800 text-white uppercase font-bold">
+                        <th class="p-2 border-r border-slate-600">No</th>
+                        <th class="p-2 border-r border-slate-600">NIA</th>
+                        <th class="p-2 border-r border-slate-600">Nama Lengkap</th>
+                        <th class="p-2 border-r border-slate-600">L/P</th>
+                        <th class="p-2 border-r border-slate-600">Tingkat</th>
+                        <th class="p-2 border-r border-slate-600">Cabang &amp; Unit</th>
+                        <th class="p-2">Jurus Wajib &amp; Prestasi</th>
+                    </tr>
+                `;
+                if (filteredList.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-500">Tidak ada data anggota yang sesuai filter.</td></tr>`;
+                } else {
+                    tbody.innerHTML = filteredList.map((p, idx) => {
+                        const jurus = p.jurusWajib || getJurusWajibForTingkat(p.tingkat);
+                        const prestasi = p.skills && p.skills !== '-' ? ` | Prestasi: ${p.skills}` : '';
+                        return `
+                            <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}">
+                                <td class="p-2 border-r border-slate-200 font-mono text-center">${idx + 1}</td>
+                                <td class="p-2 border-r border-slate-200 font-mono font-semibold whitespace-nowrap">${escapeHTML(p.nia)}</td>
+                                <td class="p-2 border-r border-slate-200 font-bold">${escapeHTML(p.nama)}</td>
+                                <td class="p-2 border-r border-slate-200 text-center font-bold">${formatGenderShort(p.gender)}</td>
+                                <td class="p-2 border-r border-slate-200 font-bold whitespace-nowrap">${escapeHTML(p.tingkat)}</td>
+                                <td class="p-2 border-r border-slate-200">
+                                    <div class="font-bold">${escapeHTML(p.cabang)}</div>
+                                    <div class="text-[9px] text-slate-600">${escapeHTML(p.unit)}</div>
+                                </td>
+                                <td class="p-2 text-[9px]">
+                                    <span class="font-bold text-rose-700">${escapeHTML(jurus)}</span><span class="text-slate-600">${escapeHTML(prestasi)}</span>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            }
         }
         function closePanduanPDFModal() {
             document.getElementById('modal-panduan-pdf').classList.add('hidden');
@@ -1266,15 +1680,24 @@
         function togglePDFDownloadButton() {
             const chk = document.getElementById('agree-pdf-checkbox');
             const btn = document.getElementById('btn-execute-pdf');
-            if (!chk || !btn) return;
+            const btnFile = document.getElementById('btn-download-file-pdf');
+            if (!chk || !btn || !btnFile) return;
             if (chk.checked) {
                 btn.disabled = false;
                 btn.classList.remove('opacity-50', 'cursor-not-allowed');
                 btn.classList.add('hover:brightness-110');
+                
+                btnFile.disabled = false;
+                btnFile.classList.remove('opacity-50', 'cursor-not-allowed');
+                btnFile.classList.add('hover:brightness-110');
             } else {
                 btn.disabled = true;
                 btn.classList.add('opacity-50', 'cursor-not-allowed');
                 btn.classList.remove('hover:brightness-110');
+                
+                btnFile.disabled = true;
+                btnFile.classList.add('opacity-50', 'cursor-not-allowed');
+                btnFile.classList.remove('hover:brightness-110');
             }
         }
         function executePDFDownload() {
@@ -1283,8 +1706,117 @@
                 showNotification('Harap centang kotak persetujuan terlebih dahulu sebelum melanjutkan!', 'error');
                 return;
             }
-            closePanduanPDFModal();
-            setTimeout(() => window.print(), 200);
+            window.print();
+        }
+
+        function downloadActualPDFFile() {
+            const chk = document.getElementById('agree-pdf-checkbox');
+            if (!chk || !chk.checked) {
+                showNotification('Harap centang kotak persetujuan terlebih dahulu sebelum mengunduh!', 'error');
+                return;
+            }
+
+            const targetLoc = document.getElementById('storage-location-target')?.value || 'downloads';
+            
+            if (targetLoc === 'gdrive') {
+                showNotification('Menyimpan dan mencadangkan data ke Google Drive / Spreadsheet...', 'info');
+                syncToServer();
+                return;
+            } else if (targetLoc === 'csv') {
+                showNotification('Mengekspor data ke file Spreadsheet (.csv)...', 'success');
+                exportDataAsCSV();
+                return;
+            }
+            
+            const printableArea = document.getElementById('pdf-printable-area');
+            if (!printableArea) return;
+
+            const reportType = document.getElementById('pdf-report-type')?.value || 'laporan';
+            const fileName = `Laporan_F4_${reportType.toUpperCase()}_Perisai_Diri_DIY_${new Date().toISOString().slice(0,10)}.pdf`;
+
+            const successIndicator = document.getElementById('pdf-success-indicator');
+            const successText = document.getElementById('pdf-success-text');
+            const btnFile = document.getElementById('btn-download-file-pdf');
+
+            if (btnFile) {
+                btnFile.disabled = true;
+                btnFile.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Membuat PDF F4...';
+            }
+
+            showNotification('Sedang mengonversi dokumen ke format F4 Landscape (.pdf)...', 'info');
+
+            if (typeof html2pdf !== 'undefined') {
+                const opt = {
+                    margin:       [8, 8, 8, 8],
+                    filename:     fileName,
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 2, useCORS: true, logging: false },
+                    jsPDF:        { unit: 'mm', format: [330, 210], orientation: 'landscape' } // F4 Landscape: 330mm x 210mm
+                };
+
+                html2pdf().set(opt).from(printableArea).save().then(() => {
+                    if (btnFile) {
+                        btnFile.disabled = false;
+                        btnFile.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Simpan File (.pdf)';
+                    }
+                    if (successIndicator && successText) {
+                        successText.textContent = 'File F4 .PDF Berhasil Disimpan!';
+                        successIndicator.classList.remove('hidden');
+                        successIndicator.classList.add('flex');
+                    }
+                    showNotification(`File F4 ${fileName} berhasil diunduh ke folder Downloads!`, 'success');
+                }).catch(err => {
+                    console.error('Gagal generate PDF F4:', err);
+                    if (btnFile) {
+                        btnFile.disabled = false;
+                        btnFile.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Simpan File (.pdf)';
+                    }
+                    showNotification('Terjadi kendala saat membuat PDF. Silakan gunakan tombol Cetak.', 'error');
+                });
+            } else {
+                if (btnFile) {
+                    btnFile.disabled = false;
+                    btnFile.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Simpan File (.pdf)';
+                }
+                window.print();
+            }
+
+            setTimeout(() => {
+                if (successIndicator) {
+                    successIndicator.classList.add('hidden');
+                    successIndicator.classList.remove('flex');
+                }
+            }, 6000);
+        }
+
+        function exportDataAsCSV() {
+            let csvContent = "data:text/csv;charset=utf-8,NIA,Nama,Gender,Cabang,Unit,Tingkat,No Ijazah,Prestasi Skills,UKT,Tempat Lahir,Tanggal Lahir,Alamat,NIK\r\n";
+            pesilatData.forEach(p => {
+                const row = [
+                    `"${p.nia || ''}"`,
+                    `"${p.nama || ''}"`,
+                    `"${p.gender || ''}"`,
+                    `"${p.cabang || ''}"`,
+                    `"${p.unit || ''}"`,
+                    `"${p.tingkat || ''}"`,
+                    `"${p.noijazah || ''}"`,
+                    `"${p.skills || ''}"`,
+                    `"${p.ukt || ''}"`,
+                    `"${p.tempatlahir || ''}"`,
+                    `"${p.tanggallahir || ''}"`,
+                    `"${p.alamat || ''}"`,
+                    `"${p.nik || ''}"`
+                ];
+                csvContent += row.join(",") + "\r\n";
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Laporan_Perisai_Diri_DIY_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         }
 
         function saveCredential(role) {
@@ -1350,15 +1882,60 @@
         function initApp() {
             const roleName = document.getElementById('current-user-name');
             const roleBadge = document.getElementById('current-user-role');
-            if (roleName) roleName.textContent = currentUserRole;
+            const isSuperAdmin = currentUserRole === 'Putri';
+            const isReadOnly = currentUserRole === 'Setria';
+            const branchAdmin = isBranchAdmin();
+
+            if (roleName) {
+                roleName.textContent = isSuperAdmin
+                    ? `${currentUserRole} (Super Admin)`
+                    : (branchAdmin ? `Admin Cabang ${currentUserRole}` : currentUserRole);
+            }
             if (roleBadge) {
-                roleBadge.textContent = currentUserRole === 'Putri' ? 'Akses Penuh' : (currentUserRole === 'Setria' ? 'Read-Only' : 'Admin Cabang');
+                if (isSuperAdmin) roleBadge.textContent = 'Super Admin • Semua Cabang';
+                else if (currentUserRole === 'Pendeta') roleBadge.textContent = 'Admin Pengda • Semua Cabang';
+                else if (isReadOnly) roleBadge.textContent = 'Pemantau • Read-Only';
+                else if (branchAdmin) roleBadge.textContent = `Akses Khusus Cabang ${currentUserRole}`;
             }
 
-            const isRestricted = currentUserRole === 'Setria';
+            // Batasi tombol Akun & Kredensial hanya untuk Super Admin (Putri)
+            document.querySelectorAll('.superadmin-only').forEach(el => {
+                if (isSuperAdmin) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+
+            // Batasi aksi tambah/ubah/kirim data untuk Setria (Read-Only)
             document.querySelectorAll('.action-restricted').forEach(el => {
-                if (isRestricted) el.classList.add('hidden');
+                if (isReadOnly) el.classList.add('hidden');
                 else el.classList.remove('hidden');
+            });
+
+            // Kunci pilihan cabang pada form tambah & edit jika masuk sebagai Admin Cabang
+            const inputCabang = document.getElementById('input-cabang');
+            if (inputCabang) {
+                if (branchAdmin) {
+                    inputCabang.value = currentUserRole;
+                    inputCabang.disabled = true;
+                } else {
+                    inputCabang.disabled = false;
+                }
+            }
+            const editCabang = document.getElementById('edit-cabang');
+            if (editCabang) {
+                editCabang.disabled = branchAdmin;
+            }
+
+            // Otomatis arahkan filter cabang pada tabel jika masuk sebagai Admin Cabang
+            ['filter-cabang', 'filter-cabang-penjagaan', 'filter-cabang-skills'].forEach(fId => {
+                const fEl = document.getElementById(fId);
+                if (fEl) {
+                    if (branchAdmin) {
+                        fEl.value = currentUserRole;
+                        fEl.disabled = true;
+                    } else {
+                        fEl.disabled = false;
+                    }
+                }
             });
 
             populateTingkatDropdowns();
@@ -1475,8 +2052,10 @@
             }
 
             const isRestricted = currentUserRole === 'Setria';
+            const allowDelete = canDeletePesilat();
             let html = '';
             filtered.forEach(p => {
+                const canEditThis = canModifyPesilat(p.cabang);
                 const genderShort = formatGenderShort(p.gender);
                 const isMale = genderShort === 'L';
                 const genderBadge = isMale
@@ -1513,8 +2092,10 @@
                         <td class="p-4 text-center">
                             <div class="flex items-center justify-center gap-1.5">
                                 <button onclick="openDetailModal('${p.id}')" class="p-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl transition" title="Detail"><i class="fa-solid fa-eye"></i></button>
-                                ${!isRestricted ? `
+                                ${canEditThis ? `
                                 <button onclick="openEditModal('${p.id}')" class="p-2 bg-blue-500/10 hover:bg-blue-500/20 text-blue-700 dark:text-blue-400 rounded-xl transition" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                                ` : ''}
+                                ${allowDelete ? `
                                 <button onclick="deletePesilat('${p.id}')" class="p-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-400 rounded-xl transition" title="Hapus"><i class="fa-solid fa-trash"></i></button>
                                 ` : ''}
                             </div>
@@ -1753,6 +2334,10 @@
         function openEditModal(id) {
             const p = pesilatData.find(x => x.id === id);
             if (!p) return;
+            if (!canModifyPesilat(p.cabang)) {
+                showNotification(`Akses ditolak: Akun ${currentUserRole} tidak dapat mengubah data cabang ${p.cabang}.`, 'error');
+                return;
+            }
             document.getElementById('edit-id').value = p.id;
             document.getElementById('edit-nia').value = p.nia || '';
             document.getElementById('edit-nama').value = p.nama || '';
@@ -1782,15 +2367,21 @@
             const idx = pesilatData.findIndex(x => x.id === id);
             if (idx === -1) return;
 
+            if (!canModifyPesilat(pesilatData[idx].cabang)) {
+                showNotification(`Akses ditolak untuk cabang ${pesilatData[idx].cabang}.`, 'error');
+                return;
+            }
+
             const selectedTingkat = document.getElementById('edit-tingkat').value;
             const customSkills = document.getElementById('edit-skills').value.trim();
+            const targetCabang = isBranchAdmin() ? currentUserRole : document.getElementById('edit-cabang').value;
 
             pesilatData[idx] = {
                 id: id,
                 nia: document.getElementById('edit-nia').value,
                 nama: document.getElementById('edit-nama').value,
                 gender: document.getElementById('edit-gender').value,
-                cabang: document.getElementById('edit-cabang').value,
+                cabang: targetCabang,
                 unit: document.getElementById('edit-unit').value,
                 ukt: document.getElementById('edit-ukt').value,
                 noijazah: document.getElementById('edit-noijazah').value,
@@ -1809,8 +2400,10 @@
         }
 
         function deletePesilat(id) {
-            if (currentUserRole === 'Setria') {
-                showNotification('Akses dibatasi untuk peran Setria (Read-Only).', 'error');
+            const target = pesilatData.find(x => x.id === id);
+            if (!target) return;
+            if (!canDeletePesilat()) {
+                showNotification('Akses hapus dibatasi. Hanya akun Pendeta atau Super Admin yang dapat menghapus data.', 'error');
                 return;
             }
             pesilatData = pesilatData.filter(x => x.id !== id);
@@ -1825,13 +2418,15 @@
                 return;
             }
 
+            const targetCabang = isBranchAdmin() ? currentUserRole : document.getElementById('input-cabang').value;
             const tingkatVal = document.getElementById('input-tingkat').value;
             const newPesilat = {
                 id: Date.now().toString(),
+                isNewMember: true,
                 nia: document.getElementById('input-nia').value,
                 nama: document.getElementById('input-nama').value,
                 gender: document.getElementById('input-gender').value,
-                cabang: document.getElementById('input-cabang').value,
+                cabang: targetCabang,
                 unit: document.getElementById('input-unit').value,
                 tingkat: tingkatVal,
                 noijazah: document.getElementById('input-noijazah').value,
@@ -1926,6 +2521,79 @@
 
         function downloadPDFReport() {
             openPanduanPDFModal();
+        }
+
+        function downloadDashboardSummaryFile() {
+            showNotification('Menyiapkan file ringkasan data dashboard...', 'info');
+            
+            const total = pesilatData.length;
+            const yogya = pesilatData.filter(p => p.cabang.trim().toLowerCase() === 'kota yogyakarta').length;
+            const sleman = pesilatData.filter(p => p.cabang.trim().toLowerCase() === 'sleman').length;
+            const bantul = pesilatData.filter(p => p.cabang.trim().toLowerCase() === 'bantul').length;
+            const kp = pesilatData.filter(p => p.cabang.trim().toLowerCase().replace(/\s+/g, '') === 'kulonprogo').length;
+            const gk = pesilatData.filter(p => p.cabang.trim().toLowerCase().replace(/\s+/g, '') === 'gunungkidul').length;
+
+            let tingkatRowsHTML = '';
+            listTingkatan.forEach(t => {
+                const count = pesilatData.filter(p => normalizeTingkat(p.tingkat) === normalizeTingkat(t)).length;
+                const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+                tingkatRowsHTML += `<tr><td style="padding:6px; border:1px solid #cbd5e1;">${escapeHTML(t)}</td><td style="padding:6px; border:1px solid #cbd5e1; text-align:center;">${count} Pesilat</td><td style="padding:6px; border:1px solid #cbd5e1; text-align:center;">${pct}%</td></tr>`;
+            });
+
+            const summaryHTML = `<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Ringkasan Dashboard Perisai Diri DIY</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1e293b; padding: 30px; max-width: 800px; margin: auto; }
+        h1 { color: #881337; font-size: 20px; border-bottom: 2px solid #881337; padding-bottom: 10px; }
+        h2 { font-size: 15px; margin-top: 25px; color: #0f172a; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
+        th { background-color: #0f172a; color: #ffffff; padding: 8px; text-align: left; border: 1px solid #0f172a; }
+        td { border: 1px solid #cbd5e1; padding: 8px; }
+        .card { background: #f8fafc; border: 1px solid #cbd5e1; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <h1>RINGKASAN DATA STATISTIK DASHBOARD</h1>
+    <p><strong>Kelatnas Indonesia Perisai Diri — Pengda DIY</strong></p>
+    <p>Tanggal Ekspor: ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+    
+    <div class="card">
+        <h2 style="margin-top:0;">1. Total Keseluruhan Anggota DIY</h2>
+        <p style="font-size:24px; font-weight:bold; color:#881337; margin:5px 0;">${total} Pesilat</p>
+    </div>
+
+    <h2>2. Rekapitulasi Anggota Per Cabang</h2>
+    <table>
+        <tr><th>Wilayah Cabang</th><th>Jumlah Pesilat</th><th>Persentase</th></tr>
+        <tr><td>Kota Yogyakarta</td><td style="text-align:center;">${yogya}</td><td style="text-align:center;">${total > 0 ? Math.round((yogya/total)*100) : 0}%</td></tr>
+        <tr><td>Sleman</td><td style="text-align:center;">${sleman}</td><td style="text-align:center;">${total > 0 ? Math.round((sleman/total)*100) : 0}%</td></tr>
+        <tr><td>Bantul</td><td style="text-align:center;">${bantul}</td><td style="text-align:center;">${total > 0 ? Math.round((bantul/total)*100) : 0}%</td></tr>
+        <tr><td>Kulonprogo</td><td style="text-align:center;">${kp}</td><td style="text-align:center;">${total > 0 ? Math.round((kp/total)*100) : 0}%</td></tr>
+        <tr><td>Gunungkidul</td><td style="text-align:center;">${gk}</td><td style="text-align:center;">${total > 0 ? Math.round((gk/total)*100) : 0}%</td></tr>
+    </table>
+
+    <h2>3. Sebaran Anggota Berdasarkan Tingkatan</h2>
+    <table>
+        <tr><th>Tingkatan Pesilat</th><th>Jumlah</th><th>Persentase</th></tr>
+        ${tingkatRowsHTML}
+    </table>
+</body>
+</html>`;
+
+            const blob = new Blob([summaryHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Ringkasan_Dashboard_Perisai_Diri_DIY_${new Date().toISOString().slice(0,10)}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showNotification('Ringkasan statistik dashboard berhasil diunduh ke perangkat Anda!', 'success');
         }
 
         function escapeHTML(str) {

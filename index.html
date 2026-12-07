@@ -1367,7 +1367,7 @@
             if (t === 'merah') return 'Pendeta';
             if (t.includes('merah kuning')) return 'Putri';
             if (t === 'kuning') return 'Putri';
-            if (t.includes('kuning emas')) return 'Pendekar';
+            if (t.includes('kuning emas')) return 'Pendeta Utama / Pendekar';
             return 'Jurus Wajib Standar Perisai Diri';
         }
 
@@ -2378,7 +2378,27 @@
             if (defaultType && document.getElementById('pdf-report-type')) {
                 document.getElementById('pdf-report-type').value = defaultType;
             }
+            applyPDFAccessControl();
             onPDFTypeChange();
+        }
+
+        function isBranchAdmin() {
+            const branches = ['Kota Yogyakarta', 'Sleman', 'Bantul', 'Kulonprogo', 'Gunungkidul'];
+            return branches.includes(currentUserRole);
+        }
+
+        function applyPDFAccessControl() {
+            const cabangSelect = document.getElementById('pdf-filter-cabang');
+            if (!cabangSelect) return;
+
+            if (isBranchAdmin()) {
+                cabangSelect.value = currentUserRole;
+                cabangSelect.disabled = true;
+                cabangSelect.classList.add('opacity-75', 'cursor-not-allowed');
+            } else {
+                cabangSelect.disabled = false;
+                cabangSelect.classList.remove('opacity-75', 'cursor-not-allowed');
+            }
         }
 
         function closePanduanPDFModal() {
@@ -2483,8 +2503,20 @@
         function populateModalKTASelect() {
             const selectEl = document.getElementById('modal-select-kta-member');
             if (!selectEl || pesilatData.length === 0) return;
+
+            const cabangFilter = isBranchAdmin() ? currentUserRole : (document.getElementById('pdf-filter-cabang')?.value || '');
+            const listMembers = cabangFilter
+                ? pesilatData.filter(p => (p.cabang || '').trim().toLowerCase() === cabangFilter.trim().toLowerCase())
+                : pesilatData;
+
+            if (listMembers.length === 0) {
+                selectEl.innerHTML = `<option value="">Tidak ada anggota di cabang ini</option>`;
+                updateModalKTAPreview();
+                return;
+            }
+
             let opts = '';
-            pesilatData.forEach(p => {
+            listMembers.forEach(p => {
                 opts += `<option value="${p.id}">${p.nama} (${p.nia || 'Tanpa NIA'}) - ${p.cabang}</option>`;
             });
             selectEl.innerHTML = opts;
@@ -2495,45 +2527,57 @@
             const selectEl = document.getElementById('modal-select-kta-member');
             if (!selectEl || pesilatData.length === 0) return;
             const selectedId = selectEl.value;
-            const p = pesilatData.find(item => item.id === selectedId) || pesilatData[0];
-            if (!p) return;
+            const cabangFilter = isBranchAdmin() ? currentUserRole : (document.getElementById('pdf-filter-cabang')?.value || '');
+            const allowedList = cabangFilter
+                ? pesilatData.filter(p => (p.cabang || '').trim().toLowerCase() === cabangFilter.trim().toLowerCase())
+                : pesilatData;
 
-            const nameEl = document.getElementById('modal-kta-nama');
-            const niaEl = document.getElementById('modal-kta-nia');
-            const ttlEl = document.getElementById('modal-kta-ttl');
-            const genderEl = document.getElementById('modal-kta-gender');
-            const alamatEl = document.getElementById('modal-kta-alamat');
-            const cabangEl = document.getElementById('modal-kta-cabang');
-            const unitEl = document.getElementById('modal-kta-unit');
-            const jurusEl = document.getElementById('modal-kta-jurus');
-            const skillsEl = document.getElementById('modal-kta-skills');
-            const tingkatEl = document.getElementById('modal-kta-tingkat');
+            const p = allowedList.find(item => item.id === selectedId) || allowedList[0];
+            if (!p) {
+                if (document.getElementById('modal-kta-nama')) document.getElementById('modal-kta-nama').innerText = '-';
+                if (document.getElementById('modal-kta-nia')) document.getElementById('modal-kta-nia').innerText = 'ID: -';
+                if (document.getElementById('modal-kta-ttl')) document.getElementById('modal-kta-ttl').innerText = '-';
+                if (document.getElementById('modal-kta-gender')) document.getElementById('modal-kta-gender').innerText = '-';
+                if (document.getElementById('modal-kta-alamat')) document.getElementById('modal-kta-alamat').innerText = '-';
+                if (document.getElementById('modal-kta-cabang')) document.getElementById('modal-kta-cabang').innerText = '-';
+                if (document.getElementById('modal-kta-unit')) document.getElementById('modal-kta-unit').innerText = '-';
+                if (document.getElementById('modal-kta-jurus')) document.getElementById('modal-kta-jurus').innerText = '-';
+                if (document.getElementById('modal-kta-skills')) document.getElementById('modal-kta-skills').innerText = '-';
+                if (document.getElementById('modal-kta-tingkat')) document.getElementById('modal-kta-tingkat').innerText = '-';
+                return;
+            }
 
-            if (nameEl) nameEl.innerText = p.nama || '-';
-            if (niaEl) niaEl.innerText = `ID: ${p.nia || '-'}`;
-            if (ttlEl) ttlEl.innerText = `${p.tempatlahir || '-'}, ${p.tanggallahir || '-'}`;
-            if (genderEl) genderEl.innerText = normalizeGender(p.gender) === 'Perempuan' ? 'P' : 'L';
-            if (alamatEl) alamatEl.innerText = p.alamat || '-';
-            if (cabangEl) cabangEl.innerText = p.cabang || '-';
-            if (unitEl) unitEl.innerText = p.unit || '-';
-            if (jurusEl) jurusEl.innerText = getJurusWajibForTingkat(p.tingkat);
-            if (skillsEl) skillsEl.innerText = p.skills && p.skills !== '-' && p.skills !== '- Belum Ada Prestasi / Standar -' ? p.skills : '-';
-            if (tingkatEl) {
-                tingkatEl.innerText = p.tingkat || '-';
-                tingkatEl.className = `px-1.5 py-0.5 rounded border inline-block text-[7px] font-black whitespace-nowrap ${getTingkatBadgeStyle(p.tingkat)}`;
+            if (document.getElementById('modal-kta-nama')) document.getElementById('modal-kta-nama').innerText = p.nama || '-';
+            if (document.getElementById('modal-kta-nia')) document.getElementById('modal-kta-nia').innerText = `ID: ${p.nia || '-'}`;
+            if (document.getElementById('modal-kta-ttl')) document.getElementById('modal-kta-ttl').innerText = `${p.tempatlahir || '-'}, ${p.tanggallahir || '-'}`;
+            if (document.getElementById('modal-kta-gender')) document.getElementById('modal-kta-gender').innerText = normalizeGender(p.gender) === 'Perempuan' ? 'P' : 'L';
+            if (document.getElementById('modal-kta-alamat')) document.getElementById('modal-kta-alamat').innerText = p.alamat || '-';
+            if (document.getElementById('modal-kta-cabang')) document.getElementById('modal-kta-cabang').innerText = p.cabang || '-';
+            if (document.getElementById('modal-kta-unit')) document.getElementById('modal-kta-unit').innerText = p.unit || '-';
+            if (document.getElementById('modal-kta-jurus')) document.getElementById('modal-kta-jurus').innerText = getJurusWajibForTingkat(p.tingkat);
+            if (document.getElementById('modal-kta-skills')) document.getElementById('modal-kta-skills').innerText = p.skills && p.skills !== '-' && p.skills !== '- Belum Ada Prestasi / Standar -' ? p.skills : '-';
+            if (document.getElementById('modal-kta-tingkat')) {
+                const tEl = document.getElementById('modal-kta-tingkat');
+                tEl.innerText = p.tingkat || '-';
+                tEl.className = `px-1.5 py-0.5 rounded border inline-block text-[7px] font-black whitespace-nowrap ${getTingkatBadgeStyle(p.tingkat)}`;
             }
         }
 
         function proceedToPDFPreview() {
             const type = document.getElementById('pdf-report-type').value;
-            if (type === 'kta' && currentUserRole !== 'Putri' && currentUserRole !== 'Pendeta') {
-                alert("Akses Ditolak: Fitur unduh dan cetak KTA dalam laporan hanya dapat diakses oleh Putri dan Pendeta.");
+            if (type === 'kta' && currentUserRole !== 'Putri' && currentUserRole !== 'Pendeta' && !isBranchAdmin()) {
+                alert("Akses Ditolak: Fitur unduh dan cetak KTA dalam laporan hanya dapat diakses oleh Putri, Pendeta, atau Admin Cabang terkait.");
                 return;
+            }
+            if (isBranchAdmin() && document.getElementById('pdf-filter-cabang')) {
+                document.getElementById('pdf-filter-cabang').value = currentUserRole;
             }
             document.getElementById('pdf-step-filter').classList.add('hidden');
             document.getElementById('pdf-step-review').classList.remove('hidden');
             document.getElementById('pdf-review-action-buttons').classList.remove('hidden');
-            if (type !== 'kta') {
+            if (type === 'kta') {
+                populateModalKTASelect();
+            } else {
                 populatePDFPreview();
             }
         }
@@ -2563,7 +2607,10 @@
 
         function populatePDFPreview() {
             const type = document.getElementById('pdf-report-type').value;
-            const cabang = document.getElementById('pdf-filter-cabang').value;
+            const cabang = isBranchAdmin() ? currentUserRole : document.getElementById('pdf-filter-cabang').value;
+            if (isBranchAdmin() && document.getElementById('pdf-filter-cabang')) {
+                document.getElementById('pdf-filter-cabang').value = currentUserRole;
+            }
             const tingkat = document.getElementById('pdf-filter-tingkat').value;
             const extra = document.getElementById('pdf-filter-extra') ? document.getElementById('pdf-filter-extra').value : '';
 
@@ -2722,8 +2769,14 @@
         function downloadActualPDFFile() {
             const type = document.getElementById('pdf-report-type').value;
             if (type === 'kta') {
-                if (currentUserRole !== 'Putri' && currentUserRole !== 'Pendeta') {
-                    alert("Akses Ditolak: Fitur unduh KTA hanya dapat diakses oleh Putri dan Pendeta.");
+                if (currentUserRole !== 'Putri' && currentUserRole !== 'Pendeta' && !isBranchAdmin()) {
+                    alert("Akses Ditolak: Fitur unduh KTA hanya dapat diakses oleh Putri, Pendeta, atau Admin Cabang terkait.");
+                    return;
+                }
+                const selectEl = document.getElementById('modal-select-kta-member');
+                const selectedMember = pesilatData.find(item => item.id === (selectEl ? selectEl.value : ''));
+                if (isBranchAdmin() && selectedMember && (selectedMember.cabang || '').trim().toLowerCase() !== currentUserRole.toLowerCase()) {
+                    alert("Akses Ditolak: Admin Cabang hanya dapat mengunduh KTA anggota di cabangnya sendiri.");
                     return;
                 }
                 const cardEl = document.getElementById('modal-kta-preview-card');

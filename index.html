@@ -353,7 +353,7 @@
             <div class="flex items-center justify-between border-b border-slate-300 dark:border-rose-900/40 pb-4">
                 <h3 class="font-black text-slate-900 dark:text-white text-base flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xs shadow-inner"><i class="fa-solid fa-pen-to-square"></i></div>
-                    Edit Data Pesilat &amp; Jurus Wajib
+                    Edit Data Pesilat &amp; Mutasi Cabang
                 </h3>
                 <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark"></i>
@@ -361,10 +361,19 @@
             </div>
             <form id="form-edit-anggota" onsubmit="handleUpdateAnggota(event)" class="space-y-4 text-xs font-mono">
                 <input type="hidden" id="edit-id">
+                
+                <!-- Info Banner Mutasi & NIA Permanen -->
+                <div class="bg-amber-500/10 border border-amber-500/30 p-3.5 rounded-2xl text-[11px] font-sans text-slate-800 dark:text-slate-200 space-y-1">
+                    <div class="font-extrabold text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-info"></i> Informasi Mutasi &amp; Nomor Induk Anggota (NIA)
+                    </div>
+                    <p>Untuk memindahkan pesilat ke cabang atau unit latihan lain, ubah pilihan pada kolom <strong>Cabang</strong> dan <strong>Unit Latihan</strong> di bawah. Nomor registrasi pertama (NIA) pesilat ini akan tetap melekat secara permanen dan tidak berubah.</p>
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">NIA (Otomatis / Manual &lt;= 2025)</label>
-                        <input type="text" id="edit-nia" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold text-amber-700 dark:text-amber-400">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">NIA (Permanen / Terkunci)</label>
+                        <input type="text" id="edit-nia" readonly class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold text-amber-700 dark:text-amber-400 cursor-not-allowed">
                     </div>
                     <div>
                         <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Nama Lengkap</label>
@@ -373,12 +382,12 @@
                     <div>
                         <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Jenis Kelamin</label>
                         <select id="edit-gender" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold text-slate-900 dark:text-slate-100">
-                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Laki - laki">Laki - laki</option>
                             <option value="Perempuan">Perempuan</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Cabang</label>
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Cabang Tujuan Mutasi</label>
                         <select id="edit-cabang" onchange="onEditFormChange()" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold text-slate-900 dark:text-slate-100">
                             <option value="Kota Yogyakarta">Kota Yogyakarta</option>
                             <option value="Sleman">Sleman</option>
@@ -388,7 +397,7 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Unit Latihan</label>
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Unit Latihan Baru</label>
                         <input type="text" id="edit-unit" required class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-slate-900 dark:text-slate-100">
                     </div>
                     <div>
@@ -457,7 +466,7 @@
                 </div>
                 <div class="flex justify-end gap-3 pt-4 border-t border-slate-300 dark:border-slate-800">
                     <button type="button" onclick="closeEditModal()" class="px-5 py-2.5 bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold rounded-xl">Batal</button>
-                    <button type="submit" class="px-6 py-2.5 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl shadow">Simpan Perubahan</button>
+                    <button type="submit" class="px-6 py-2.5 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl shadow">Simpan Perubahan / Mutasi</button>
                 </div>
             </form>
         </div>
@@ -497,8 +506,8 @@
                     <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-amber-300 flex items-center justify-center hover:bg-slate-300 dark:hover:bg-slate-700 transition" title="Ganti Tema">
                         <i id="theme-icon" class="fa-solid fa-moon text-xs"></i>
                     </button>
-                    <!-- Account Settings Button -->
-                    <button id="btn-account-settings" onclick="openAccountModal()" class="superadmin-only px-3 py-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-slate-300 dark:border-slate-700">
+                    <!-- Account Settings Button (Tersedia untuk semua akun, isi menyesuaikan hak akses) -->
+                    <button id="btn-account-settings" onclick="openAccountModal()" class="px-3 py-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-slate-300 dark:border-slate-700">
                         <i class="fa-solid fa-user-gear text-rose-600 dark:text-rose-500"></i> Akun
                     </button>
                     <!-- Tombol Unduh Terpusat -->
@@ -522,7 +531,7 @@
                         <i class="fa-solid fa-users text-amber-600 dark:text-amber-500"></i> Daftar Anggota
                     </button>
                     <button onclick="switchTab('tab-penjagaan')" id="btn-tab-penjagaan" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-800 dark:text-amber-100 hover:bg-slate-300 dark:hover:bg-white/10 shrink-0">
-                        <i class="fa-solid fa-stopwatch text-amber-600 dark:text-amber-500"></i> Penjagaan UKT
+                        <i class="fa-solid fa-stopwatch text-amber-600 dark:text-amber-400"></i> Penjagaan UKT
                     </button>
                     <button onclick="switchTab('tab-form')" id="btn-tab-form" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-800 dark:text-amber-100 hover:bg-slate-300 dark:hover:bg-white/10 shrink-0 action-restricted">
                         <i class="fa-solid fa-user-plus text-amber-600 dark:text-amber-500"></i> Form Anggota Baru
@@ -530,8 +539,8 @@
                     <button onclick="switchTab('tab-kta')" id="btn-tab-kta" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-800 dark:text-amber-100 hover:bg-slate-300 dark:hover:bg-white/10 shrink-0">
                         <i class="fa-solid fa-id-card text-amber-600 dark:text-amber-500"></i> KTA Digital
                     </button>
-                    <button onclick="switchTab('tab-skills')" id="btn-tab-skills" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-800 dark:text-amber-100 hover:bg-slate-300 dark:hover:bg-white/10 shrink-0">
-                        <i class="fa-solid fa-medal text-amber-600 dark:text-amber-500"></i> Skills/Prestasi
+                    <button onclick="switchTab('tab-prestasi')" id="btn-tab-prestasi" class="tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 text-slate-800 dark:text-amber-100 hover:bg-slate-300 dark:hover:bg-white/10 shrink-0">
+                        <i class="fa-solid fa-trophy text-amber-600 dark:text-amber-500"></i> Prestasi
                     </button>
                 </div>
             </div>
@@ -578,59 +587,26 @@
                         </div>
                     </div>
 
-                    <!-- Rekap Per Cabang -->
-                    <div>
-                        <div class="flex items-center justify-between mb-2.5 px-1">
-                            <span class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2">
-                                <i class="fa-solid fa-map-location-dot text-rose-600 dark:text-rose-400"></i> Rekap Anggota Per Cabang
-                            </span>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+                        <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-4 rounded-2xl shadow-sm">
+                            <span class="text-[10px] font-bold uppercase text-slate-500">Kota Yogyakarta</span>
+                            <div id="stat-yogya" class="text-2xl font-black text-slate-900 dark:text-white mt-1">0</div>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                            <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-4 rounded-2xl shadow-sm hover:border-amber-500/40 transition">
-                                <div class="flex items-center justify-between">
-                                    <div>
-                                        <span class="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">Kota Yogyakarta</span>
-                                        <h3 id="stat-yogya" class="text-2xl font-black text-amber-600 dark:text-amber-300 mt-1">0</h3>
-                                    </div>
-                                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm border border-amber-500/20"><i class="fa-solid fa-city"></i></div>
-                                </div>
-                            </div>
-                            <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-4 rounded-2xl shadow-sm hover:border-blue-500/40 transition">
-                                <div class="flex items-center justify-between">
-                                    <div>
-                                        <span class="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">Sleman</span>
-                                        <h3 id="stat-sleman" class="text-2xl font-black text-blue-600 dark:text-blue-300 mt-1">0</h3>
-                                    </div>
-                                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-sm border border-blue-500/20"><i class="fa-solid fa-mountain-sun"></i></div>
-                                </div>
-                            </div>
-                            <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-4 rounded-2xl shadow-sm hover:border-emerald-500/40 transition">
-                                <div class="flex items-center justify-between">
-                                    <div>
-                                        <span class="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">Bantul</span>
-                                        <h3 id="stat-bantul" class="text-2xl font-black text-emerald-600 dark:text-emerald-300 mt-1">0</h3>
-                                    </div>
-                                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm border border-emerald-500/20"><i class="fa-solid fa-water"></i></div>
-                                </div>
-                            </div>
-                            <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-4 rounded-2xl shadow-sm hover:border-purple-500/40 transition">
-                                <div class="flex items-center justify-between">
-                                    <div>
-                                        <span class="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">Kulonprogo</span>
-                                        <h3 id="stat-kulonprogo" class="text-2xl font-black text-purple-600 dark:text-purple-300 mt-1">0</h3>
-                                    </div>
-                                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-sm border border-purple-500/20"><i class="fa-solid fa-tree"></i></div>
-                                </div>
-                            </div>
-                            <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-4 rounded-2xl shadow-sm hover:border-rose-500/40 transition">
-                                <div class="flex items-center justify-between">
-                                    <div>
-                                        <span class="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">Gunungkidul</span>
-                                        <h3 id="stat-gunungkidul" class="text-2xl font-black text-rose-600 dark:text-rose-300 mt-1">0</h3>
-                                    </div>
-                                    <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center text-sm border border-rose-500/20"><i class="fa-solid fa-mountain"></i></div>
-                                </div>
-                            </div>
+                        <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-4 rounded-2xl shadow-sm">
+                            <span class="text-[10px] font-bold uppercase text-slate-500">Sleman</span>
+                            <div id="stat-sleman" class="text-2xl font-black text-slate-900 dark:text-white mt-1">0</div>
+                        </div>
+                        <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-4 rounded-2xl shadow-sm">
+                            <span class="text-[10px] font-bold uppercase text-slate-500">Bantul</span>
+                            <div id="stat-bantul" class="text-2xl font-black text-slate-900 dark:text-white mt-1">0</div>
+                        </div>
+                        <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-4 rounded-2xl shadow-sm">
+                            <span class="text-[10px] font-bold uppercase text-slate-500">Kulonprogo</span>
+                            <div id="stat-kulonprogo" class="text-2xl font-black text-slate-900 dark:text-white mt-1">0</div>
+                        </div>
+                        <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-4 rounded-2xl shadow-sm col-span-2 sm:col-span-1">
+                            <span class="text-[10px] font-bold uppercase text-slate-500">Gunungkidul</span>
+                            <div id="stat-gunungkidul" class="text-2xl font-black text-slate-900 dark:text-white mt-1">0</div>
                         </div>
                     </div>
                 </div>
@@ -698,7 +674,9 @@
                             <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Grafik visualisasi jumlah pesilat per tingkat di wilayah DIY.</p>
                         </div>
                     </div>
-                    <div id="tingkat-stats-grid" class="space-y-3"></div>
+                    <div id="tingkat-stats-grid" class="space-y-3">
+                        <!-- Populated dynamically by renderDashboard() -->
+                    </div>
                 </div>
             </div>
 
@@ -712,11 +690,6 @@
                                 <div class="w-9 h-9 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center text-sm shadow-inner"><i class="fa-solid fa-users"></i></div>
                             </h3>
                             <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Kelola data seluruh pesilat dan sinkronisasi otomatis dari Google Spreadsheet.</p>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="switchTab('tab-form')" id="btn-tambah-anggota" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px] uppercase rounded-xl shadow transition flex items-center gap-1.5 action-restricted">
-                                <i class="fa-solid fa-user-plus text-[10px]"></i> Tambah
-                            </button>
                         </div>
                     </div>
 
@@ -749,9 +722,9 @@
                                 <tr class="bg-slate-200/90 dark:bg-slate-900 text-slate-800 dark:text-slate-300 uppercase text-[10px] tracking-wider font-extrabold border-b border-slate-300 dark:border-slate-800">
                                     <th class="p-4">Nama &amp; NIA</th>
                                     <th class="p-4">Jenis Kelamin</th>
-                                    <th class="p-4 min-w-[180px]">Tingkatan (Kiri)</th>
-                                    <th class="p-4">Jurus Wajib (Sesuai Tingkatan) &amp; Prestasi</th>
-                                    <th class="p-4">Cabang &amp; Unit (Kanan)</th>
+                                    <th class="p-4 min-w-[180px]">Tingkatan</th>
+                                    <th class="p-4">Jurus Wajib &amp; Prestasi</th>
+                                    <th class="p-4">Cabang &amp; Unit</th>
                                     <th class="p-4 text-center">Aksi</th>
                                 </tr>
                             </thead>
@@ -777,7 +750,7 @@
                     <!-- Filter & Search Bar -->
                     <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                         <div>
-                            <input type="text" id="search-penjagaan" oninput="renderPenjagaanTable()" placeholder="Ketik nama atau NIA pesilat..." class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
+                            <input type="text" id="search-penjagaan" oninput="renderPenjagaanTable()" placeholder="Ketik nama atau nomor induk..." class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 focus:ring-2 focus:ring-rose-500 focus:outline-none transition font-medium">
                         </div>
                         <div>
                             <select id="filter-cabang-penjagaan" onchange="renderPenjagaanTable()" class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
@@ -796,23 +769,25 @@
                         </div>
                         <div>
                             <select id="filter-ukt-status" onchange="renderPenjagaanTable()" class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
-                                <option value="">Semua Status UKT</option>
-                                <option value="Siap Ujian">Memenuhi Syarat</option>
-                                <option value="Belum Cukup">Belum Cukup</option>
+                                <option value="">Semua Status Kelayakan</option>
+                                <option value="Siap Ujian">Memenuhi Syarat (Siap Ujian)</option>
+                                <option value="Belum Cukup">Belum Cukup Waktu</option>
+                                <option value="Pendekar">Pendekar (Jenjang Tertinggi)</option>
                             </select>
                         </div>
                     </div>
 
+                    <!-- Table Penjagaan -->
                     <div class="overflow-x-auto rounded-[2rem] border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-950/60 shadow-sm">
                         <table class="w-full text-left border-collapse text-xs">
                             <thead>
                                 <tr class="bg-slate-200/90 dark:bg-slate-900 text-slate-800 dark:text-slate-300 uppercase text-[10px] tracking-wider font-extrabold border-b border-slate-300 dark:border-slate-800">
                                     <th class="p-4">Nama &amp; NIA</th>
-                                    <th class="p-4 min-w-[175px]">Tingkat (Kiri)</th>
-                                    <th class="p-4">Cabang &amp; Unit Latihan</th>
-                                    <th class="p-4">Tgl Ujian Terakhir</th>
+                                    <th class="p-4 min-w-[175px]">Tingkatan</th>
+                                    <th class="p-4">Cabang &amp; Unit</th>
+                                    <th class="p-4">Tgl UKT Terakhir</th>
                                     <th class="p-4">Masa Latihan</th>
-                                    <th class="p-4 text-center">Status &amp; Target UKT</th>
+                                    <th class="p-4 text-center">Status Kelayakan</th>
                                 </tr>
                             </thead>
                             <tbody id="penjagaan-table-body" class="divide-y divide-slate-200 dark:divide-slate-900"></tbody>
@@ -833,19 +808,33 @@
                     </div>
 
                     <form id="form-tambah-anggota" onsubmit="handleTambahAnggota(event)" class="space-y-4 font-mono text-xs">
+                        <!-- Kotak Peringatan Deteksi Duplikat Real-Time -->
+                        <div id="duplicate-warning-box" class="hidden p-4 rounded-2xl bg-rose-500/15 border-2 border-rose-500/50 text-rose-800 dark:text-rose-200 space-y-2 font-sans">
+                            <div class="flex items-center gap-2 font-black text-xs uppercase text-rose-700 dark:text-rose-400">
+                                <i class="fa-solid fa-triangle-exclamation text-sm"></i>
+                                <span>Peringatan: Data Anggota Sudah Terdaftar!</span>
+                            </div>
+                            <p id="duplicate-warning-text" class="text-xs leading-relaxed"></p>
+                            <div class="pt-1">
+                                <button type="button" id="btn-open-existing-member" class="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px] rounded-xl shadow transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-pen-to-square"></i> Buka &amp; Update Data yang Sudah Ada
+                                </button>
+                            </div>
+                        </div>
+
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">NIA (Otomatis / Manual &lt;= 2025)</label>
-                                <input type="text" id="input-nia" placeholder="Otomatis atau isi manual..." class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl font-bold text-amber-700 dark:text-amber-400">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">NIA (Nomor Induk Anggota)</label>
+                                <input type="text" id="input-nia" oninput="this.dataset.manualEdit = 'true'; checkDuplicateMemberLive();" placeholder="Otomatis terisi sesuai cabang..." class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl font-bold text-amber-700 dark:text-amber-400">
                             </div>
                             <div>
                                 <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Nama Lengkap</label>
-                                <input type="text" id="input-nama" required placeholder="Contoh: Dimas Pratama" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
+                                <input type="text" id="input-nama" oninput="checkDuplicateMemberLive()" required placeholder="Contoh: Dimas Pratama" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
                             </div>
                             <div>
                                 <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Jenis Kelamin</label>
                                 <select id="input-gender" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl font-bold text-slate-900 dark:text-white">
-                                    <option value="Laki-laki">Laki-laki</option>
+                                    <option value="Laki - laki">Laki - laki</option>
                                     <option value="Perempuan">Perempuan</option>
                                 </select>
                             </div>
@@ -873,7 +862,7 @@
                             </div>
                             <div>
                                 <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">NIK</label>
-                                <input type="text" id="input-nik" required placeholder="16 digit NIK" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
+                                <input type="text" id="input-nik" oninput="checkDuplicateMemberLive()" required placeholder="16 digit NIK" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
                             </div>
                             <div>
                                 <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Tempat Lahir</label>
@@ -881,7 +870,7 @@
                             </div>
                             <div>
                                 <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Tanggal Lahir</label>
-                                <input type="date" id="input-tanggallahir" required class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
+                                <input type="date" id="input-tanggallahir" oninput="checkDuplicateMemberLive()" required class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white">
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Alamat Lengkap</label>
@@ -928,7 +917,7 @@
                             </div>
                         </div>
                         <div class="flex justify-end pt-4">
-                            <button type="submit" class="px-8 py-3.5 bg-gradient-to-r from-rose-600 to-amber-600 text-white font-black uppercase rounded-2xl shadow-lg hover:brightness-110 transition">
+                            <button type="submit" id="btn-submit-anggota" class="px-8 py-3.5 bg-gradient-to-r from-rose-600 to-amber-600 text-white font-black uppercase rounded-2xl shadow-lg hover:brightness-110 transition">
                                 Simpan Anggota Baru
                             </button>
                         </div>
@@ -951,86 +940,102 @@
                             <select id="select-kta-member" onchange="updateKTAPreview()" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-900 dark:text-white"></select>
                         </div>
                     </div>
+                    <!-- KTA Card Mockup (Ukuran Presisi Kartu ATM ISO ID-1: 85.6mm x 53.98mm) -->
+                    <div class="overflow-x-auto py-2 flex justify-center">
+                        <div id="kta-printable-card" style="width: 85.6mm; height: 53.98mm; min-width: 85.6mm; min-height: 53.98mm;" class="mx-auto bg-gradient-to-br from-slate-950 via-rose-950 to-slate-950 border-2 border-amber-500/50 rounded-xl p-2.5 text-white shadow-2xl relative overflow-hidden flex flex-col justify-between shrink-0">
+                            <div class="absolute -right-5 -bottom-5 w-24 h-24 opacity-15 pointer-events-none flex items-center justify-center">
+                                <img src="https://lh3.googleusercontent.com/d/1r7iW3E2FEPR6CQgUFl-pxvVOZLJhwnQx" alt="Watermark" class="w-full h-full object-contain filter grayscale contrast-200">
+                            </div>
+                            <div class="absolute right-8 top-1/2 -translate-y-1/2 w-20 h-20 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                            
+                            <div class="flex items-center justify-between border-b border-rose-900/50 pb-1 relative z-10">
+                                <div class="flex items-center gap-1.5">
+                                    <div class="w-6 h-6 p-0.5 flex items-center justify-center shrink-0">
+                                        <img src="https://lh3.googleusercontent.com/d/1r7iW3E2FEPR6CQgUFl-pxvVOZLJhwnQx" alt="Logo PD" class="w-full h-full object-contain drop-shadow" onerror="this.src='https://placehold.co/100x100/171717/ffffff?text=PD'">
+                                    </div>
+                                    <div>
+                                        <h4 class="text-[6px] font-black tracking-widest text-slate-300 uppercase leading-none">Keluarga Silat Nasional Indonesia</h4>
+                                        <h5 class="text-[11.5px] font-black tracking-wider text-rose-500 uppercase mt-0.5 leading-none">PERISAI DIRI</h5>
+                                        <p class="text-[6.5px] text-amber-300 font-bold tracking-wide leading-tight">Daerah Istimewa Yogyakarta</p>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-center justify-center">
+                                    <span class="px-1.5 py-0.5 rounded-full bg-rose-500/25 text-rose-200 text-[6px] font-mono font-extrabold border border-rose-500/40 shadow-sm leading-tight text-center">KTA RESMI</span>
+                                </div>
+                            </div>
 
-                    <!-- KTA Card Mockup -->
-                    <div class="w-full max-w-[342px] h-[216px] mx-auto bg-gradient-to-br from-slate-950 via-rose-950 to-slate-950 border-2 border-amber-500/50 rounded-xl p-3 text-white shadow-2xl relative overflow-hidden flex flex-col justify-between">
-                        <div class="absolute -right-5 -bottom-5 w-28 h-28 opacity-15 pointer-events-none flex items-center justify-center">
-                            <img src="https://lh3.googleusercontent.com/d/1r7iW3E2FEPR6CQgUFl-pxvVOZLJhwnQx" alt="Watermark" class="w-full h-full object-contain filter grayscale contrast-200">
-                        </div>
-                        <div class="absolute right-10 top-1/2 -translate-y-1/2 w-24 h-24 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
-                        
-                        <div class="flex items-center justify-between border-b border-rose-900/50 pb-1 relative z-10">
-                            <div class="flex items-center gap-1.5">
-                                <div class="w-7 h-7 p-0.5 flex items-center justify-center shrink-0">
-                                    <img src="https://lh3.googleusercontent.com/d/1r7iW3E2FEPR6CQgUFl-pxvVOZLJhwnQx" alt="Logo PD" class="w-full h-full object-contain drop-shadow" onerror="this.src='https://placehold.co/100x100/171717/ffffff?text=PD'">
+                            <div class="grid grid-cols-4 gap-1.5 items-center my-auto relative z-10">
+                                <div class="w-10 h-12 rounded-lg bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-slate-400 shrink-0 overflow-hidden shadow-md mx-auto">
+                                    <i class="fa-solid fa-user text-base"></i>
                                 </div>
-                                <div>
-                                    <h4 class="text-[6.5px] font-black tracking-widest text-slate-300 uppercase leading-none">Keluarga Silat Nasional Indonesia</h4>
-                                    <h5 class="text-[13px] font-black tracking-wider text-rose-500 uppercase mt-0.5">PERISAI DIRI</h5>
-                                    <p class="text-[7px] text-amber-300 font-bold tracking-wide">Daerah Istimewa Yogyakarta</p>
+                                <div class="col-span-3 space-y-0.5 font-mono text-[8.5px] leading-tight">
+                                    <div>
+                                        <strong id="kta-nama" class="text-[11px] text-white font-sans font-black block truncate tracking-wide leading-tight">-</strong>
+                                        <span id="kta-nia" class="text-amber-300 font-bold text-[8.5px] tracking-wider block">ID: -</span>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-x-1.5 gap-y-0.5 text-[8px] border-t border-slate-800/80 pt-0.5">
+                                        <div class="flex items-baseline gap-1 truncate"><span class="text-[6.5px] text-slate-400 uppercase font-sans shrink-0 font-bold">TTL:</span> <span id="kta-ttl" class="text-slate-100 truncate font-bold">-</span></div>
+                                        <div class="flex items-baseline gap-1 truncate"><span class="text-[6.5px] text-slate-400 uppercase font-sans shrink-0 font-bold">Sex:</span> <span id="kta-gender" class="text-slate-100 truncate font-bold">-</span></div>
+                                        <div class="flex items-baseline gap-1 truncate col-span-2"><span class="text-[6.5px] text-slate-400 uppercase font-sans shrink-0 font-bold">Alamat:</span> <span id="kta-alamat" class="text-slate-100 truncate font-bold">-</span></div>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="flex flex-col items-center justify-center">
-                                <span class="px-1.5 py-0.5 rounded-full bg-rose-500/25 text-rose-200 text-[6.5px] font-mono font-extrabold border border-rose-500/40 shadow-sm leading-tight text-center">KTA RESMI</span>
-                            </div>
-                        </div>
 
-                        <div class="grid grid-cols-4 gap-2 items-center my-auto relative z-10">
-                            <div class="w-11 h-14 rounded-lg bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-slate-400 shrink-0 overflow-hidden shadow-md mx-auto">
-                                <i class="fa-solid fa-user text-lg"></i>
-                            </div>
-                            <div class="col-span-3 space-y-0.5 font-mono text-[9.5px] leading-tight">
-                                <div>
-                                    <strong id="kta-nama" class="text-[12px] text-white font-sans font-black block truncate tracking-wide leading-tight">-</strong>
-                                    <span id="kta-nia" class="text-amber-300 font-bold text-[9.5px] tracking-wider block mt-0.5">ID: -</span>
+                            <div class="pt-1 border-t border-rose-900/50 grid grid-cols-12 gap-1 items-end font-mono text-[7.5px] relative z-10">
+                                <div class="col-span-4 space-y-0.5 text-left truncate">
+                                    <div class="truncate"><span class="text-[6px] text-slate-400 uppercase font-sans font-bold">Cabang:</span> <span id="kta-cabang" class="text-amber-300 font-extrabold truncate text-[7px] block leading-tight">-</span></div>
+                                    <div class="truncate"><span class="text-[6px] text-slate-400 uppercase font-sans font-bold">Unit:</span> <span id="kta-unit" class="text-white font-bold truncate text-[7px] block leading-tight">-</span></div>
                                 </div>
-                                <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[9px] border-t border-slate-800/80 pt-0.5">
-                                    <div class="flex items-baseline gap-1 truncate"><span class="text-[7px] text-slate-400 uppercase font-sans shrink-0 font-bold">TTL:</span> <span id="kta-ttl" class="text-slate-100 truncate font-bold">-</span></div>
-                                    <div class="flex items-baseline gap-1 truncate"><span class="text-[7px] text-slate-400 uppercase font-sans shrink-0 font-bold">Sex:</span> <span id="kta-gender" class="text-slate-100 truncate font-bold">-</span></div>
-                                    <div class="flex items-baseline gap-1 truncate col-span-2"><span class="text-[7px] text-slate-400 uppercase font-sans shrink-0 font-bold">Alamat:</span> <span id="kta-alamat" class="text-slate-100 truncate font-bold">-</span></div>
+                                <div class="col-span-4 space-y-0.5 text-center truncate">
+                                    <div class="truncate"><span class="text-[6px] text-slate-400 uppercase font-sans font-bold">Jurus:</span> <span id="kta-jurus-wajib" class="text-amber-200 font-bold truncate text-[7px]">-</span></div>
+                                    <div class="truncate"><span class="text-[6px] text-slate-400 uppercase font-sans font-bold">Prestasi:</span> <span id="kta-skills" class="text-rose-300 font-bold truncate text-[7px]">-</span></div>
+                                </div>
+                                <div class="col-span-4 space-y-0.5 text-right">
+                                    <span class="text-[6px] text-slate-400 uppercase font-sans font-bold block leading-none">Tingkat:</span>
+                                    <span id="kta-tingkat" class="px-1.5 py-0.5 rounded border inline-block text-[7px] font-black whitespace-nowrap">-</span>
                                 </div>
                             </div>
                         </div>
+                    </div>
 
-                        <div class="pt-1 border-t border-rose-900/50 grid grid-cols-12 gap-1 items-end font-mono text-[8px] relative z-10">
-                            <div class="col-span-4 space-y-0.5 text-left truncate">
-                                <div class="truncate"><span class="text-[6.5px] text-slate-400 uppercase font-sans font-bold">Cabang:</span> <span id="kta-cabang" class="text-amber-300 font-extrabold truncate text-[7.5px] block">-</span></div>
-                                <div class="truncate"><span class="text-[6.5px] text-slate-400 uppercase font-sans font-bold">Unit:</span> <span id="kta-unit" class="text-white font-bold truncate text-[7.5px] block">-</span></div>
-                            </div>
-                            <div class="col-span-4 space-y-0.5 text-center truncate">
-                                <div class="truncate"><span class="text-[6.5px] text-slate-400 uppercase font-sans font-bold">Jurus:</span> <span id="kta-jurus-wajib" class="text-amber-200 font-bold truncate">-</span></div>
-                                <div class="truncate"><span class="text-[6.5px] text-slate-400 uppercase font-sans font-bold">Prestasi:</span> <span id="kta-skills" class="text-rose-300 font-bold truncate">-</span></div>
-                            </div>
-                            <div class="col-span-4 space-y-0.5 text-right">
-                                <span class="text-[7px] text-slate-400 uppercase font-sans font-bold block">Tingkat:</span>
-                                <span id="kta-tingkat" class="px-2 py-0.5 rounded border inline-block text-[7.5px] font-bold text-white whitespace-nowrap">-</span>
-                            </div>
-                        </div>
+                    <!-- Tombol Cetak / Unduh KTA (Khusus Putri & Pendeta) -->
+                    <div id="kta-print-actions" class="hidden flex-col sm:flex-row items-center justify-center gap-3 pt-4 border-t border-slate-300 dark:border-slate-800">
+                        <button type="button" onclick="printKTACard()" class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-rose-600 to-amber-600 hover:brightness-110 text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-print"></i> Cetak KTA (Print)
+                        </button>
+                        <button type="button" onclick="downloadKTAPDF()" class="w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-pdf"></i> Unduh KTA (.PDF)
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- TAB 6: SKILLS / PRESTASI -->
-            <div id="tab-skills" class="tab-content hidden space-y-6">
+            <!-- TAB 6: PRESTASI -->
+            <div id="tab-prestasi" class="tab-content hidden space-y-6">
                 <div class="bg-[#f8fafc] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-6 md:p-8 rounded-[2.5rem] shadow-sm space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-300 dark:border-slate-800 pb-5">
                         <div>
                             <h3 class="font-black text-slate-900 dark:text-white text-lg flex items-center gap-2.5">
-                                <div class="w-9 h-9 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm shadow-inner"><i class="fa-solid fa-medal"></i></div>
-                                Skills &amp; Prestasi Anggota
+                                <div class="w-9 h-9 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm shadow-inner"><i class="fa-solid fa-trophy"></i></div>
+                                Data Teknik Wajib &amp; Prestasi Pesilat
                             </h3>
-                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Daftar keahlian teknik Versi PD &amp; Versi IPSI pesilat.</p>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Pemantauan rekam jejak jurus wajib dan prestasi kejuaraan pesilat DIY.</p>
                         </div>
                     </div>
 
-                    <!-- Filter & Search Bar for Skills -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <!-- Filter & Search Bar -->
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                         <div>
-                            <input type="text" id="search-skills" oninput="renderSkillsTable()" placeholder="Ketik nama atau NIA pesilat..." class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
+                            <input type="text" id="search-prestasi" oninput="renderPrestasiTable()" placeholder="Pencarian anggota..." class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 focus:ring-2 focus:ring-rose-500 focus:outline-none transition font-medium">
                         </div>
                         <div>
-                            <select id="filter-cabang-skills" onchange="renderSkillsTable()" class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
-                                <option value="">Semua Cabang DIY</option>
+                            <select id="filter-tingkat-prestasi" onchange="renderPrestasiTable()" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
+                                <option value="">Semua Tingkatan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <select id="filter-cabang-prestasi" onchange="renderPrestasiTable()" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
+                                <option value="">Semua Cabang</option>
                                 <option value="Kota Yogyakarta">Kota Yogyakarta</option>
                                 <option value="Sleman">Sleman</option>
                                 <option value="Bantul">Bantul</option>
@@ -1039,34 +1044,32 @@
                             </select>
                         </div>
                         <div>
-                            <select id="filter-kategori-skills" onchange="renderSkillsTable()" class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
-                                <option value="">Semua Kategori Prestasi</option>
-                                <optgroup label="Versi Perisai Diri (PD)">
-                                    <option value="Solospel">Solospel</option>
-                                    <option value="Serang Hindar">Serang Hindar</option>
-                                    <option value="Kerapihan">Kerapihan</option>
-                                </optgroup>
-                                <optgroup label="Versi IPSI">
-                                    <option value="Tanding">Tanding</option>
-                                    <option value="Tunggal">Tunggal</option>
-                                    <option value="Ganda">Ganda</option>
-                                    <option value="Beregu">Beregu</option>
-                                </optgroup>
+                            <select id="filter-kategori-prestasi" onchange="renderPrestasiTable()" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-200 font-bold focus:ring-2 focus:ring-rose-500 focus:outline-none transition">
+                                <option value="">Semua Prestasi</option>
+                                <option value="Hanya Berprestasi">Hanya yang Berprestasi</option>
+                                <option value="Solospel">Solospel (PD)</option>
+                                <option value="Serang Hindar">Serang Hindar (PD)</option>
+                                <option value="Tanding">Tanding (IPSI)</option>
+                                <option value="Tunggal">Tunggal (IPSI)</option>
+                                <option value="Ganda">Ganda (IPSI)</option>
+                                <option value="Beregu">Beregu (IPSI)</option>
                             </select>
                         </div>
                     </div>
 
+                    <!-- Table Prestasi -->
                     <div class="overflow-x-auto rounded-[2rem] border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-950/60 shadow-sm">
                         <table class="w-full text-left border-collapse text-xs">
                             <thead>
                                 <tr class="bg-slate-200/90 dark:bg-slate-900 text-slate-800 dark:text-slate-300 uppercase text-[10px] tracking-wider font-extrabold border-b border-slate-300 dark:border-slate-800">
-                                    <th class="p-4">Nama / Tempat &amp; Tanggal Lahir</th>
-                                    <th class="p-4 min-w-[175px]">Tingkatan</th>
-                                    <th class="p-4">Cabang &amp; Unit Latihan</th>
-                                    <th class="p-4">Prestasi &amp; Skills</th>
+                                    <th class="p-4">Nama dan TTL</th>
+                                    <th class="p-4">Jenis Kelamin</th>
+                                    <th class="p-4">Tingkatan</th>
+                                    <th class="p-4">Cabang dan unit</th>
+                                    <th class="p-4">Teknik Wajib dan Prestasi</th>
                                 </tr>
                             </thead>
-                            <tbody id="skills-table-body" class="divide-y divide-slate-200 dark:divide-slate-900"></tbody>
+                            <tbody id="prestasi-table-body" class="divide-y divide-slate-200 dark:divide-slate-900"></tbody>
                         </table>
                     </div>
                 </div>
@@ -1096,26 +1099,141 @@
         let currentUserRole = "Putri";
         let pesilatData = [];
 
-        const defaultPesilat = [
-            { id: '1', nia: 'IDN.34.04/PD/2026/38999', nama: 'Fattah Arasyid', gender: 'Laki-laki', cabang: 'Kulonprogo', unit: 'SDN 2 Bunder', tingkat: 'Dasar II', jurusWajib: 'Versi PD Lengkap', noijazah: 'IJZ/PD/DIY/2026/001', skills: 'Solospel', ukt: '2026-07-01', tempatlahir: 'Kulonprogo', tanggallahir: '2005-05-12', alamat: 'Kulonprogo', nik: '3471567891123456' },
-            { id: '2', nia: 'IDN.34.04/PD/2026/39000', nama: 'Mikail Hafiz Arrafi', gender: 'Laki-laki', cabang: 'Kulonprogo', unit: 'SDN 2 Bunder', tingkat: 'Putih Hijau', jurusWajib: 'Burung Mliwis', noijazah: 'IJZ/PD/DIY/2026/002', skills: 'Serang Hindar', ukt: '2026-07-01', tempatlahir: 'Kulonprogo', tanggallahir: '2006-06-15', alamat: 'Kulonprogo', nik: '3471567891123457' },
-            { id: '3', nia: 'IDN.34.04/PD/2026/39001', nama: 'Binadhia Indira Sejati', gender: 'Perempuan', cabang: 'Kulonprogo', unit: 'SDN 2 Bunder', tingkat: 'Hijau Biru', jurusWajib: 'Harimau', noijazah: 'IJZ/PD/DIY/2026/003', skills: 'Kerapihan', ukt: '2026-07-01', tempatlahir: 'Bantul', tanggallahir: '2005-08-20', alamat: 'Bantul', nik: '3471567891123458' },
-            { id: '4', nia: 'IDN.34.01/PD/2026/38999', nama: 'Alesha Zahra Aryantara', gender: 'Perempuan', cabang: 'Kota Yogyakarta', unit: 'Unit UGM', tingkat: 'Biru Merah', jurusWajib: 'Setria', noijazah: 'IJZ/PD/DIY/2026/004', skills: 'Tanding', ukt: '2026-07-01', tempatlahir: 'Yogyakarta', tanggallahir: '2007-01-10', alamat: 'Yogyakarta', nik: '3471567891123459' },
-            { id: '5', nia: 'IDN.34.02/PD/2026/38999', nama: 'Raka Satria Wibawa', gender: 'Laki-laki', cabang: 'Sleman', unit: 'Unit UNY', tingkat: 'Merah Kuning', jurusWajib: 'Putri', noijazah: 'IJZ/PD/DIY/2026/005', skills: 'Tunggal', ukt: '2026-07-01', tempatlahir: 'Sleman', tanggallahir: '2004-03-22', alamat: 'Sleman', nik: '3471567891123460' }
-        ];
-
         const listTingkatan = [
-            'Dasar I', 'Dasar II', 'Calon Keluarga', 'Putih', 'Putih Hijau', 'Hijau', 
-            'Hijau Biru', 'Biru', 'Biru Merah', 'Merah', 'Merah Kuning', 'Kuning', 'Kuning Emas'
+            "Dasar I",
+            "Dasar II",
+            "Calon Keluarga",
+            "Putih",
+            "Putih Hijau",
+            "Hijau",
+            "Hijau Biru",
+            "Biru",
+            "Biru Merah",
+            "Merah",
+            "Merah Kuning",
+            "Kuning",
+            "Kuning Emas"
         ];
 
         function normalizeTingkat(val) {
-            if (!val) return '';
-            let t = val.trim().replace(/\s+/g, ' ').toLowerCase();
-            if (t === 'dasar 1' || t === 'dasar i') return 'dasar i';
-            if (t === 'dasar 2' || t === 'dasar ii') return 'dasar ii';
-            if (t === 'calon keluarga' || t === 'ck') return 'calon keluarga';
-            return t;
+            return (val || '').trim().toLowerCase();
+        }
+
+        function renderDashboard() {
+            // Update total stat
+            const totalEl = document.getElementById('stat-total');
+            if (totalEl) {
+                totalEl.innerHTML = `${pesilatData.length} <span class="text-sm font-bold text-slate-500 dark:text-slate-400">Total Pesilat</span>`;
+            }
+
+            // Count per cabang
+            let cYogya = 0, cSleman = 0, cBantul = 0, cKulon = 0, cGunung = 0;
+            pesilatData.forEach(p => {
+                const c = (p.cabang || '').trim().toLowerCase();
+                if (c.includes('yogya')) cYogya++;
+                else if (c.includes('sleman')) cSleman++;
+                else if (c.includes('bantul')) cBantul++;
+                else if (c.includes('kulonprogo') || c.includes('kulon progo')) cKulon++;
+                else if (c.includes('gunungkidul') || c.includes('gunung kidul')) cGunung++;
+            });
+
+            if (document.getElementById('stat-yogya')) document.getElementById('stat-yogya').innerText = cYogya;
+            if (document.getElementById('stat-sleman')) document.getElementById('stat-sleman').innerText = cSleman;
+            if (document.getElementById('stat-bantul')) document.getElementById('stat-bantul').innerText = cBantul;
+            if (document.getElementById('stat-kulonprogo')) document.getElementById('stat-kulonprogo').innerText = cKulon;
+            if (document.getElementById('stat-gunungkidul')) document.getElementById('stat-gunungkidul').innerText = cGunung;
+
+            // Render sebaran tingkat stats grid
+            const gridEl = document.getElementById('tingkat-stats-grid');
+            if (gridEl) {
+                let tingkatCounts = {};
+                listTingkatan.forEach(t => tingkatCounts[t] = 0);
+                pesilatData.forEach(p => {
+                    const t = (p.tingkat || '').trim();
+                    if (t) {
+                        // Match exact or case-insensitive
+                        const found = listTingkatan.find(item => item.toLowerCase() === t.toLowerCase());
+                        if (found) {
+                            tingkatCounts[found] = (tingkatCounts[found] || 0) + 1;
+                        } else {
+                            tingkatCounts[t] = (tingkatCounts[t] || 0) + 1;
+                        }
+                    }
+                });
+
+                let html = '';
+                listTingkatan.forEach(t => {
+                    const count = tingkatCounts[t] || 0;
+                    const pct = pesilatData.length > 0 ? Math.round((count / pesilatData.length) * 100) : 0;
+                    const badgeStyle = getTingkatBadgeStyle(t);
+                    html += `
+                        <div class="flex items-center justify-between p-3.5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <span class="px-2.5 py-1 rounded-lg border text-xs ${badgeStyle}">${t}</span>
+                                <span class="text-xs font-mono font-bold text-slate-700 dark:text-slate-300">${count} Pesilat</span>
+                            </div>
+                            <div class="flex items-center gap-2 w-1/3 max-w-[180px]">
+                                <div class="w-full bg-slate-200 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-rose-600 to-amber-500 h-full rounded-full" style="width: ${pct}%"></div>
+                                </div>
+                                <span class="text-[10px] font-mono font-bold text-slate-500 w-8 text-right">${pct}%</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                gridEl.innerHTML = html;
+            }
+
+            runSimulation();
+        }
+
+        function runSimulation() {
+            const tingkat = document.getElementById('sim-tingkat').value;
+            const bulan = parseInt(document.getElementById('sim-bulan').value) || 0;
+            const requiredMonths = getRequiredMonthsForTingkat(tingkat);
+
+            const badge = document.getElementById('sim-result-badge');
+            const jurusText = document.getElementById('sim-jurus-text');
+
+            if (jurusText) {
+                jurusText.innerText = getJurusWajibForTingkat(tingkat);
+            }
+
+            if (badge) {
+                if (requiredMonths === -1) {
+                    badge.className = "mt-1 font-black text-sm text-amber-400";
+                    badge.innerText = "Pendekar (Selesai Jenjang UKT)";
+                } else if (bulan >= requiredMonths) {
+                    badge.className = "mt-1 font-black text-sm text-emerald-400";
+                    badge.innerText = `Memenuhi Syarat (Min. ${requiredMonths} Bln)`;
+                } else {
+                    badge.className = "mt-1 font-black text-sm text-amber-400";
+                    badge.innerText = `Belum Cukup (Butuh ${requiredMonths - bulan} Bulan Lagi)`;
+                }
+            }
+        }
+
+        const defaultPesilat = [
+            { id: '1', nia: 'IDN.34.04/PD/2026/38999', nama: 'Fattah Arasyid', gender: 'Laki - laki', cabang: 'Kulonprogo', unit: 'SDN 2 Bunder', tingkat: 'Dasar II', jurusWajib: 'Versi PD Lengkap', noijazah: 'IJZ/PD/DIY/2026/001', skills: 'Solospel', ukt: '2026-07-01', tempatlahir: 'Kulonprogo', tanggallahir: '2005-05-12', alamat: 'Kulonprogo', nik: '3471567891123456' },
+            { id: '2', nia: 'IDN.34.04/PD/2026/39000', nama: 'Mikail Hafiz Arrafi', gender: 'Laki - laki', cabang: 'Kulonprogo', unit: 'SDN 2 Bunder', tingkat: 'Putih Hijau', jurusWajib: 'Burung Mliwis', noijazah: 'IJZ/PD/DIY/2026/002', skills: 'Serang Hindar', ukt: '2026-07-01', tempatlahir: 'Kulonprogo', tanggallahir: '2006-06-15', alamat: 'Kulonprogo', nik: '3471567891123457' },
+            { id: '3', nia: 'IDN.34.04/PD/2026/39001', nama: 'Binadhia Indira Sejati', gender: 'Perempuan', cabang: 'Kulonprogo', unit: 'SDN 2 Bunder', tingkat: 'Hijau Biru', jurusWajib: 'Harimau', noijazah: 'IJZ/PD/DIY/2026/003', skills: 'Kerapihan', ukt: '2026-07-01', tempatlahir: 'Bantul', tanggallahir: '2005-08-20', alamat: 'Bantul', nik: '3471567891123458' },
+            { id: '4', nia: 'IDN.34.01/PD/2026/38999', nama: 'Alesha Zahra Aryantara', gender: 'Perempuan', cabang: 'Kota Yogyakarta', unit: 'Unit UGM', tingkat: 'Biru Merah', jurusWajib: 'Setria', noijazah: 'IJZ/PD/DIY/2026/004', skills: 'Tanding', ukt: '2026-07-01', tempatlahir: 'Yogyakarta', tanggallahir: '2007-01-10', alamat: 'Yogyakarta', nik: '3471567891123459' },
+            { id: '5', nia: 'IDN.34.02/PD/2026/38999', nama: 'Raka Satria Wibawa', gender: 'Laki - laki', cabang: 'Sleman', unit: 'Unit UNY', tingkat: 'Merah Kuning', jurusWajib: 'Putri', noijazah: 'IJZ/PD/DIY/2026/005', skills: 'Tunggal', ukt: '2026-07-01', tempatlahir: 'Sleman', tanggallahir: '2004-03-22', alamat: 'Sleman', nik: '3471567891123460' }
+        ];
+
+        function normalizeGender(val) {
+            if (!val) return 'Laki - laki';
+            const g = val.trim().toLowerCase();
+            if (g === 'p' || g.includes('perempuan') || g.includes('wanita')) return 'Perempuan';
+            return 'Laki - laki';
+        }
+
+        function renderGenderBadge(genderVal) {
+            const normalized = normalizeGender(genderVal);
+            if (normalized === 'Perempuan') {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 font-bold text-[11px] whitespace-nowrap"><i class="fa-solid fa-venus text-rose-600 dark:text-rose-400"></i> Perempuan</span>`;
+            }
+            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30 font-bold text-[11px] whitespace-nowrap"><i class="fa-solid fa-mars text-blue-600 dark:text-blue-400"></i> Laki - laki</span>`;
         }
 
         function getTingkatBadgeStyle(tingkat) {
@@ -1155,11 +1273,12 @@
             }
             const cabangCode = getCabangCode(cabangName);
 
-            // Jika tahun ujian <= 2025, asumsikan penomoran historis dari 1965 s.d 2025
+            // Tahun 1967 sampai 2025: dibagi sesuai tahun entri, setiap tahun dialokasikan 500 anggota baru (5 digit)
+            // 1967: 00001 - 00500 | 1968: 00501 - 01000 | ... | 2025: 29001 - 29500
             if (tahun <= 2025) {
-                const baseYear = 1965;
+                const baseYear = 1967;
                 const yearsDiff = Math.max(0, tahun - baseYear);
-                const baseQuotaEstimate = 35000 + (yearsDiff * 500);
+                const startNumber = yearsDiff * 500;
                 
                 const existingInYear = pesilatData.filter(p => {
                     if (excludeId && p.id === excludeId) return false;
@@ -1168,22 +1287,31 @@
                     return matchCab && pParsed && pParsed.year === tahun;
                 });
 
-                const seq = 1 + existingInYear.length;
-                const estimatedNIA = baseQuotaEstimate + seq;
-                return `IDN.34.${cabangCode}/PD/${tahun}/${estimatedNIA}`;
+                const seqNumber = startNumber + existingInYear.length + 1;
+                const formattedSeq = String(seqNumber).padStart(5, '0');
+                return `IDN.34.${cabangCode}/PD/${tahun}/${formattedSeq}`;
             }
 
-            // Untuk tahun 2026 dan seterusnya, dimulai tepat dari nomor 38999 sesuai permintaan baru Anda
-            const existingInCabang2026 = pesilatData.filter(p => {
-                if (excludeId && p.id === excludeId) return false;
+            // Tahun setelah 2025 (2026 ke atas): otomatis dilanjutkan secara berurutan (5 digit) dari nomor terakhir (29501 dst.)
+            const base2026Start = (2025 - 1967 + 1) * 500 + 1; // 29501
+            let maxSeq = base2026Start - 1;
+
+            pesilatData.forEach(p => {
+                if (excludeId && p.id === excludeId) return;
                 const matchCab = (p.cabang || '').trim().toLowerCase() === (cabangName || '').trim().toLowerCase();
-                const pParsed = parseYearMonth(p.ukt);
-                const pYear = pParsed ? pParsed.year : new Date().getFullYear();
-                return matchCab && pYear >= 2026;
+                if (matchCab && p.nia) {
+                    const parts = p.nia.split('/');
+                    const lastPart = parts[parts.length - 1];
+                    const num = parseInt(lastPart, 10);
+                    if (!isNaN(num) && num >= base2026Start && num > maxSeq) {
+                        maxSeq = num;
+                    }
+                }
             });
 
-            const nextSeq = 38999 + existingInCabang2026.length;
-            return `IDN.34.${cabangCode}/PD/${tahun}/${nextSeq}`;
+            const nextSeq = maxSeq + 1;
+            const formattedNextSeq = String(nextSeq).padStart(5, '0');
+            return `IDN.34.${cabangCode}/PD/${tahun}/${formattedNextSeq}`;
         }
 
         function onAddFormChange() {
@@ -1192,7 +1320,8 @@
             const tingkat = document.getElementById('input-tingkat').value;
             
             const niaInput = document.getElementById('input-nia');
-            if (niaInput) {
+            // Perbarui NIA secara otomatis saat Cabang atau Tanggal UKT diubah (kecuali user mengetik manual secara kustom)
+            if (niaInput && (niaInput.dataset.manualEdit !== 'true' || !niaInput.value.trim())) {
                 niaInput.value = generateAutoNIA(cabang, ukt);
             }
 
@@ -1203,14 +1332,7 @@
         }
 
         function onEditFormChange() {
-            const cabang = document.getElementById('edit-cabang').value;
-            const ukt = document.getElementById('edit-ukt').value;
-            const editId = document.getElementById('edit-id').value;
-            
-            const niaInput = document.getElementById('edit-nia');
-            if (niaInput) {
-                niaInput.value = generateAutoNIA(cabang, ukt, editId);
-            }
+            // Edit form tidak mengubah NIA yang sudah ada agar nomor registrasi tetap aman
         }
 
         function onInputTingkatChange() {
@@ -1277,13 +1399,12 @@
             renderDashboard();
             renderAnggotaTable();
             renderPenjagaanTable();
-            renderSkillsTable();
             updateKTAPreview();
             applyRoleRestrictions();
         }
 
         function populateDropdowns() {
-            const tingkatSelects = ['pdf-filter-tingkat', 'edit-tingkat', 'input-tingkat', 'filter-tingkat-anggota', 'filter-tingkat-penjagaan', 'sim-tingkat'];
+            const tingkatSelects = ['pdf-filter-tingkat', 'edit-tingkat', 'input-tingkat', 'filter-tingkat-anggota', 'filter-tingkat-penjagaan', 'filter-tingkat-prestasi', 'sim-tingkat'];
             tingkatSelects.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) {
@@ -1308,72 +1429,123 @@
                 });
                 ktaSelect.innerHTML = opts;
             }
+            updateKTAPreview();
         }
 
-        function renderDashboard() {
-            const total = pesilatData.length;
-            document.getElementById('stat-total').innerHTML = `${total} <span class="text-sm font-bold text-slate-500 dark:text-slate-400">Total Pesilat</span>`;
+        function updateKTAPreview() {
+            const ktaSelect = document.getElementById('select-kta-member');
+            if (!ktaSelect || pesilatData.length === 0) return;
+            const selectedId = ktaSelect.value;
+            const p = pesilatData.find(item => item.id === selectedId) || pesilatData[0];
+            if (!p) return;
 
-            let yogya = 0, sleman = 0, bantul = 0, kulonprogo = 0, gunungkidul = 0;
-            pesilatData.forEach(p => {
-                const c = (p.cabang || '').trim().toLowerCase();
-                if (c.includes('yogya')) yogya++;
-                else if (c.includes('sleman')) sleman++;
-                else if (c.includes('bantul')) bantul++;
-                else if (c.includes('kulonprogo') || c.includes('kulonprogo')) kulonprogo++;
-                else if (c.includes('gunungkidul') || c.includes('gunungkidul')) gunungkidul++;
-            });
+            const nameEl = document.getElementById('kta-nama');
+            const niaEl = document.getElementById('kta-nia');
+            const ttlEl = document.getElementById('kta-ttl');
+            const genderEl = document.getElementById('kta-gender');
+            const alamatEl = document.getElementById('kta-alamat');
+            const cabangEl = document.getElementById('kta-cabang');
+            const unitEl = document.getElementById('kta-unit');
+            const jurusEl = document.getElementById('kta-jurus-wajib');
+            const skillsEl = document.getElementById('kta-skills');
+            const tingkatEl = document.getElementById('kta-tingkat');
 
-            document.getElementById('stat-yogya').innerText = yogya;
-            document.getElementById('stat-sleman').innerText = sleman;
-            document.getElementById('stat-bantul').innerText = bantul;
-            document.getElementById('stat-kulonprogo').innerText = kulonprogo;
-            document.getElementById('stat-gunungkidul').innerText = gunungkidul;
-
-            const tingkatGrid = document.getElementById('tingkat-stats-grid');
-            if (tingkatGrid) {
-                let html = '';
-                listTingkatan.forEach(t => {
-                    const count = pesilatData.filter(p => normalizeTingkat(p.tingkat) === normalizeTingkat(t)).length;
-                    const pct = total > 0 ? Math.round((count / total) * 100) : 0;
-                    const widthPct = count > 0 ? Math.max(pct, 4) : 0;
-                    html += `
-                        <div class="space-y-1">
-                            <div class="flex justify-between text-xs font-bold text-slate-800 dark:text-slate-200">
-                                <span>${t}</span>
-                                <span class="font-mono">${count} Pesilat (${pct}%)</span>
-                            </div>
-                            <div class="w-full bg-slate-200 dark:bg-slate-800 h-3 rounded-full overflow-hidden flex">
-                                <div class="bg-gradient-to-r from-rose-600 to-amber-500 h-full rounded-full transition-all duration-500" style="width: ${widthPct}%"></div>
-                            </div>
-                        </div>
-                    `;
-                });
-                tingkatGrid.innerHTML = html;
+            if (nameEl) nameEl.innerText = p.nama || '-';
+            if (niaEl) niaEl.innerText = `ID: ${p.nia || '-'}`;
+            if (ttlEl) ttlEl.innerText = `${p.tempatlahir || '-'}, ${p.tanggallahir || '-'}`;
+            if (genderEl) genderEl.innerText = normalizeGender(p.gender) === 'Perempuan' ? 'P' : 'L';
+            if (alamatEl) alamatEl.innerText = p.alamat || '-';
+            if (cabangEl) cabangEl.innerText = p.cabang || '-';
+            if (unitEl) unitEl.innerText = p.unit || '-';
+            if (jurusEl) jurusEl.innerText = getJurusWajibForTingkat(p.tingkat);
+            if (skillsEl) skillsEl.innerText = p.skills && p.skills !== '-' && p.skills !== '- Belum Ada Prestasi / Standar -' ? p.skills : '-';
+            if (tingkatEl) {
+                tingkatEl.innerText = p.tingkat || '-';
+                tingkatEl.className = `px-1.5 py-0.5 rounded border inline-block text-[7px] font-black whitespace-nowrap ${getTingkatBadgeStyle(p.tingkat)}`;
             }
-            runSimulation();
         }
 
-        function runSimulation() {
-            const tingkat = document.getElementById('sim-tingkat').value;
-            const bulan = parseInt(document.getElementById('sim-bulan').value) || 0;
-            const jurusText = document.getElementById('sim-jurus-text');
-            if (jurusText) jurusText.innerText = getJurusWajibForTingkat(tingkat);
+        function findDuplicatePesilat(nik, nama, tanggallahir, nia, excludeId = null) {
+            const cleanNik = (nik || '').trim();
+            const cleanNama = (nama || '').trim().toLowerCase();
+            const cleanTgl = (tanggallahir || '').trim();
+            const cleanNia = (nia || '').trim().toLowerCase();
 
-            const requiredMonths = getRequiredMonthsForTingkat(tingkat);
-            const badge = document.getElementById('sim-result-badge');
-            if (badge) {
-                if (requiredMonths === -1) {
-                    badge.className = "mt-1 font-black text-sm text-purple-400";
-                    badge.innerText = "Status Pendekar (Tidak Ujian UKT Lagi)";
-                } else if (bulan >= requiredMonths) {
-                    badge.className = "mt-1 font-black text-sm text-emerald-400";
-                    badge.innerText = `Memenuhi Syarat UKT (Min. ${requiredMonths} Bln)`;
-                } else {
-                    badge.className = "mt-1 font-black text-sm text-amber-400";
-                    badge.innerText = `Belum Cukup Waktu Latihan (Min. ${requiredMonths} Bln)`;
+            return pesilatData.find(p => {
+                if (excludeId && p.id === excludeId) return false;
+                const pNik = (p.nik || '').trim();
+                const pNama = (p.nama || '').trim().toLowerCase();
+                const pTgl = (p.tanggallahir || '').trim();
+                const pNia = (p.nia || '').trim().toLowerCase();
+
+                // 1. Cek kesamaan NIK (jika NIK diisi dan bukan tanda '-')
+                if (cleanNik && cleanNik !== '-' && cleanNik.length >= 6 && pNik === cleanNik) {
+                    return true;
                 }
+                // 2. Cek kesamaan Nama Lengkap + Tanggal Lahir
+                if (cleanNama && cleanTgl && pNama === cleanNama && pTgl === cleanTgl) {
+                    return true;
+                }
+                // 3. Cek kesamaan NIA
+                if (cleanNia && cleanNia !== '-' && pNia === cleanNia) {
+                    return true;
+                }
+                return false;
+            });
+        }
+
+        function isMemberDuplicatedInList(target) {
+            return pesilatData.some(p => {
+                if (p.id === target.id) return false;
+                const sameNik = target.nik && target.nik !== '-' && target.nik.trim().length >= 6 && (p.nik || '').trim() === target.nik.trim();
+                const sameNameDob = target.nama && target.tanggallahir &&
+                    (p.nama || '').trim().toLowerCase() === (target.nama || '').trim().toLowerCase() &&
+                    (p.tanggallahir || '').trim() === (target.tanggallahir || '').trim();
+                return sameNik || sameNameDob;
+            });
+        }
+
+        function checkDuplicateMemberLive() {
+            const nik = document.getElementById('input-nik').value;
+            const nama = document.getElementById('input-nama').value;
+            const tgl = document.getElementById('input-tanggallahir').value;
+            const nia = document.getElementById('input-nia').value;
+
+            const dup = findDuplicatePesilat(nik, nama, tgl, nia);
+            const warnBox = document.getElementById('duplicate-warning-box');
+            const warnText = document.getElementById('duplicate-warning-text');
+            const openBtn = document.getElementById('btn-open-existing-member');
+
+            if (dup && warnBox && warnText && openBtn) {
+                const targetCabang = document.getElementById('input-cabang').value;
+                const isDifferentPlace = (dup.cabang || '').trim().toLowerCase() !== (targetCabang || '').trim().toLowerCase();
+
+                if (isDifferentPlace) {
+                    warnText.innerHTML = `Pesilat atas nama <strong>${dup.nama}</strong> sudah terdaftar di Cabang <strong>${dup.cabang}</strong> (${dup.unit}). Apakah Anda ingin melakukan <strong>Mutasi / Pindah Cabang</strong> ke tempat baru ini dengan tetap mempertahankan NIA asli (<span class="font-mono font-bold">${dup.nia}</span>)?`;
+                    openBtn.innerHTML = `<i class="fa-solid fa-right-left"></i> Mutasi ke Cabang Ini (Pertahankan NIA)`;
+                    openBtn.onclick = function() {
+                        // Lakukan mutasi: update cabang & unit pada data lama tanpa mengubah NIA
+                        dup.cabang = targetCabang;
+                        dup.unit = document.getElementById('input-unit').value || dup.unit;
+                        alert(`Pesilat ${dup.nama} berhasil dimutasi ke ${targetCabang} dengan NIA permanen: ${dup.nia}!`);
+                        document.getElementById('form-tambah-anggota').reset();
+                        warnBox.classList.add('hidden');
+                        switchTab('tab-anggota');
+                        initApp();
+                    };
+                } else {
+                    warnText.innerHTML = `Anggota atas nama <strong>${dup.nama}</strong> (NIA: <span class="font-mono font-bold">${dup.nia || '-'}</span>, NIK: <span class="font-mono font-bold">${dup.nik || '-'}</span>) sudah terdaftar di tempat latihan ini.`;
+                    openBtn.innerHTML = `<i class="fa-solid fa-pen-to-square"></i> Buka & Update Data yang Sudah Ada`;
+                    openBtn.onclick = function() {
+                        switchTab('tab-anggota');
+                        openEditModal(dup.id);
+                    };
+                }
+                warnBox.classList.remove('hidden');
+            } else if (warnBox) {
+                warnBox.classList.add('hidden');
             }
+            return dup;
         }
 
         function renderAnggotaTable() {
@@ -1382,12 +1554,15 @@
             const search = (document.getElementById('search-anggota').value || '').toLowerCase();
             const cabang = document.getElementById('filter-cabang').value;
             const tingkat = document.getElementById('filter-tingkat-anggota').value;
+            const filterDup = document.getElementById('filter-duplikat-anggota') ? document.getElementById('filter-duplikat-anggota').value : '';
 
             const filtered = pesilatData.filter(p => {
-                const matchSearch = (p.nama || '').toLowerCase().includes(search) || (p.nia || '').toLowerCase().includes(search);
+                const matchSearch = (p.nama || '').toLowerCase().includes(search) || (p.nia || '').toLowerCase().includes(search) || (p.nik || '').toLowerCase().includes(search);
                 const matchCabang = !cabang || (p.cabang || '') === cabang;
                 const matchTingkat = !tingkat || normalizeTingkat(p.tingkat) === normalizeTingkat(tingkat);
-                return matchSearch && matchCabang && matchTingkat;
+                const isDup = isMemberDuplicatedInList(p);
+                const matchDup = filterDup !== 'duplikat' || isDup;
+                return matchSearch && matchCabang && matchTingkat && matchDup;
             });
 
             if (filtered.length === 0) {
@@ -1400,13 +1575,16 @@
                 const badgeStyle = getTingkatBadgeStyle(p.tingkat);
                 // Sinkronisasi otomatis Jurus Wajib sesuai tingkatan saat dirender
                 const jurusWajibText = getJurusWajibForTingkat(p.tingkat);
+                const genderBadge = renderGenderBadge(p.gender);
+                const isDup = isMemberDuplicatedInList(p);
+                const dupBadge = isDup ? `<span class="ml-1.5 px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-500/40 text-rose-700 dark:text-rose-300 text-[9px] font-black uppercase" title="Ditemukan data kembar (NIK / Nama & Tgl Lahir sama)">⚠️ Duplikat</span>` : '';
                 html += `
-                    <tr class="hover:bg-slate-100 dark:hover:bg-slate-900/50 transition">
+                    <tr class="${isDup ? 'bg-rose-500/5 hover:bg-rose-500/10' : 'hover:bg-slate-100 dark:hover:bg-slate-900/50'} transition">
                         <td class="p-4">
-                            <div class="font-extrabold text-slate-900 dark:text-white">${p.nama}</div>
+                            <div class="font-extrabold text-slate-900 dark:text-white flex items-center flex-wrap">${p.nama}${dupBadge}</div>
                             <div class="text-[10px] font-mono text-amber-600 dark:text-amber-400 font-bold">${p.nia || 'Tanpa NIA'}</div>
                         </td>
-                        <td class="p-4 font-bold text-slate-700 dark:text-slate-300">${p.gender}</td>
+                        <td class="p-4">${genderBadge}</td>
                         <td class="p-4"><span class="px-2.5 py-1 rounded-lg border text-[11px] ${badgeStyle}">${p.tingkat}</span></td>
                         <td class="p-4 font-mono text-[11px] text-slate-600 dark:text-slate-400">
                             <div class="font-bold text-slate-800 dark:text-slate-200">${jurusWajibText}</div>
@@ -1439,10 +1617,15 @@
         function renderPenjagaanTable() {
             const tbody = document.getElementById('penjagaan-table-body');
             if (!tbody) return;
-            const search = (document.getElementById('search-penjagaan').value || '').toLowerCase();
-            const cabang = document.getElementById('filter-cabang-penjagaan').value;
-            const tingkat = document.getElementById('filter-tingkat-penjagaan').value;
-            const status = document.getElementById('filter-ukt-status').value;
+            const searchEl = document.getElementById('search-penjagaan');
+            const cabangEl = document.getElementById('filter-cabang-penjagaan');
+            const tingkatEl = document.getElementById('filter-tingkat-penjagaan');
+            const statusEl = document.getElementById('filter-ukt-status');
+
+            const search = searchEl ? (searchEl.value || '').toLowerCase() : '';
+            const cabang = cabangEl ? cabangEl.value : '';
+            const tingkat = tingkatEl ? tingkatEl.value : '';
+            const status = statusEl ? statusEl.value : '';
 
             const now = new Date();
             const filtered = pesilatData.filter(p => {
@@ -1460,14 +1643,14 @@
                     }
                 }
 
-                let isSiap = false;
-                if (requiredMonths === -1) {
-                    isSiap = false; // Pendekar
-                } else {
-                    isSiap = bulanLatihan >= requiredMonths;
-                }
+                const isPendekar = requiredMonths === -1;
+                const isSiap = !isPendekar && bulanLatihan >= requiredMonths;
+                const isBelumCukup = !isPendekar && bulanLatihan < requiredMonths;
 
-                const matchStatus = !status || (status === 'Siap Ujian' ? isSiap : !isSiap);
+                let matchStatus = true;
+                if (status === 'Siap Ujian') matchStatus = isSiap;
+                else if (status === 'Belum Cukup') matchStatus = isBelumCukup;
+                else if (status === 'Pendekar') matchStatus = isPendekar;
 
                 return matchSearch && matchCabang && matchTingkat && matchStatus;
             });
@@ -1491,11 +1674,13 @@
 
                 const badgeStyle = getTingkatBadgeStyle(p.tingkat);
                 let statusBadgeHtml = '';
+                let masaLatihanText = `${bulanLatihan} Bulan (Target: ${requiredMonths} Bln)`;
 
                 if (requiredMonths === -1) {
-                    statusBadgeHtml = '<span class="px-3.5 py-1.5 bg-purple-500/15 border border-purple-500/40 text-purple-700 dark:text-purple-300 rounded-xl font-black text-[11px] inline-block tracking-wide whitespace-nowrap">Status Pendekar (Tidak Ujian)</span>';
+                    statusBadgeHtml = '<span class="px-3.5 py-1.5 bg-amber-400 border border-amber-600 text-slate-950 rounded-xl font-black text-[11px] inline-block tracking-wide whitespace-nowrap shadow-sm"><i class="fa-solid fa-crown mr-1"></i> Pendekar</span>';
+                    masaLatihanText = '<span class="text-amber-600 dark:text-amber-400">Jenjang Tertinggi (Selesai UKT)</span>';
                 } else if (bulanLatihan >= requiredMonths) {
-                    statusBadgeHtml = `<span class="px-3.5 py-1.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-400 rounded-xl font-black text-[11px] inline-block tracking-wide whitespace-nowrap">Memenuhi Syarat (Min. ${requiredMonths} Bln)</span>`;
+                    statusBadgeHtml = `<span class="px-3.5 py-1.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-400 rounded-xl font-black text-[11px] inline-block tracking-wide whitespace-nowrap">Memenuhi Syarat</span>`;
                 } else {
                     statusBadgeHtml = `<span class="px-3.5 py-1.5 bg-amber-500/15 border border-amber-500/40 text-amber-700 dark:text-amber-400 rounded-xl font-black text-[11px] inline-block tracking-wide whitespace-nowrap">Belum Cukup (< ${requiredMonths} Bln)</span>`;
                 }
@@ -1512,7 +1697,7 @@
                             <div class="text-[10px] text-slate-500">${p.unit}</div>
                         </td>
                         <td class="p-4 font-mono text-xs text-slate-700 dark:text-slate-300">${p.ukt || '-'}</td>
-                        <td class="p-4 font-mono font-bold text-xs text-slate-900 dark:text-white">${bulanLatihan} Bulan ${requiredMonths !== -1 ? `(Target: ${requiredMonths} Bln)` : ''}</td>
+                        <td class="p-4 font-mono font-bold text-xs text-slate-900 dark:text-white">${masaLatihanText}</td>
                         <td class="p-4 text-center">
                             ${statusBadgeHtml}
                         </td>
@@ -1522,64 +1707,69 @@
             tbody.innerHTML = html;
         }
 
-        function renderSkillsTable() {
-            const tbody = document.getElementById('skills-table-body');
+        function renderPrestasiTable() {
+            const tbody = document.getElementById('prestasi-table-body');
             if (!tbody) return;
-            const search = (document.getElementById('search-skills').value || '').toLowerCase();
-            const cabang = document.getElementById('filter-cabang-skills').value;
-            const kategori = document.getElementById('filter-kategori-skills').value;
+            const searchEl = document.getElementById('search-prestasi');
+            const tingkatEl = document.getElementById('filter-tingkat-prestasi');
+            const cabangEl = document.getElementById('filter-cabang-prestasi');
+            const kategoriEl = document.getElementById('filter-kategori-prestasi');
+
+            const search = searchEl ? (searchEl.value || '').toLowerCase() : '';
+            const tingkat = tingkatEl ? tingkatEl.value : '';
+            const cabang = cabangEl ? cabangEl.value : '';
+            const kategori = kategoriEl ? kategoriEl.value : '';
 
             const filtered = pesilatData.filter(p => {
                 const matchSearch = (p.nama || '').toLowerCase().includes(search) || (p.nia || '').toLowerCase().includes(search);
-                const matchCabang = !cabang || (p.cabang || '') === cabang;
-                const matchKat = !kategori || (p.skills || '').trim().toLowerCase().includes(kategori.trim().toLowerCase());
-                return matchSearch && matchCabang && matchKat;
+                const matchTingkat = !tingkat || normalizeTingkat(p.tingkat) === normalizeTingkat(tingkat);
+                const matchCabang = !cabang || (p.cabang || '').trim().toLowerCase() === cabang.trim().toLowerCase();
+                const skillVal = (p.skills || '-').trim();
+                let matchKat = true;
+                if (kategori === 'Hanya Berprestasi') {
+                    matchKat = skillVal !== '-' && skillVal !== '' && skillVal !== '- Belum Ada Prestasi / Standar -';
+                } else if (kategori) {
+                    matchKat = skillVal.toLowerCase().includes(kategori.trim().toLowerCase());
+                }
+                return matchSearch && matchTingkat && matchCabang && matchKat;
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-500 font-bold">Tidak ada data prestasi/skills yang ditemukan.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-500 font-bold">Tidak ada data prestasi yang ditemukan.</td></tr>`;
                 return;
             }
 
             let html = '';
             filtered.forEach(p => {
                 const badgeStyle = getTingkatBadgeStyle(p.tingkat);
+                const jurusWajibText = getJurusWajibForTingkat(p.tingkat);
+                const genderBadge = renderGenderBadge(p.gender);
+                const rawSkill = p.skills && p.skills !== '-' && p.skills !== '- Belum Ada Prestasi / Standar -' ? p.skills : '';
+                const skillDisplay = rawSkill 
+                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-400 font-black text-[10px] inline-block mt-1">${rawSkill}</span>`
+                    : `<span class="text-slate-400 font-normal block mt-1">- Belum Ada Prestasi -</span>`;
+
                 html += `
                     <tr class="hover:bg-slate-100 dark:hover:bg-slate-900/50 transition">
                         <td class="p-4">
                             <div class="font-extrabold text-slate-900 dark:text-white">${p.nama}</div>
-                            <div class="text-[10px] text-slate-500 font-mono">${p.tempatlahir || '-'}, ${p.tanggallahir || '-'}</div>
+                            <div class="text-[10px] font-mono text-amber-600 dark:text-amber-400 font-bold">${p.nia || 'Tanpa NIA'}</div>
+                            <div class="text-[10px] text-slate-500 font-mono mt-0.5">${p.tempatlahir || '-'}, ${p.tanggallahir || '-'}</div>
                         </td>
+                        <td class="p-4">${genderBadge}</td>
                         <td class="p-4"><span class="px-2.5 py-1 rounded-lg border text-[11px] ${badgeStyle}">${p.tingkat}</span></td>
                         <td class="p-4 font-mono text-[11px]">
                             <div class="font-bold text-slate-900 dark:text-white">${p.cabang}</div>
                             <div class="text-[10px] text-slate-500">${p.unit}</div>
                         </td>
-                        <td class="p-4 font-mono text-xs font-bold text-rose-600 dark:text-rose-400">${p.skills || '-'}</td>
+                        <td class="p-4 font-mono text-xs space-y-0.5">
+                            <div class="font-bold text-slate-800 dark:text-slate-200 text-[11px]">Teknik Wajib: ${jurusWajibText}</div>
+                            <div>Prestasi: ${skillDisplay}</div>
+                        </td>
                     </tr>
                 `;
             });
             tbody.innerHTML = html;
-        }
-
-        function updateKTAPreview() {
-            const selectId = document.getElementById('select-kta-member').value;
-            const p = pesilatData.find(item => item.id === selectId) || pesilatData[0];
-            if (!p) return;
-
-            document.getElementById('kta-nama').innerText = p.nama;
-            document.getElementById('kta-nia').innerText = `ID: ${p.nia || '-'}`;
-            document.getElementById('kta-ttl').innerText = `${p.tempatlahir || '-'}, ${p.tanggallahir || '-'}`;
-            document.getElementById('kta-gender').innerText = p.gender || '-';
-            document.getElementById('kta-alamat').innerText = p.alamat || '-';
-            document.getElementById('kta-cabang').innerText = p.cabang || '-';
-            document.getElementById('kta-unit').innerText = p.unit || '-';
-            document.getElementById('kta-jurus-wajib').innerText = getJurusWajibForTingkat(p.tingkat);
-            document.getElementById('kta-skills').innerText = p.skills || '-';
-
-            const badgeEl = document.getElementById('kta-tingkat');
-            badgeEl.className = `px-2 py-0.5 rounded border inline-block text-[7.5px] font-bold text-white whitespace-nowrap ${getTingkatBadgeStyle(p.tingkat)}`;
-            badgeEl.innerText = p.tingkat;
         }
 
         function switchTab(tabId) {
@@ -1598,7 +1788,7 @@
             if (tabId === 'tab-dashboard') renderDashboard();
             if (tabId === 'tab-anggota') renderAnggotaTable();
             if (tabId === 'tab-penjagaan') renderPenjagaanTable();
-            if (tabId === 'tab-skills') renderSkillsTable();
+            if (tabId === 'tab-prestasi') renderPrestasiTable();
             if (tabId === 'tab-kta') populateDropdowns();
             if (tabId === 'tab-form') {
                 document.getElementById('input-ukt').value = new Date().toISOString().split('T')[0];
@@ -1670,12 +1860,20 @@
         }
 
         function openEditModal(id) {
+            if (currentUserRole !== 'Putri') {
+                alert("Akses Ditolak: Hak penuh untuk edit & mutasi anggota hanya dimiliki oleh Super Admin Putri.");
+                return;
+            }
             const p = pesilatData.find(item => item.id === id);
             if (!p) return;
             document.getElementById('edit-id').value = p.id;
-            document.getElementById('edit-nia').value = p.nia || '';
+            const editNiaEl = document.getElementById('edit-nia');
+            editNiaEl.value = p.nia || '';
+            editNiaEl.dataset.originalNia = p.nia || '';
+            editNiaEl.readOnly = true;
+            editNiaEl.disabled = true;
             document.getElementById('edit-nama').value = p.nama || '';
-            document.getElementById('edit-gender').value = p.gender || 'Laki-laki';
+            document.getElementById('edit-gender').value = normalizeGender(p.gender);
             document.getElementById('edit-cabang').value = p.cabang || 'Kota Yogyakarta';
             document.getElementById('edit-unit').value = p.unit || '';
             document.getElementById('edit-ukt').value = p.ukt || '';
@@ -1697,13 +1895,22 @@
 
         function handleUpdateAnggota(e) {
             e.preventDefault();
+            if (currentUserRole !== 'Putri') {
+                alert("Akses Ditolak: Hak penuh untuk menyimpan perubahan & mutasi hanya dimiliki oleh Super Admin Putri.");
+                return;
+            }
             const id = document.getElementById('edit-id').value;
             const index = pesilatData.findIndex(item => item.id === id);
             if (index !== -1) {
                 const tingkatVal = document.getElementById('edit-tingkat').value;
+                const existingPesilat = pesilatData[index];
+                
+                // PERTAHANKAN NIA ASLI SECARA PERMANEN WALAU CABANG / UNIT LATIHAN BERUBAH
+                const permanentNIA = existingPesilat.nia || document.getElementById('edit-nia').dataset.originalNia || document.getElementById('edit-nia').value;
+
                 pesilatData[index] = {
                     id: id,
-                    nia: document.getElementById('edit-nia').value,
+                    nia: permanentNIA,
                     nama: document.getElementById('edit-nama').value,
                     gender: document.getElementById('edit-gender').value,
                     cabang: document.getElementById('edit-cabang').value,
@@ -1725,20 +1932,32 @@
 
         function handleTambahAnggota(e) {
             e.preventDefault();
+            const nikVal = document.getElementById('input-nik').value;
+            const namaVal = document.getElementById('input-nama').value;
+            const tglLahirVal = document.getElementById('input-tanggallahir').value;
+            const niaVal = document.getElementById('input-nia').value;
+
+            const existing = findDuplicatePesilat(nikVal, namaVal, tglLahirVal, niaVal);
+            if (existing) {
+                checkDuplicateMemberLive();
+                document.getElementById('duplicate-warning-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
             const newId = Date.now().toString();
             const tingkatVal = document.getElementById('input-tingkat').value;
             const newPesilat = {
                 id: newId,
-                nia: document.getElementById('input-nia').value,
-                nama: document.getElementById('input-nama').value,
+                nia: niaVal,
+                nama: namaVal,
                 gender: document.getElementById('input-gender').value,
                 cabang: document.getElementById('input-cabang').value,
                 unit: document.getElementById('input-unit').value,
                 ukt: document.getElementById('input-ukt').value,
                 noijazah: document.getElementById('input-noijazah').value,
-                nik: document.getElementById('input-nik').value,
+                nik: nikVal,
                 tempatlahir: document.getElementById('input-tempatlahir').value,
-                tanggallahir: document.getElementById('input-tanggallahir').value,
+                tanggallahir: tglLahirVal,
                 alamat: document.getElementById('input-alamat').value,
                 tingkat: tingkatVal,
                 jurusWajib: getJurusWajibForTingkat(tingkatVal),
@@ -1746,11 +1965,19 @@
             };
             pesilatData.push(newPesilat);
             document.getElementById('form-tambah-anggota').reset();
+            const niaInput = document.getElementById('input-nia');
+            if (niaInput) delete niaInput.dataset.manualEdit;
+            const warnBox = document.getElementById('duplicate-warning-box');
+            if (warnBox) warnBox.classList.add('hidden');
             switchTab('tab-anggota');
             initApp();
         }
 
         function deletePesilat(id) {
+            if (currentUserRole !== 'Putri') {
+                alert("Akses Ditolak: Hak penuh untuk menghapus data pesilat hanya dimiliki oleh Super Admin Putri.");
+                return;
+            }
             if (confirm("Apakah Anda yakin ingin menghapus data pesilat ini?")) {
                 pesilatData = pesilatData.filter(item => item.id !== id);
                 initApp();
@@ -1808,23 +2035,200 @@
 
         function applyRoleRestrictions() {
             const isSuper = currentUserRole === 'Putri';
+            const canPrintKTA = currentUserRole === 'Putri' || currentUserRole === 'Pendeta';
+
             document.querySelectorAll('.action-restricted').forEach(el => {
-                el.style.display = isSuper ? '' : '';
+                // Tombol Form Anggota Baru tetap tampil untuk semua akun, sedangkan tombol Edit & Hapus di tabel hanya untuk Putri
+                if (el.id === 'btn-tab-form') {
+                    el.style.display = '';
+                } else {
+                    el.style.display = isSuper ? '' : 'none';
+                }
             });
             document.querySelectorAll('.superadmin-only').forEach(el => {
                 el.style.display = isSuper ? '' : 'none';
             });
+
+            const ktaActions = document.getElementById('kta-print-actions');
+            if (ktaActions) {
+                if (canPrintKTA) {
+                    ktaActions.classList.remove('hidden');
+                    ktaActions.classList.add('flex');
+                } else {
+                    ktaActions.classList.add('hidden');
+                    ktaActions.classList.remove('flex');
+                }
+            }
+        }
+
+        function printKTACard() {
+            if (currentUserRole !== 'Putri' && currentUserRole !== 'Pendeta') {
+                alert("Akses Ditolak: Fitur cetak KTA hanya dapat diakses oleh Putri dan Pendeta.");
+                return;
+            }
+            const cardEl = document.getElementById('kta-printable-card');
+            if (!cardEl) return;
+
+            const printWin = window.open('', '_blank', 'width=600,height=450');
+            if (!printWin) {
+                alert("Pop-up diblokir browser. Izinkan pop-up atau gunakan tombol Unduh KTA (.PDF).");
+                return;
+            }
+            printWin.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Cetak KTA Digital - Perisai Diri DIY</title>
+                    <script src="https://cdn.tailwindcss.com"><\/script>
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+                    <style>
+                        @media print {
+                            body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+                            @page { size: 85.6mm 53.98mm; margin: 0; }
+                        }
+                    </style>
+                </head>
+                <body class="bg-white flex items-center justify-center min-h-screen p-0 m-0">
+                    ${cardEl.outerHTML}
+                    <script>
+                        setTimeout(() => { window.print(); window.close(); }, 600);
+                    <\/script>
+                </body>
+                </html>
+            `);
+            printWin.document.close();
+        }
+
+        function downloadKTAPDF() {
+            if (currentUserRole !== 'Putri' && currentUserRole !== 'Pendeta') {
+                alert("Akses Ditolak: Fitur unduh KTA hanya dapat diakses oleh Putri dan Pendeta.");
+                return;
+            }
+            const cardEl = document.getElementById('kta-printable-card');
+            const namaPesilat = (document.getElementById('kta-nama').innerText || 'Pesilat').replace(/\s+/g, '_');
+            const opt = {
+                margin:       0,
+                filename:     `KTA_Perisai_Diri_${namaPesilat}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 3, useCORS: true },
+                jsPDF:        { unit: 'mm', format: [85.6, 53.98], orientation: 'landscape' }
+            };
+            html2pdf().from(cardEl).set(opt).save();
         }
 
         function openAccountModal() {
             const body = document.getElementById('account-settings-body');
-            let html = `<div class="space-y-3"><p class="font-bold text-slate-700 dark:text-slate-300">Daftar Akun Pengguna Aktif:</p>`;
-            for (let k in userCredentials) {
-                html += `<div class="flex justify-between items-center bg-slate-100 dark:bg-slate-800 p-2.5 rounded-xl"><span class="font-bold">${k}</span> <span class="font-mono text-rose-600 dark:text-rose-400">••••••••</span></div>`;
+            const isPutri = currentUserRole === 'Putri';
+            let html = '';
+
+            if (isPutri) {
+                // Hak Akses Super Admin (Putri): Tampilkan semua akun + password asli + tombol Ganti Semua
+                html += `
+                    <div class="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
+                        <div class="flex items-center justify-between bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl">
+                            <div>
+                                <span class="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300 block">Akses Super Admin (Putri)</span>
+                                <span class="text-[11px] text-slate-700 dark:text-slate-300">Anda dapat melihat dan mengubah semua password akun.</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                `;
+                for (let username in userCredentials) {
+                    const safeId = username.replace(/\s+/g, '_');
+                    html += `
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-100 dark:bg-slate-800/90 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <div class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                <i class="fa-solid fa-user-shield text-rose-500 text-xs"></i>
+                                <span>${username}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <input type="text" id="acc-pass-${safeId}" data-username="${username}" value="${userCredentials[username]}" class="px-3 py-1.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg font-mono text-xs font-bold text-rose-600 dark:text-rose-400 w-36 sm:w-40 focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                                <button type="button" onclick="saveSinglePasswordByPutri('${username}', 'acc-pass-${safeId}')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-[11px] transition shadow-sm shrink-0" title="Simpan password akun ini saja">
+                                    Simpan
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+                html += `
+                        </div>
+                        <div id="account-save-feedback" class="hidden p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-bold text-center text-[11px]"></div>
+                        <div class="pt-2">
+                            <button type="button" onclick="saveAllPasswordsByPutri()" class="w-full py-2.5 bg-gradient-to-r from-rose-600 to-amber-600 hover:brightness-110 text-white font-black uppercase tracking-wider rounded-xl shadow-md transition flex items-center justify-center gap-2 text-xs">
+                                <i class="fa-solid fa-key"></i> Ganti Semua Password
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Hak Akses Admin Cabang / Pendeta / Setria: Hanya ganti password sendiri saja
+                html += `
+                    <div class="space-y-4">
+                        <div class="bg-slate-100 dark:bg-slate-800/80 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <span class="text-[10px] font-bold uppercase text-slate-500 block">Akun Aktif Anda</span>
+                            <span class="text-sm font-black text-slate-900 dark:text-white">${currentUserRole}</span>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Password Baru Anda</label>
+                            <input type="text" id="self-new-password" value="${userCredentials[currentUserRole] || ''}" placeholder="Masukkan password baru..." class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl font-mono text-xs font-bold text-rose-600 dark:text-rose-400 focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        </div>
+                        <div id="account-save-feedback" class="hidden p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-bold text-center text-[11px]"></div>
+                        <button type="button" onclick="saveOwnPassword()" class="w-full py-2.5 bg-rose-600 hover:bg-rose-500 text-white font-black uppercase tracking-wider rounded-xl shadow transition flex items-center justify-center gap-2 text-xs">
+                            <i class="fa-solid fa-floppy-disk"></i> Simpan Password Baru
+                        </button>
+                    </div>
+                `;
             }
-            html += `</div>`;
+
             body.innerHTML = html;
             document.getElementById('modal-account').classList.remove('hidden');
+        }
+
+        function saveSinglePasswordByPutri(username, inputId) {
+            if (currentUserRole !== 'Putri') return;
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const newPass = input.value.trim();
+            if (!newPass) return;
+
+            userCredentials[username] = newPass;
+            const fb = document.getElementById('account-save-feedback');
+            if (fb) {
+                fb.innerText = `Password untuk akun "${username}" berhasil diperbarui!`;
+                fb.classList.remove('hidden');
+            }
+        }
+
+        function saveAllPasswordsByPutri() {
+            if (currentUserRole !== 'Putri') return;
+            const inputs = document.querySelectorAll('#account-settings-body input[data-username]');
+            let updatedCount = 0;
+            inputs.forEach(input => {
+                const uname = input.getAttribute('data-username');
+                const newPass = input.value.trim();
+                if (uname && newPass) {
+                    userCredentials[uname] = newPass;
+                    updatedCount++;
+                }
+            });
+            const fb = document.getElementById('account-save-feedback');
+            if (fb) {
+                fb.innerText = `Berhasil memperbarui seluruh (${updatedCount}) password akun!`;
+                fb.classList.remove('hidden');
+            }
+        }
+
+        function saveOwnPassword() {
+            const input = document.getElementById('self-new-password');
+            if (!input) return;
+            const newPass = input.value.trim();
+            if (!newPass) return;
+            userCredentials[currentUserRole] = newPass;
+            const fb = document.getElementById('account-save-feedback');
+            if (fb) {
+                fb.innerText = `Password untuk akun "${currentUserRole}" berhasil diperbarui!`;
+                fb.classList.remove('hidden');
+            }
         }
 
         function closeAccountModal() {
@@ -1855,7 +2259,6 @@
             const statusText = document.getElementById('sync-status-text');
             if (statusText) statusText.innerText = "Menarik data CSV...";
 
-            // Tambahkan parameter cache-buster pada URL permanen agar selalu mengambil data terbaru
             const fetchUrl = PERMANENT_SHEET_CSV_URL + (PERMANENT_SHEET_CSV_URL.includes('?') ? '&' : '?') + '_t=' + Date.now();
 
             fetch(fetchUrl)
@@ -1864,30 +2267,48 @@
                     return res.text();
                 })
                 .then(data => {
-                    const lines = data.split(/\r?\n/).filter(l => l.trim() !== '');
+                    const lines = data.split('\n');
                     if (lines.length > 1) {
-                        // Deteksi pemisah otomatis (koma untuk CSV atau tab untuk TSV)
-                        const delimiter = lines[0].includes('\t') ? '\t' : ',';
+                        const delimiter = lines[0].includes(';') ? ';' : ',';
                         const parsed = [];
                         for (let i = 1; i < lines.length; i++) {
-                            const cols = parseCSVLine(lines[i], delimiter);
+                            const lineText = lines[i].trim();
+                            if (!lineText) continue;
+                            const cols = parseCSVLine(lineText, delimiter);
                             if (cols.length >= 2 && cols[1]) {
                                 const tingkatCsv = cols[5] || 'Dasar I';
                                 const cabangCsv = cols[3] || 'Kota Yogyakarta';
                                 const uktCsv = cols[8] || new Date().toISOString().split('T')[0];
-                                const niaCsv = cols[0] && cols[0] !== '-' ? cols[0] : generateAutoNIA(cabangCsv, uktCsv);
+                                
+                                const rawNia = cols[0] ? cols[0].trim() : '';
+                                
+                                const existingMatch = pesilatData.find(p => {
+                                    const matchNik = cols[12] && p.nik && cols[12].trim() === p.nik.trim();
+                                    const matchNameDob = cols[1] && p.nama && cols[1].trim().toLowerCase() === p.nama.trim().toLowerCase();
+                                    return matchNik || matchNameDob;
+                                });
+
+                                let finalNIA = rawNia;
+                                if (existingMatch && existingMatch.nia) {
+                                    finalNIA = existingMatch.nia;
+                                } else if (!rawNia || rawNia === '-' || rawNia === '') {
+                                    finalNIA = generateAutoNIA(cabangCsv, uktCsv);
+                                }
+
+                                const rawSkillCsv = cols[7] ? cols[7].trim() : '';
+                                const finalSkills = rawSkillCsv || (existingMatch ? existingMatch.skills : '-');
 
                                 parsed.push({
-                                    id: 'csv_' + i + '_' + Date.now(),
-                                    nia: niaCsv,
+                                    id: existingMatch ? existingMatch.id : ('csv_' + i + '_' + Date.now()),
+                                    nia: finalNIA,
                                     nama: cols[1] || '',
-                                    gender: cols[2] || 'Laki-laki',
+                                    gender: normalizeGender(cols[2]),
                                     cabang: cabangCsv,
                                     unit: cols[4] || '',
                                     tingkat: tingkatCsv,
                                     jurusWajib: getJurusWajibForTingkat(tingkatCsv),
                                     noijazah: cols[6] || '',
-                                    skills: cols[7] || '-',
+                                    skills: finalSkills || '-',
                                     ukt: uktCsv,
                                     tempatlahir: cols[9] || '',
                                     tanggallahir: cols[10] || '',
@@ -1973,22 +2394,15 @@
                     extraLabel.innerText = 'Filter Status UKT';
                     extraSelect.innerHTML = `
                         <option value="">Semua Status UKT</option>
-                        <option value="Siap Ujian">Siap Ujian (Min. 6 Bulan)</option>
+                        <option value="Siap Ujian">Memenuhi Syarat</option>
                         <option value="Belum Cukup">Belum Cukup Waktu</option>
-                    `;
-                } else if (type === 'prestasi') {
-                    extraLabel.innerText = 'Filter Kategori Prestasi';
-                    extraSelect.innerHTML = `
-                        <option value="">Semua Kategori Prestasi</option>
-                        <option value="Versi Perisai Diri">Versi Perisai Diri (PD)</option>
-                        <option value="Versi IPSI">Versi IPSI</option>
-                        <option value="Berprestasi">Hanya yang Memiliki Prestasi</option>
+                        <option value="Pendekar">Pendekar</option>
                     `;
                 } else {
                     extraLabel.innerText = 'Filter Jenis Kelamin';
                     extraSelect.innerHTML = `
                         <option value="">Semua Jenis Kelamin</option>
-                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Laki - laki">Laki - laki</option>
                         <option value="Perempuan">Perempuan</option>
                     `;
                 }
@@ -2035,8 +2449,7 @@
             const titleMap = {
                 ringkasan: 'REKAP RINGKASAN DATA ANGGOTA',
                 anggota: 'REKAP DATA DETAIL ANGGOTA',
-                ukt: 'REKAP DATA PENJAGAAN UKT',
-                prestasi: 'REKAP DATA PRESTASI & SKILLS'
+                ukt: 'REKAP DATA PENJAGAAN UKT'
             };
 
             document.getElementById('pdf-preview-title').innerText = titleMap[type] || `REKAPITULASI ${type.toUpperCase()}`;
@@ -2061,18 +2474,14 @@
                                 bulanLatihan = Math.floor(Math.abs(now - uktDate) / (1000 * 60 * 60 * 24 * 30));
                             }
                         }
-                        const isSiap = requiredMonths !== -1 && bulanLatihan >= requiredMonths;
+                        const isPendekar = requiredMonths === -1;
+                        const isSiap = !isPendekar && bulanLatihan >= requiredMonths;
+                        const isBelumCukup = !isPendekar && bulanLatihan < requiredMonths;
                         if (extra === 'Siap Ujian' && !isSiap) return false;
-                        if (extra === 'Belum Cukup' && isSiap) return false;
-                    } else if (type === 'prestasi') {
-                        const skillVal = p.skills || '-';
-                        if (extra === 'Berprestasi') {
-                            if (skillVal === '-' || skillVal.trim() === '') return false;
-                        } else if (!skillVal.includes(extra)) {
-                            return false;
-                        }
+                        if (extra === 'Belum Cukup' && !isBelumCukup) return false;
+                        if (extra === 'Pendekar' && !isPendekar) return false;
                     } else {
-                        if ((p.gender || '') !== extra) return false;
+                        if (normalizeGender(p.gender) !== normalizeGender(extra)) return false;
                     }
                 }
                 return true;
@@ -2113,9 +2522,9 @@
                     }
                     let statusLabel = '';
                     if (requiredMonths === -1) {
-                        statusLabel = 'Pendekar (Tidak Ujian)';
+                        statusLabel = 'Pendekar';
                     } else {
-                        statusLabel = bulanLatihan >= requiredMonths ? `Siap Ujian (Min ${requiredMonths} Bln)` : `Belum Cukup (< ${requiredMonths} Bln)`;
+                        statusLabel = bulanLatihan >= requiredMonths ? 'Memenuhi Syarat' : `Belum Cukup (< ${requiredMonths} Bln)`;
                     }
                     tbodyHtml += `
                         <tr class="border-b border-slate-200">
@@ -2125,7 +2534,7 @@
                             <td class="p-2">${p.cabang} / ${p.unit}</td>
                             <td class="p-2">${p.tingkat}</td>
                             <td class="p-2 font-mono">${p.ukt || '-'}</td>
-                            <td class="p-2 font-bold">${bulanLatihan} Bln — ${statusLabel}</td>
+                            <td class="p-2 font-bold">${requiredMonths === -1 ? statusLabel : `${bulanLatihan} Bln — ${statusLabel}`}</td>
                         </tr>
                     `;
                 });

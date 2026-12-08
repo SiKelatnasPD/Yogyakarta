@@ -421,27 +421,30 @@
                         <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Tanggal Lahir</label>
                         <input type="date" id="edit-tanggallahir" required class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-slate-900 dark:text-slate-100">
                     </div>
+                    <div>
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Tingkatan</label>
+                        <select id="edit-tingkat" onchange="onEditTingkatChange()" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold text-slate-900 dark:text-slate-100">
+                        </select>
+                    </div>
                     <div class="sm:col-span-2">
                         <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Alamat Lengkap</label>
                         <textarea id="edit-alamat" rows="2" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-slate-900 dark:text-slate-100"></textarea>
                     </div>
-                    <div>
-                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Tingkatan</label>
-                        <select id="edit-tingkat" required onchange="onEditTingkatChange()" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl font-bold text-slate-900 dark:text-slate-100">
-                            <option value="Dasar I">Dasar I</option>
-                            <option value="Dasar II">Dasar II</option>
-                            <option value="Calon Keluarga">Calon Keluarga</option>
-                            <option value="Putih">Putih</option>
-                            <option value="Putih Hijau">Putih Hijau</option>
-                            <option value="Hijau">Hijau</option>
-                            <option value="Hijau Biru">Hijau Biru</option>
-                            <option value="Biru">Biru</option>
-                            <option value="Biru Merah">Biru Merah</option>
-                            <option value="Merah">Merah</option>
-                            <option value="Merah Kuning">Merah Kuning</option>
-                            <option value="Kuning">Kuning</option>
-                            <option value="Kuning Emas">Kuning Emas</option>
-                        </select>
+                    <div class="sm:col-span-2">
+                        <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Foto Profil Pesilat (KTA Digital)</label>
+                        <div class="flex items-center gap-4 bg-white dark:bg-slate-950 p-3 rounded-xl border border-slate-300 dark:border-slate-800 font-sans">
+                            <div id="edit-foto-preview-box" class="w-14 h-16 rounded-xl bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 flex items-center justify-center overflow-hidden shrink-0 text-slate-400">
+                                <i class="fa-solid fa-user text-xl"></i>
+                            </div>
+                            <div class="flex-1 space-y-1.5">
+                                <input type="file" id="edit-foto-input" accept="image/*" onchange="handlePhotoFileChange(event, 'edit')" class="block w-full text-[11px] text-slate-600 dark:text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-rose-600 file:text-white hover:file:bg-rose-500 cursor-pointer">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[10px] text-slate-500">Format JPG/PNG (otomatis dikompres agar ringan).</span>
+                                    <button type="button" onclick="clearPhotoInput('edit')" class="text-[10px] font-bold text-rose-600 hover:underline">Hapus Foto</button>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="edit-foto-data">
                     </div>
                     <div>
                         <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Jurus Wajib (Otomatis Sesuai Tingkatan)</label>
@@ -877,23 +880,21 @@
                                 <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Alamat Lengkap</label>
                                 <textarea id="input-alamat" rows="2" required placeholder="Alamat domisili pesilat" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white"></textarea>
                             </div>
-                            <div>
-                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Tingkatan</label>
-                                <select id="input-tingkat" required onchange="onInputTingkatChange()" class="w-full px-4 py-3 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl font-bold text-slate-900 dark:text-white">
-                                    <option value="Dasar I">Dasar I</option>
-                                    <option value="Dasar II">Dasar II</option>
-                                    <option value="Calon Keluarga">Calon Keluarga</option>
-                                    <option value="Putih">Putih</option>
-                                    <option value="Putih Hijau">Putih Hijau</option>
-                                    <option value="Hijau">Hijau</option>
-                                    <option value="Hijau Biru">Hijau Biru</option>
-                                    <option value="Biru">Biru</option>
-                                    <option value="Biru Merah">Biru Merah</option>
-                                    <option value="Merah">Merah</option>
-                                    <option value="Merah Kuning">Merah Kuning</option>
-                                    <option value="Kuning">Kuning</option>
-                                    <option value="Kuning Emas">Kuning Emas</option>
-                                </select>
+                            <div class="sm:col-span-2">
+                                <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Foto Profil Pesilat (Untuk KTA Digital)</label>
+                                <div class="flex items-center gap-4 bg-white dark:bg-slate-950 p-3.5 rounded-2xl border border-slate-300 dark:border-slate-800 font-sans">
+                                    <div id="input-foto-preview-box" class="w-14 h-16 rounded-xl bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 flex items-center justify-center overflow-hidden shrink-0 text-slate-400">
+                                        <i class="fa-solid fa-user text-xl"></i>
+                                    </div>
+                                    <div class="flex-1 space-y-1.5">
+                                        <input type="file" id="input-foto-input" accept="image/*" onchange="handlePhotoFileChange(event, 'input')" class="block w-full text-[11px] text-slate-600 dark:text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-rose-600 file:text-white hover:file:bg-rose-500 cursor-pointer">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-[10px] text-slate-500">Pilih foto profil anggota (JPG/PNG). Bisa diubah kembali lewat menu Edit.</span>
+                                            <button type="button" onclick="clearPhotoInput('input')" class="text-[10px] font-bold text-rose-600 hover:underline">Reset Foto</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="input-foto-data">
                             </div>
                             <div>
                                 <label class="block font-bold text-slate-800 dark:text-slate-300 uppercase mb-1">Jurus Wajib (Otomatis Sesuai Tingkatan)</label>
@@ -966,7 +967,7 @@
                             </div>
 
                             <div class="grid grid-cols-4 gap-1.5 items-center my-auto relative z-10">
-                                <div class="w-10 h-12 rounded-lg bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-slate-400 shrink-0 overflow-hidden shadow-md mx-auto">
+                                <div id="kta-foto-box" class="w-10 h-12 rounded-lg bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-slate-400 shrink-0 overflow-hidden shadow-md mx-auto">
                                     <i class="fa-solid fa-user text-base"></i>
                                 </div>
                                 <div class="col-span-3 space-y-0.5 font-mono text-[8.5px] leading-tight">
@@ -1120,6 +1121,67 @@
             return (val || '').trim().toLowerCase();
         }
 
+        // Menstandarkan nilai jenis kelamin ke 'Laki - laki' atau 'Perempuan'
+        function normalizeGender(val) {
+            const v = (val || '').trim().toLowerCase();
+            if (v === 'p' || v === 'perempuan' || v === 'wanita' || v === 'f' || v === 'female') {
+                return 'Perempuan';
+            }
+            return 'Laki - laki';
+        }
+
+        // Mengembalikan kelas warna badge sesuai tingkatan sabuk/tingkat Perisai Diri
+        function getTingkatBadgeStyle(tingkat) {
+            const t = (tingkat || '').trim().toLowerCase();
+            if (t.includes('kuning emas')) return 'bg-yellow-400/20 text-yellow-700 dark:text-yellow-300 border-yellow-500/40 font-black';
+            if (t === 'kuning') return 'bg-amber-400/20 text-amber-800 dark:text-amber-300 border-amber-500/40 font-extrabold';
+            if (t.includes('merah kuning')) return 'bg-gradient-to-r from-rose-500/20 to-amber-400/20 text-rose-800 dark:text-amber-200 border-rose-500/40 font-extrabold';
+            if (t === 'merah') return 'bg-rose-600/20 text-rose-700 dark:text-rose-300 border-rose-600/40 font-extrabold';
+            if (t.includes('biru merah')) return 'bg-blue-600/20 text-rose-700 dark:text-blue-200 border-blue-500/40 font-bold';
+            if (t === 'biru') return 'bg-blue-500/20 text-blue-700 dark:text-blue-300 border-blue-500/40 font-bold';
+            if (t.includes('hijau biru')) return 'bg-emerald-500/20 text-sky-700 dark:text-emerald-300 border-emerald-500/40 font-bold';
+            if (t === 'hijau') return 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/40 font-bold';
+            if (t.includes('putih hijau')) return 'bg-slate-200/80 text-emerald-800 dark:bg-slate-800 dark:text-emerald-300 border-emerald-500/30 font-bold';
+            if (t === 'putih') return 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-100 border-slate-400/50 font-bold';
+            if (t.includes('calon keluarga')) return 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30 font-bold';
+            if (t.includes('dasar ii')) return 'bg-orange-500/15 text-orange-700 dark:text-orange-300 border-orange-500/30 font-bold';
+            return 'bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-400/30 font-bold';
+        }
+
+        // Merender badge jenis kelamin L / P
+        function renderGenderBadge(gender) {
+            const norm = normalizeGender(gender);
+            if (norm === 'Perempuan') {
+                return `<span class="px-2.5 py-1 rounded-lg bg-pink-500/15 border border-pink-500/30 text-pink-700 dark:text-pink-300 text-[11px] font-bold inline-block">Perempuan</span>`;
+            }
+            return `<span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-700 dark:text-sky-300 text-[11px] font-bold inline-block">Laki - laki</span>`;
+        }
+
+        // Membuat NIA otomatis berdasarkan kode cabang DIY & tahun UKT
+        function generateAutoNIA(cabang, uktDateStr) {
+            const cab = (cabang || '').toLowerCase();
+            let kodeCab = '34.01';
+            if (cab.includes('sleman')) kodeCab = '34.02';
+            else if (cab.includes('bantul')) kodeCab = '34.03';
+            else if (cab.includes('kulonprogo') || cab.includes('kulon progo')) kodeCab = '34.04';
+            else if (cab.includes('gunungkidul') || cab.includes('gunung kidul')) kodeCab = '34.05';
+
+            const tahun = uktDateStr && uktDateStr.length >= 4 ? uktDateStr.slice(0, 4) : new Date().getFullYear();
+            const randomSeq = Math.floor(40000 + Math.random() * 59000);
+            return `IDN.${kodeCab}/PD/${tahun}/${randomSeq}`;
+        }
+
+        // Memperbarui NIA otomatis & cek duplikat saat form anggota baru berubah
+        function onAddFormChange() {
+            const cabangEl = document.getElementById('input-cabang');
+            const uktEl = document.getElementById('input-ukt');
+            const niaEl = document.getElementById('input-nia');
+            if (niaEl && !niaEl.dataset.manualEdit) {
+                niaEl.value = generateAutoNIA(cabangEl ? cabangEl.value : '', uktEl ? uktEl.value : '');
+            }
+            checkDuplicateMemberLive();
+        }
+
         function renderDashboard() {
             // Update total stat
             const totalEl = document.getElementById('stat-total');
@@ -1215,120 +1277,66 @@
         }
 
         const defaultPesilat = [
-            { id: '1', nia: 'IDN.34.04/PD/2026/38999', nama: 'Fattah Arasyid', gender: 'Laki - laki', cabang: 'Kulonprogo', unit: 'SDN 2 Bunder', tingkat: 'Dasar II', jurusWajib: 'Versi PD Lengkap', noijazah: 'IJZ/PD/DIY/2026/001', skills: 'Solospel', ukt: '2026-07-01', tempatlahir: 'Kulonprogo', tanggallahir: '2005-05-12', alamat: 'Kulonprogo', nik: '3471567891123456' },
-            { id: '2', nia: 'IDN.34.04/PD/2026/39000', nama: 'Mikail Hafiz Arrafi', gender: 'Laki - laki', cabang: 'Kulonprogo', unit: 'SDN 2 Bunder', tingkat: 'Putih Hijau', jurusWajib: 'Burung Mliwis', noijazah: 'IJZ/PD/DIY/2026/002', skills: 'Serang Hindar', ukt: '2026-07-01', tempatlahir: 'Kulonprogo', tanggallahir: '2006-06-15', alamat: 'Kulonprogo', nik: '3471567891123457' },
-            { id: '3', nia: 'IDN.34.04/PD/2026/39001', nama: 'Binadhia Indira Sejati', gender: 'Perempuan', cabang: 'Kulonprogo', unit: 'SDN 2 Bunder', tingkat: 'Hijau Biru', jurusWajib: 'Harimau', noijazah: 'IJZ/PD/DIY/2026/003', skills: 'Kerapihan', ukt: '2026-07-01', tempatlahir: 'Bantul', tanggallahir: '2005-08-20', alamat: 'Bantul', nik: '3471567891123458' },
-            { id: '4', nia: 'IDN.34.01/PD/2026/38999', nama: 'Alesha Zahra Aryantara', gender: 'Perempuan', cabang: 'Kota Yogyakarta', unit: 'Unit UGM', tingkat: 'Biru Merah', jurusWajib: 'Setria', noijazah: 'IJZ/PD/DIY/2026/004', skills: 'Tanding', ukt: '2026-07-01', tempatlahir: 'Yogyakarta', tanggallahir: '2007-01-10', alamat: 'Yogyakarta', nik: '3471567891123459' },
-            { id: '5', nia: 'IDN.34.02/PD/2026/38999', nama: 'Raka Satria Wibawa', gender: 'Laki - laki', cabang: 'Sleman', unit: 'Unit UNY', tingkat: 'Merah Kuning', jurusWajib: 'Putri', noijazah: 'IJZ/PD/DIY/2026/005', skills: 'Tunggal', ukt: '2026-07-01', tempatlahir: 'Sleman', tanggallahir: '2004-03-22', alamat: 'Sleman', nik: '3471567891123460' }
+            { id: '1', nia: 'IDN.34.04/PD/2026/38999', nama: 'Fattah Arasyid', gender: 'Laki - laki', cabang: 'Kulonprogo', unit: 'SDN 2 Bunder', tingkat: 'Dasar II', jurusWajib: 'Versi PD Lengkap', noijazah: 'IJZ/PD/DIY/2026/001', skills: 'Solospel', ukt: '2026-07-01', tempatlahir: 'Kulonprogo', tanggallahir: '2005-05-12', alamat: 'Kulonprogo', nik: '3471567891123456', foto: '' },
+            { id: '2', nia: 'IDN.34.04/PD/2026/39000', nama: 'Mikail Hafiz Arrafi', gender: 'Laki - laki', cabang: 'Kulonprogo', unit: 'SDN 2 Bunder', tingkat: 'Putih Hijau', jurusWajib: 'Burung Mliwis', noijazah: 'IJZ/PD/DIY/2026/002', skills: 'Serang Hindar', ukt: '2026-07-01', tempatlahir: 'Kulonprogo', tanggallahir: '2006-06-15', alamat: 'Kulonprogo', nik: '3471567891123457', foto: '' },
+            { id: '3', nia: 'IDN.34.04/PD/2026/39001', nama: 'Binadhia Indira Sejati', gender: 'Perempuan', cabang: 'Kulonprogo', unit: 'SDN 2 Bunder', tingkat: 'Hijau Biru', jurusWajib: 'Harimau', noijazah: 'IJZ/PD/DIY/2026/003', skills: 'Kerapihan', ukt: '2026-07-01', tempatlahir: 'Bantul', tanggallahir: '2005-08-20', alamat: 'Bantul', nik: '3471567891123458', foto: '' },
+            { id: '4', nia: 'IDN.34.01/PD/2026/38999', nama: 'Alesha Zahra Aryantara', gender: 'Perempuan', cabang: 'Kota Yogyakarta', unit: 'Unit UGM', tingkat: 'Biru Merah', jurusWajib: 'Setria', noijazah: 'IJZ/PD/DIY/2026/004', skills: 'Tanding', ukt: '2026-07-01', tempatlahir: 'Yogyakarta', tanggallahir: '2007-01-10', alamat: 'Yogyakarta', nik: '3471567891123459', foto: '' },
+            { id: '5', nia: 'IDN.34.02/PD/2026/38999', nama: 'Raka Satria Wibawa', gender: 'Laki - laki', cabang: 'Sleman', unit: 'Unit UNY', tingkat: 'Merah Kuning', jurusWajib: 'Putri', noijazah: 'IJZ/PD/DIY/2026/005', skills: 'Tunggal', ukt: '2026-07-01', tempatlahir: 'Sleman', tanggallahir: '2004-03-22', alamat: 'Sleman', nik: '3471567891123460', foto: '' }
         ];
 
-        function normalizeGender(val) {
-            if (!val) return 'Laki - laki';
-            const g = val.trim().toLowerCase();
-            if (g === 'p' || g.includes('perempuan') || g.includes('wanita')) return 'Perempuan';
-            return 'Laki - laki';
-        }
-
-        function renderGenderBadge(genderVal) {
-            const normalized = normalizeGender(genderVal);
-            if (normalized === 'Perempuan') {
-                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 font-bold text-[11px] whitespace-nowrap"><i class="fa-solid fa-venus text-rose-600 dark:text-rose-400"></i> Perempuan</span>`;
-            }
-            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30 font-bold text-[11px] whitespace-nowrap"><i class="fa-solid fa-mars text-blue-600 dark:text-blue-400"></i> Laki - laki</span>`;
-        }
-
-        function getTingkatBadgeStyle(tingkat) {
-            if (!tingkat) return 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/20';
-            const t = tingkat.trim().toLowerCase();
-            // High contrast text styling for badges
-            if (t.includes('putih hijau')) return 'bg-[linear-gradient(90deg,#f1f5f9_50%,#059669_50%)] text-slate-900 border-emerald-700 font-black shadow-sm';
-            if (t.includes('hijau biru')) return 'bg-[linear-gradient(90deg,#059669_50%,#0284c7_50%)] text-white border-sky-600 font-black shadow-sm';
-            if (t.includes('biru merah')) return 'bg-[linear-gradient(90deg,#0284c7_50%,#dc2626_50%)] text-white border-rose-600 font-black shadow-sm';
-            if (t.includes('merah kuning')) return 'bg-[linear-gradient(90deg,#dc2626_50%,#fbbf24_50%)] text-slate-950 border-amber-600 font-black shadow-sm';
-            if (t === 'putih') return 'bg-white text-slate-950 border-slate-400 font-black shadow-sm';
-            if (t === 'hijau') return 'bg-emerald-700 text-white border-emerald-600 font-black shadow-sm';
-            if (t === 'biru') return 'bg-sky-700 text-white border-sky-600 font-black shadow-sm';
-            if (t === 'merah') return 'bg-rose-700 text-white border-rose-600 font-black shadow-sm';
-            if (t === 'kuning' || t === 'kuning emas') return 'bg-amber-400 text-slate-950 border-amber-600 font-black shadow-sm';
-            return 'bg-amber-500/20 text-amber-800 dark:text-amber-300 border-amber-500/40 font-black';
-        }
-
-        function getCabangCode(cabangName) {
-            if (!cabangName) return '01';
-            const c = cabangName.trim().toLowerCase();
-            if (c.includes('yogya')) return '01';
-            if (c.includes('sleman')) return '02';
-            if (c.includes('bantul')) return '03';
-            if (c.includes('kulonprogo') || c.includes('kulon progo')) return '04';
-            if (c.includes('gunungkidul') || c.includes('gunung kidul')) return '05';
-            return '01';
-        }
-
-        function generateAutoNIA(cabangName, uktDateStr, excludeId = null) {
-            let tahun = new Date().getFullYear();
-            if (uktDateStr) {
-                const parsedDate = new Date(uktDateStr);
-                if (!isNaN(parsedDate.getTime())) {
-                    tahun = parsedDate.getFullYear();
-                }
-            }
-            const cabangCode = getCabangCode(cabangName);
-
-            // Tahun 1967 sampai 2025: dibagi sesuai tahun entri, setiap tahun dialokasikan 500 anggota baru (5 digit)
-            // 1967: 00001 - 00500 | 1968: 00501 - 01000 | ... | 2025: 29001 - 29500
-            if (tahun <= 2025) {
-                const baseYear = 1967;
-                const yearsDiff = Math.max(0, tahun - baseYear);
-                const startNumber = yearsDiff * 500;
-                
-                const existingInYear = pesilatData.filter(p => {
-                    if (excludeId && p.id === excludeId) return false;
-                    const matchCab = (p.cabang || '').trim().toLowerCase() === (cabangName || '').trim().toLowerCase();
-                    const pParsed = parseYearMonth(p.ukt);
-                    return matchCab && pParsed && pParsed.year === tahun;
-                });
-
-                const seqNumber = startNumber + existingInYear.length + 1;
-                const formattedSeq = String(seqNumber).padStart(5, '0');
-                return `IDN.34.${cabangCode}/PD/${tahun}/${formattedSeq}`;
+        function handlePhotoFileChange(event, mode) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                alert("Silakan pilih berkas gambar (JPG, PNG, WEBP).");
+                return;
             }
 
-            // Tahun setelah 2025 (2026 ke atas): otomatis dilanjutkan secara berurutan (5 digit) dari nomor terakhir (29501 dst.)
-            const base2026Start = (2025 - 1967 + 1) * 500 + 1; // 29501
-            let maxSeq = base2026Start - 1;
-
-            pesilatData.forEach(p => {
-                if (excludeId && p.id === excludeId) return;
-                const matchCab = (p.cabang || '').trim().toLowerCase() === (cabangName || '').trim().toLowerCase();
-                if (matchCab && p.nia) {
-                    const parts = p.nia.split('/');
-                    const lastPart = parts[parts.length - 1];
-                    const num = parseInt(lastPart, 10);
-                    if (!isNaN(num) && num >= base2026Start && num > maxSeq) {
-                        maxSeq = num;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    // Kompres ukuran gambar maksimal 240x300 agar tetap ringan di memori
+                    const maxW = 240;
+                    const maxH = 300;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxW || h > maxH) {
+                        const ratio = Math.min(maxW / w, maxH / h);
+                        w = Math.round(w * ratio);
+                        h = Math.round(h * ratio);
                     }
-                }
-            });
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
 
-            const nextSeq = maxSeq + 1;
-            const formattedNextSeq = String(nextSeq).padStart(5, '0');
-            return `IDN.34.${cabangCode}/PD/${tahun}/${formattedNextSeq}`;
+                    const hiddenEl = document.getElementById(`${mode}-foto-data`);
+                    if (hiddenEl) hiddenEl.value = compressedDataUrl;
+                    renderPhotoPreviewBox(`${mode}-foto-preview-box`, compressedDataUrl);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
         }
 
-        function onAddFormChange() {
-            const cabang = document.getElementById('input-cabang').value;
-            const ukt = document.getElementById('input-ukt').value;
-            const tingkat = document.getElementById('input-tingkat').value;
-            
-            const niaInput = document.getElementById('input-nia');
-            // Perbarui NIA secara otomatis saat Cabang atau Tanggal UKT diubah (kecuali user mengetik manual secara kustom)
-            if (niaInput && (niaInput.dataset.manualEdit !== 'true' || !niaInput.value.trim())) {
-                niaInput.value = generateAutoNIA(cabang, ukt);
-            }
+        function clearPhotoInput(mode) {
+            const fileEl = document.getElementById(`${mode}-foto-input`);
+            const hiddenEl = document.getElementById(`${mode}-foto-data`);
+            if (fileEl) fileEl.value = '';
+            if (hiddenEl) hiddenEl.value = '';
+            renderPhotoPreviewBox(`${mode}-foto-preview-box`, '');
+        }
 
-            const jurusInput = document.getElementById('input-jurus-wajib');
-            if (jurusInput) {
-                jurusInput.value = getJurusWajibForTingkat(tingkat);
+        function renderPhotoPreviewBox(boxId, photoData, iconClass = 'fa-solid fa-user text-xl') {
+            const box = document.getElementById(boxId);
+            if (!box) return;
+            if (photoData && photoData.trim() !== '') {
+                box.innerHTML = `<img src="${photoData}" alt="Foto Pesilat" class="w-full h-full object-cover">`;
+            } else {
+                box.innerHTML = `<i class="${iconClass}"></i>`;
             }
         }
 
@@ -1460,6 +1468,7 @@
             if (unitEl) unitEl.innerText = p.unit || '-';
             if (jurusEl) jurusEl.innerText = getJurusWajibForTingkat(p.tingkat);
             if (skillsEl) skillsEl.innerText = p.skills && p.skills !== '-' && p.skills !== '- Belum Ada Prestasi / Standar -' ? p.skills : '-';
+            renderPhotoPreviewBox('kta-foto-box', p.foto || '', 'fa-solid fa-user text-base');
             if (tingkatEl) {
                 tingkatEl.innerText = p.tingkat || '-';
                 tingkatEl.className = `px-1.5 py-0.5 rounded border inline-block text-[7px] font-black whitespace-nowrap ${getTingkatBadgeStyle(p.tingkat)}`;
@@ -1886,6 +1895,10 @@
             document.getElementById('edit-tingkat').value = p.tingkat || 'Dasar I';
             document.getElementById('edit-jurus-wajib').value = getJurusWajibForTingkat(p.tingkat);
             document.getElementById('edit-skills').value = p.skills || '-';
+            document.getElementById('edit-foto-data').value = p.foto || '';
+            const editFotoInput = document.getElementById('edit-foto-input');
+            if (editFotoInput) editFotoInput.value = '';
+            renderPhotoPreviewBox('edit-foto-preview-box', p.foto || '');
 
             document.getElementById('modal-edit').classList.remove('hidden');
         }
@@ -1908,6 +1921,7 @@
                 
                 // PERTAHANKAN NIA ASLI SECARA PERMANEN WALAU CABANG / UNIT LATIHAN BERUBAH
                 const permanentNIA = existingPesilat.nia || document.getElementById('edit-nia').dataset.originalNia || document.getElementById('edit-nia').value;
+                const fotoVal = document.getElementById('edit-foto-data').value || '';
 
                 pesilatData[index] = {
                     id: id,
@@ -1924,7 +1938,8 @@
                     alamat: document.getElementById('edit-alamat').value,
                     tingkat: tingkatVal,
                     jurusWajib: getJurusWajibForTingkat(tingkatVal),
-                    skills: document.getElementById('edit-skills').value
+                    skills: document.getElementById('edit-skills').value,
+                    foto: fotoVal
                 };
             }
             closeEditModal();
@@ -1947,6 +1962,7 @@
 
             const newId = Date.now().toString();
             const tingkatVal = document.getElementById('input-tingkat').value;
+            const fotoVal = document.getElementById('input-foto-data').value || '';
             const newPesilat = {
                 id: newId,
                 nia: niaVal,
@@ -1962,10 +1978,12 @@
                 alamat: document.getElementById('input-alamat').value,
                 tingkat: tingkatVal,
                 jurusWajib: getJurusWajibForTingkat(tingkatVal),
-                skills: document.getElementById('input-skills').value
+                skills: document.getElementById('input-skills').value,
+                foto: fotoVal
             };
             pesilatData.push(newPesilat);
             document.getElementById('form-tambah-anggota').reset();
+            clearPhotoInput('input');
             const niaInput = document.getElementById('input-nia');
             if (niaInput) delete niaInput.dataset.manualEdit;
             const warnBox = document.getElementById('duplicate-warning-box');
@@ -2437,7 +2455,7 @@
                                         </div>
                                     </div>
                                     <div class="grid grid-cols-4 gap-1.5 items-center my-auto relative z-10">
-                                        <div class="w-10 h-12 rounded-lg bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-slate-400 shrink-0 overflow-hidden shadow-md mx-auto">
+                                        <div id="modal-kta-foto-box" class="w-10 h-12 rounded-lg bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-slate-400 shrink-0 overflow-hidden shadow-md mx-auto">
                                             <i class="fa-solid fa-user text-base"></i>
                                         </div>
                                         <div class="col-span-3 space-y-0.5 font-mono text-[8.5px] leading-tight">
@@ -2556,6 +2574,7 @@
             if (document.getElementById('modal-kta-unit')) document.getElementById('modal-kta-unit').innerText = p.unit || '-';
             if (document.getElementById('modal-kta-jurus')) document.getElementById('modal-kta-jurus').innerText = getJurusWajibForTingkat(p.tingkat);
             if (document.getElementById('modal-kta-skills')) document.getElementById('modal-kta-skills').innerText = p.skills && p.skills !== '-' && p.skills !== '- Belum Ada Prestasi / Standar -' ? p.skills : '-';
+            renderPhotoPreviewBox('modal-kta-foto-box', p.foto || '', 'fa-solid fa-user text-base');
             if (document.getElementById('modal-kta-tingkat')) {
                 const tEl = document.getElementById('modal-kta-tingkat');
                 tEl.innerText = p.tingkat || '-';

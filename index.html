@@ -941,9 +941,40 @@
                             <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Pratinjau kartu anggota resmi Keluarga Silat Nasional Perisai Diri.</p>
                         </div>
                         <div class="w-full sm:w-72">
+                            <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase mb-1">Pilih Anggota KTA</label>
                             <select id="select-kta-member" onchange="updateKTAPreview()" class="w-full px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-900 dark:text-white"></select>
                         </div>
                     </div>
+
+                    <!-- Filter KTA: Tingkat, Cabang, Jenis Kelamin -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">Filter Tingkat</label>
+                            <select id="filter-tingkat-kta" onchange="filterKTAMembers()" class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-900 dark:text-white">
+                                <option value="">Semua Tingkat</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">Filter Cabang</label>
+                            <select id="filter-cabang-kta" onchange="filterKTAMembers()" class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-900 dark:text-white">
+                                <option value="">Semua Cabang DIY</option>
+                                <option value="Kota Yogyakarta">Kota Yogyakarta</option>
+                                <option value="Sleman">Sleman</option>
+                                <option value="Bantul">Bantul</option>
+                                <option value="Kulonprogo">Kulonprogo</option>
+                                <option value="Gunungkidul">Gunungkidul</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">Filter Jenis Kelamin</label>
+                            <select id="filter-gender-kta" onchange="filterKTAMembers()" class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-900 dark:text-white">
+                                <option value="">Semua (Laki - laki &amp; Perempuan)</option>
+                                <option value="Laki - laki">Laki - laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                    </div>
+
                     <!-- KTA Card Mockup (Ukuran Presisi Kartu ATM ISO ID-1: 85.6mm x 53.98mm) -->
                     <div class="overflow-x-auto py-2 flex justify-center">
                         <div id="kta-printable-card" style="width: 85.6mm; height: 53.98mm; min-width: 85.6mm; min-height: 53.98mm;" class="mx-auto bg-gradient-to-br from-slate-950 via-rose-950 to-slate-950 border-2 border-amber-500/50 rounded-xl p-2.5 text-white shadow-2xl relative overflow-hidden flex flex-col justify-between shrink-0">
@@ -1483,7 +1514,7 @@
         }
 
         function populateDropdowns() {
-            const tingkatSelects = ['pdf-filter-tingkat', 'edit-tingkat', 'input-tingkat', 'filter-tingkat-anggota', 'filter-tingkat-penjagaan', 'filter-tingkat-prestasi', 'sim-tingkat'];
+            const tingkatSelects = ['pdf-filter-tingkat', 'edit-tingkat', 'input-tingkat', 'filter-tingkat-anggota', 'filter-tingkat-penjagaan', 'filter-tingkat-prestasi', 'filter-tingkat-kta', 'sim-tingkat'];
             tingkatSelects.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) {
@@ -1500,23 +1531,76 @@
                 }
             });
 
+            filterKTAMembers();
+        }
+
+        function filterKTAMembers() {
             const ktaSelect = document.getElementById('select-kta-member');
-            if (ktaSelect) {
-                let opts = '';
-                pesilatData.forEach(p => {
-                    opts += `<option value="${p.id}">${p.nama} (${p.nia || 'Tanpa NIA'}) - ${p.cabang}</option>`;
-                });
-                ktaSelect.innerHTML = opts;
+            if (!ktaSelect) return;
+
+            const tingkatFilter = document.getElementById('filter-tingkat-kta')?.value || '';
+            const cabangFilter = document.getElementById('filter-cabang-kta')?.value || '';
+            const genderFilter = document.getElementById('filter-gender-kta')?.value || '';
+
+            const filtered = pesilatData.filter(p => {
+                const matchTingkat = !tingkatFilter || normalizeTingkat(p.tingkat) === normalizeTingkat(tingkatFilter);
+                const matchCabang = !cabangFilter || (p.cabang || '').trim().toLowerCase() === cabangFilter.trim().toLowerCase();
+                const matchGender = !genderFilter || normalizeGender(p.gender) === genderFilter;
+                return matchTingkat && matchCabang && matchGender;
+            });
+
+            if (filtered.length === 0) {
+                ktaSelect.innerHTML = `<option value="">Tidak ada anggota sesuai filter</option>`;
+                resetKTAPreview();
+                return;
+            }
+
+            const prevSelected = ktaSelect.value;
+            let opts = '';
+            filtered.forEach(p => {
+                opts += `<option value="${p.id}">${p.nama} (${p.nia || 'Tanpa NIA'}) - ${p.cabang}</option>`;
+            });
+            ktaSelect.innerHTML = opts;
+
+            if (prevSelected && filtered.some(item => item.id === prevSelected)) {
+                ktaSelect.value = prevSelected;
             }
             updateKTAPreview();
+        }
+
+        function resetKTAPreview() {
+            const fields = {
+                'kta-nama': '-',
+                'kta-nia': 'ID: -',
+                'kta-ttl': '-',
+                'kta-gender': '-',
+                'kta-alamat': '-',
+                'kta-cabang': '-',
+                'kta-unit': '-',
+                'kta-jurus-wajib': '-',
+                'kta-skills': '-',
+                'kta-tingkat': '-'
+            };
+            Object.keys(fields).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = fields[id];
+            });
+            renderPhotoPreviewBox('kta-foto-box', '', 'fa-solid fa-user text-base');
         }
 
         function updateKTAPreview() {
             const ktaSelect = document.getElementById('select-kta-member');
             if (!ktaSelect || pesilatData.length === 0) return;
             const selectedId = ktaSelect.value;
-            const p = pesilatData.find(item => item.id === selectedId) || pesilatData[0];
-            if (!p) return;
+            if (!selectedId) {
+                resetKTAPreview();
+                return;
+            }
+            const p = pesilatData.find(item => item.id === selectedId);
+            if (!p) {
+                resetKTAPreview();
+                return;
+            }
 
             const nameEl = document.getElementById('kta-nama');
             const niaEl = document.getElementById('kta-nia');

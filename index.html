@@ -438,8 +438,9 @@
                             </div>
                             <div class="flex-1 space-y-1.5">
                                 <input type="file" id="edit-foto-input" accept="image/*" onchange="handlePhotoFileChange(event, 'edit')" class="block w-full text-[11px] text-slate-600 dark:text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-rose-600 file:text-white hover:file:bg-rose-500 cursor-pointer">
+                                <input type="text" id="edit-foto-url" oninput="handlePhotoUrlChange('edit')" placeholder="Atau tempel link / ID file foto Google Drive..." class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-[11px] text-slate-800 dark:text-slate-200">
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[10px] text-slate-500">Format JPG/PNG (otomatis dikompres agar ringan).</span>
+                                    <span id="edit-foto-drive-status" class="text-[10px] text-slate-500">Tersinkron ke folder Google Drive saat kirim pembaruan.</span>
                                     <button type="button" onclick="clearPhotoInput('edit')" class="text-[10px] font-bold text-rose-600 hover:underline">Hapus Foto</button>
                                 </div>
                             </div>
@@ -888,8 +889,9 @@
                                     </div>
                                     <div class="flex-1 space-y-1.5">
                                         <input type="file" id="input-foto-input" accept="image/*" onchange="handlePhotoFileChange(event, 'input')" class="block w-full text-[11px] text-slate-600 dark:text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-rose-600 file:text-white hover:file:bg-rose-500 cursor-pointer">
+                                        <input type="text" id="input-foto-url" oninput="handlePhotoUrlChange('input')" placeholder="Atau tempel link / ID file foto Google Drive..." class="w-full px-3 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-[11px] text-slate-800 dark:text-slate-200">
                                         <div class="flex items-center justify-between gap-2">
-                                            <span class="text-[10px] text-slate-500">Pilih foto profil anggota (JPG/PNG). Bisa diubah kembali lewat menu Edit.</span>
+                                            <span id="input-foto-drive-status" class="text-[10px] text-slate-500">Pilih foto profil anggota (JPG/PNG) atau tautan Google Drive.</span>
                                             <button type="button" onclick="clearPhotoInput('input')" class="text-[10px] font-bold text-rose-600 hover:underline">Reset Foto</button>
                                         </div>
                                     </div>
@@ -1085,6 +1087,8 @@
         // TAUTAN SPREADSHEET UTAMA (TERTANAM PERMANEN)
         const PERMANENT_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR4_hLKWYNSf1L_USXGyPk_KGr1Ip9rAwZqFZ40LoQqzdU38v1JLQXatwtC32H9K5LURSYpkJ-fCpxl/pub?output=csv";
         const APPS_SCRIPT_ENDPOINT = "https://script.google.com/macros/s/AKfycby77ncm5-IvMiyUj2S3MARYB1xqjmAOOG50j0VmsyGJZZooRHg0YhVrytuA7LkOuJ6Aew/exec";
+        const DEFAULT_GDRIVE_PHOTO_FOLDER_ID = "1bXk3cmo8bka88iEu8zjIosdhGapZvmc4";
+        let gdrivePhotoFolderId = DEFAULT_GDRIVE_PHOTO_FOLDER_ID;
         let autoSyncInterval = null;
 
         let userCredentials = {
@@ -1265,24 +1269,55 @@
             if (badge) {
                 if (requiredMonths === -1) {
                     badge.className = "mt-1 font-black text-sm text-amber-400";
-                    badge.innerText = "Pendekar (Selesai Jenjang UKT)";
+                    badge.innerText = "Jenjang Pendekar (Tertinggi)";
                 } else if (bulan >= requiredMonths) {
                     badge.className = "mt-1 font-black text-sm text-emerald-400";
-                    badge.innerText = `Memenuhi Syarat (Min. ${requiredMonths} Bln)`;
+                    badge.innerText = `Memenuhi Syarat (${bulan}/${requiredMonths} Bln)`;
                 } else {
-                    badge.className = "mt-1 font-black text-sm text-amber-400";
-                    badge.innerText = `Belum Cukup (Butuh ${requiredMonths - bulan} Bulan Lagi)`;
+                    badge.className = "mt-1 font-black text-sm text-rose-400";
+                    badge.innerText = `Belum Cukup (${bulan}/${requiredMonths} Bln)`;
                 }
             }
         }
 
         const defaultPesilat = [
-            { id: '1', nia: 'IDN.34.04/PD/2026/38999', nama: 'Fattah Arasyid', gender: 'Laki - laki', cabang: 'Kulonprogo', unit: 'SDN 2 Bunder', tingkat: 'Dasar II', jurusWajib: 'Versi PD Lengkap', noijazah: 'IJZ/PD/DIY/2026/001', skills: 'Solospel', ukt: '2026-07-01', tempatlahir: 'Kulonprogo', tanggallahir: '2005-05-12', alamat: 'Kulonprogo', nik: '3471567891123456', foto: '' },
-            { id: '2', nia: 'IDN.34.04/PD/2026/39000', nama: 'Mikail Hafiz Arrafi', gender: 'Laki - laki', cabang: 'Kulonprogo', unit: 'SDN 2 Bunder', tingkat: 'Putih Hijau', jurusWajib: 'Burung Mliwis', noijazah: 'IJZ/PD/DIY/2026/002', skills: 'Serang Hindar', ukt: '2026-07-01', tempatlahir: 'Kulonprogo', tanggallahir: '2006-06-15', alamat: 'Kulonprogo', nik: '3471567891123457', foto: '' },
-            { id: '3', nia: 'IDN.34.04/PD/2026/39001', nama: 'Binadhia Indira Sejati', gender: 'Perempuan', cabang: 'Kulonprogo', unit: 'SDN 2 Bunder', tingkat: 'Hijau Biru', jurusWajib: 'Harimau', noijazah: 'IJZ/PD/DIY/2026/003', skills: 'Kerapihan', ukt: '2026-07-01', tempatlahir: 'Bantul', tanggallahir: '2005-08-20', alamat: 'Bantul', nik: '3471567891123458', foto: '' },
-            { id: '4', nia: 'IDN.34.01/PD/2026/38999', nama: 'Alesha Zahra Aryantara', gender: 'Perempuan', cabang: 'Kota Yogyakarta', unit: 'Unit UGM', tingkat: 'Biru Merah', jurusWajib: 'Setria', noijazah: 'IJZ/PD/DIY/2026/004', skills: 'Tanding', ukt: '2026-07-01', tempatlahir: 'Yogyakarta', tanggallahir: '2007-01-10', alamat: 'Yogyakarta', nik: '3471567891123459', foto: '' },
-            { id: '5', nia: 'IDN.34.02/PD/2026/38999', nama: 'Raka Satria Wibawa', gender: 'Laki - laki', cabang: 'Sleman', unit: 'Unit UNY', tingkat: 'Merah Kuning', jurusWajib: 'Putri', noijazah: 'IJZ/PD/DIY/2026/005', skills: 'Tunggal', ukt: '2026-07-01', tempatlahir: 'Sleman', tanggallahir: '2004-03-22', alamat: 'Sleman', nik: '3471567891123460', foto: '' }
+            {
+                id: "1",
+                nia: "IDN.34.01/PD/2025/41001",
+                nama: "Bima Kusuma",
+                gender: "Laki - laki",
+                cabang: "Kota Yogyakarta",
+                unit: "Unit Kotabaru",
+                tingkat: "Putih",
+                noijazah: "IJZ/PD/DIY/2025/001",
+                skills: "Solospel",
+                ukt: "2025-06-15",
+                tempatlahir: "Yogyakarta",
+                tanggallahir: "2008-05-12",
+                alamat: "Jl. Suroto No. 10, Kotabaru, Yogyakarta",
+                nik: "3471011205080001",
+                foto: ""
+            }
         ];
+
+        function normalizePhotoUrl(rawUrl) {
+            const val = (rawUrl || '').trim();
+            if (!val) return '';
+            // Konversi tautan berbagi Google Drive standar menjadi tautan gambar langsung jika memungkinkan
+            const driveMatch = val.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (val.includes('drive.google.com') && driveMatch && driveMatch[1]) {
+                return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+            }
+            return val;
+        }
+
+        function handlePhotoUrlInput(mode) {
+            const urlEl = document.getElementById(`${mode}-foto-url`);
+            const hiddenEl = document.getElementById(`${mode}-foto-data`);
+            const normalized = normalizePhotoUrl(urlEl ? urlEl.value : '');
+            if (hiddenEl) hiddenEl.value = normalized;
+            renderPhotoPreviewBox(`${mode}-foto-preview-box`, normalized);
+        }
 
         function handlePhotoFileChange(event, mode) {
             const file = event.target.files && event.target.files[0];
@@ -1314,7 +1349,15 @@
                     const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
 
                     const hiddenEl = document.getElementById(`${mode}-foto-data`);
+                    const urlEl = document.getElementById(`${mode}-foto-url`);
+                    const statusEl = document.getElementById(`${mode}-foto-drive-status`);
                     if (hiddenEl) hiddenEl.value = compressedDataUrl;
+                    if (urlEl) urlEl.value = '';
+                    if (statusEl) {
+                        statusEl.innerText = gdrivePhotoFolderId
+                            ? `Siap diunggah ke Folder Drive (${gdrivePhotoFolderId}) saat Kirim Pembaruan.`
+                            : "Foto siap dipakai (atur ID Folder Google Drive di menu Akun agar tersimpan di Drive).";
+                    }
                     renderPhotoPreviewBox(`${mode}-foto-preview-box`, compressedDataUrl);
                 };
                 img.src = e.target.result;
@@ -1322,11 +1365,37 @@
             reader.readAsDataURL(file);
         }
 
+        function resolveGoogleDrivePhotoUrl(rawUrl) {
+            const trimmed = (rawUrl || '').trim();
+            if (!trimmed) return '';
+            const matchFile = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (matchFile && matchFile[1]) {
+                return `https://lh3.googleusercontent.com/d/${matchFile[1]}`;
+            }
+            return trimmed;
+        }
+
+        function handlePhotoUrlChange(mode) {
+            const urlEl = document.getElementById(`${mode}-foto-url`);
+            const hiddenEl = document.getElementById(`${mode}-foto-data`);
+            const fileEl = document.getElementById(`${mode}-foto-input`);
+            if (!urlEl || !hiddenEl) return;
+
+            const resolvedUrl = resolveGoogleDrivePhotoUrl(urlEl.value);
+            if (fileEl && resolvedUrl) fileEl.value = '';
+            hiddenEl.value = resolvedUrl;
+            renderPhotoPreviewBox(`${mode}-foto-preview-box`, resolvedUrl);
+        }
+
         function clearPhotoInput(mode) {
             const fileEl = document.getElementById(`${mode}-foto-input`);
+            const urlEl = document.getElementById(`${mode}-foto-url`);
             const hiddenEl = document.getElementById(`${mode}-foto-data`);
+            const statusEl = document.getElementById(`${mode}-foto-drive-status`);
             if (fileEl) fileEl.value = '';
+            if (urlEl) urlEl.value = '';
             if (hiddenEl) hiddenEl.value = '';
+            if (statusEl) statusEl.innerText = "Foto dikosongkan.";
             renderPhotoPreviewBox(`${mode}-foto-preview-box`, '');
         }
 
@@ -1334,7 +1403,8 @@
             const box = document.getElementById(boxId);
             if (!box) return;
             if (photoData && photoData.trim() !== '') {
-                box.innerHTML = `<img src="${photoData}" alt="Foto Pesilat" class="w-full h-full object-cover">`;
+                const safeSrc = resolveGoogleDrivePhotoUrl(photoData);
+                box.innerHTML = `<img src="${safeSrc}" alt="Foto Pesilat" class="w-full h-full object-cover" onerror="if (this.parentElement) { this.parentElement.innerHTML='<i class=\\'${iconClass}\\'></i>'; }">`;
             } else {
                 box.innerHTML = `<i class="${iconClass}"></i>`;
             }
@@ -1897,7 +1967,9 @@
             document.getElementById('edit-skills').value = p.skills || '-';
             document.getElementById('edit-foto-data').value = p.foto || '';
             const editFotoInput = document.getElementById('edit-foto-input');
+            const editFotoUrl = document.getElementById('edit-foto-url');
             if (editFotoInput) editFotoInput.value = '';
+            if (editFotoUrl) editFotoUrl.value = (p.foto && !p.foto.startsWith('data:')) ? p.foto : '';
             renderPhotoPreviewBox('edit-foto-preview-box', p.foto || '');
 
             document.getElementById('modal-edit').classList.remove('hidden');
@@ -2177,6 +2249,13 @@
                                 <i class="fa-solid fa-key"></i> Ganti Semua Password
                             </button>
                         </div>
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-700 space-y-2">
+                            <label class="block text-[10px] font-bold text-slate-700 dark:text-slate-300 uppercase">ID / Link Folder Google Drive Penyimpanan Foto</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="gdrive-folder-id-input" value="${gdrivePhotoFolderId}" placeholder="Tempel ID atau URL folder Google Drive..." class="flex-1 px-3 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl font-mono text-xs text-slate-900 dark:text-white">
+                                <button type="button" onclick="saveGDriveFolderId()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold rounded-xl text-xs transition shrink-0">Simpan Folder</button>
+                            </div>
+                        </div>
                     </div>
                 `;
             } else {
@@ -2237,6 +2316,22 @@
             }
         }
 
+        function saveGDriveFolderId() {
+            const input = document.getElementById('gdrive-folder-id-input');
+            if (!input) return;
+            const raw = input.value.trim();
+            const matchFolder = raw.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+            gdrivePhotoFolderId = matchFolder && matchFolder[1] ? matchFolder[1] : raw;
+            input.value = gdrivePhotoFolderId;
+            const fb = document.getElementById('account-save-feedback');
+            if (fb) {
+                fb.innerText = gdrivePhotoFolderId
+                    ? `Folder Google Drive (${gdrivePhotoFolderId}) berhasil disimpan untuk unggah foto!`
+                    : "ID Folder Google Drive dikosongkan.";
+                fb.classList.remove('hidden');
+            }
+        }
+
         function saveOwnPassword() {
             const input = document.getElementById('self-new-password');
             if (!input) return;
@@ -2245,7 +2340,7 @@
             userCredentials[currentUserRole] = newPass;
             const fb = document.getElementById('account-save-feedback');
             if (fb) {
-                fb.innerText = `Password untuk akun "${currentUserRole}" berhasil diperbarui!`;
+                fb.innerText = `Password untuk akun "${currentUserRole}" berhasil disimpan!`;
                 fb.classList.remove('hidden');
             }
         }
@@ -2316,6 +2411,8 @@
 
                                 const rawSkillCsv = cols[7] ? cols[7].trim() : '';
                                 const finalSkills = rawSkillCsv || (existingMatch ? existingMatch.skills : '-');
+                                const rawFotoCsv = cols[13] ? resolveGoogleDrivePhotoUrl(cols[13]) : '';
+                                const finalFoto = rawFotoCsv || (existingMatch ? existingMatch.foto : '');
 
                                 parsed.push({
                                     id: existingMatch ? existingMatch.id : ('csv_' + i + '_' + Date.now()),
@@ -2332,7 +2429,8 @@
                                     tempatlahir: cols[9] || '',
                                     tanggallahir: cols[10] || '',
                                     alamat: cols[11] || '',
-                                    nik: cols[12] || ''
+                                    nik: cols[12] || '',
+                                    foto: finalFoto
                                 });
                             }
                         }
@@ -2370,6 +2468,7 @@
                 },
                 body: JSON.stringify({
                     action: 'updateData',
+                    gdriveFolderId: gdrivePhotoFolderId,
                     data: pesilatData
                 })
             })
